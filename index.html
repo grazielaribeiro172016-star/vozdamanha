@@ -553,12 +553,12 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
             </select>
           </div>
           <button type="submit" class="btn block">Começar agora</button>
-          <p class="small muted">Protótipo: ao apertar, nada é enviado e nada é cobrado. É só para você ver como vai ser.</p>
+          <p class="small muted">Cadastro gratuito nesta fase de teste. Nada é cobrado agora.</p>
         </form>
         <div class="confirm" id="signup-confirm" hidden tabindex="-1">
           <h3 id="confirm-title">Tudo certo!</h3>
           <p id="confirm-text"></p>
-          <p class="muted">Na versão de verdade, o próximo passo seria o pagamento com Pix e a primeira edição no seu e-mail. Aqui, por ser protótipo, nada foi enviado nem cobrado.</p>
+          <p class="muted" id="confirm-note">Seu cadastro entrou na lista de teste. As edições de teste chegam segunda, quarta e quinta de manhã. Nada foi cobrado.</p>
           <button type="button" class="btn ghost" id="confirm-back">Voltar e mudar alguma coisa</button>
         </div>
       </div>
@@ -620,7 +620,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
   <div class="wrap foot">
     <div>
       <p class="brand">Voz da Manhã</p>
-      <p>Notícia clara de manhã, para ler ou ouvir. Sem anúncio, sustentada por quem lê. Protótipo: matérias e preços de exemplo; cadastro, pagamento e envio ainda não estão ligados.</p>
+      <p>Notícia clara de manhã, para ler ou ouvir. Sem anúncio, sustentada por quem lê. Fase de teste: matérias e preços de exemplo; cadastro de teste ligado, pagamento ainda não.</p>
     </div>
     <nav aria-label="Rodapé">
       <a href="#hoje">Hoje</a>
@@ -857,7 +857,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
     });
   });
 
-  /* ---------- cadastro (protótipo, nada é enviado) ---------- */
+  /* ---------- cadastro real: envia para /api/subscribe (Brevo) ---------- */
   $("#signup-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var name = $("#f-name").value.trim();
@@ -868,15 +868,31 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
     $("#e-email").hidden = okEmail;
     if (!okName) { $("#f-name").focus(); return; }
     if (!okEmail) { $("#f-email").focus(); return; }
-    var first = name.split(" ")[0];
-    $("#confirm-title").textContent = "Tudo certo, " + first + "!";
-    $("#confirm-text").textContent =
-      "Plano " + $("#f-plan").value + ", para " + $("#f-who").value.toLowerCase() +
-      ", chegando às " + $("#f-time").value + " no e-mail " + email + ".";
-    $("#signup-form").hidden = true;
-    var confirm = $("#signup-confirm");
-    confirm.hidden = false;
-    confirm.focus();
+    var btn = $("#signup-form button[type=submit]");
+    btn.disabled = true;
+    btn.textContent = "Cadastrando...";
+    fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, nome: name, plano: $("#f-plan").value, quem: $("#f-who").value, horario: $("#f-time").value })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("falha");
+      return r.json();
+    }).then(function () {
+      var first = name.split(" ")[0];
+      $("#confirm-title").textContent = "Tudo certo, " + first + "!";
+      $("#confirm-text").textContent =
+        "Plano " + $("#f-plan").value + ", para " + $("#f-who").value.toLowerCase() +
+        ", chegando às " + $("#f-time").value + " no e-mail " + email + ".";
+      $("#signup-form").hidden = true;
+      var confirm = $("#signup-confirm");
+      confirm.hidden = false;
+      confirm.focus();
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = "Começar agora";
+      toast("Não consegui cadastrar agora. Confira o e-mail e tente de novo em instantes.");
+    });
   });
   $("#confirm-back").addEventListener("click", function () {
     $("#signup-confirm").hidden = true;
