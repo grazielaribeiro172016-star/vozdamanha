@@ -513,7 +513,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
       <div class="sec-head">
         <p class="eyebrow">Começar</p>
         <h2>Poucas informações. Só o necessário.</h2>
-        <p>Plano, nome, e-mail, quem vai ler e o horário. Sem formulário comprido, sem pedir o que não precisa.</p>
+        <p>Plano, nome, e-mail e quem vai ler. Sem formulário comprido, sem pedir o que não precisa.</p>
       </div>
       <div class="form-card">
         <form id="signup-form" novalidate>
@@ -543,15 +543,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
               <option>Nós dois, em família</option>
             </select>
           </div>
-          <div class="field">
-            <label for="f-time">Que horas a edição deve chegar?</label>
-            <select id="f-time">
-              <option>6h da manhã</option>
-              <option selected>7h da manhã</option>
-              <option>8h da manhã</option>
-              <option>9h da manhã</option>
-            </select>
-          </div>
+          <p class="hint">A edição chega pela manhã, segunda, quarta e quinta nesta fase de teste.</p>
           <button type="submit" class="btn block">Começar agora</button>
           <p class="small muted">Cadastro gratuito nesta fase de teste. Nada é cobrado agora.</p>
         </form>
@@ -874,7 +866,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
     fetch("/api/subscribe", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: email, nome: name, plano: $("#f-plan").value, quem: $("#f-who").value, horario: $("#f-time").value })
+      body: JSON.stringify({ email: email, nome: name, plano: $("#f-plan").value, quem: $("#f-who").value })
     }).then(function (r) {
       if (!r.ok) throw new Error("falha");
       return r.json();
@@ -883,7 +875,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
       $("#confirm-title").textContent = "Tudo certo, " + first + "!";
       $("#confirm-text").textContent =
         "Plano " + $("#f-plan").value + ", para " + $("#f-who").value.toLowerCase() +
-        ", chegando às " + $("#f-time").value + " no e-mail " + email + ".";
+        ", chegando pela manhã no e-mail " + email + ".";
       $("#signup-form").hidden = true;
       var confirm = $("#signup-confirm");
       confirm.hidden = false;
