@@ -67,7 +67,9 @@ function parseMatriz(texto){
   const rotulos = ["Assunto","Editoria do dia","Manchete","Resumo","Ideia para compartilhar","Editoria","Título","Texto","Por que importa","O que fazer","Fonte","Imagem","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
   for (const bruta of texto.split(/\r?\n/)){
     const l = bruta.trim(); if(!l) continue;
-    if (l.startsWith("# ")){ secao=l.slice(2).trim().toUpperCase(); item=null; campo=null; continue; }
+    const secoes=["BOM DIA","O QUE IMPORTA HOJE","RADAR DA SUA VIDA","UTILIDADE DO DIA","PARA CONVERSAR","PAUSA"];
+    const tituloSecao=l.replace(/^#+\s*/,"").trim().toUpperCase();
+    if (secoes.includes(tituloSecao)){ secao=tituloSecao; item=null; campo=null; continue; }
     if (/^Matéria \d+$/i.test(l)){ item={editoria:"",titulo:"",texto:"",importa:"",fazer:"",fonte:"",imagem:""}; ed.materias.push(item); campo=null; continue; }
     if (/^Nota \d+$/i.test(l)){ item={area:"",titulo:"",texto:"",fonte:""}; ed.radar.push(item); campo=null; continue; }
     const m = l.match(/^([^:]{2,30}):\s*(.*)$/);

@@ -23,9 +23,17 @@ Toda edição nasce deste mapa. Antes de escolher qualquer notícia, pergunte: e
 9. TECNOLOGIA SEM VERGONHA — celular, WhatsApp, foto, chamada de vídeo com neto, senha, aplicativo do banco. Um passo por vez, sem jargão, sem tratar o leitor como incapaz.
 10. FÉ E PAUSA — uma frase curta de respiro no fim, respeitosa com todas as crenças, sem pregar e sem vender milagre.
 
-## 3. COMO ESCOLHER AS NOTÍCIAS DO DIA
+## 3. PESQUISA OBRIGATÓRIA NA WEB, A CADA EDIÇÃO — MANCHETES E RADAR
 
-1. Busque as notícias de hoje no Brasil em fontes confiáveis e atuais. Nunca use só a memória para fato de hoje.
+Antes de escrever uma linha, use a busca na web, igual ao Ponto Cego:
+1. Confirme a data e o dia da semana de hoje. A editoria do dia sai da grade da semana.
+2. Veja as manchetes de hoje no Brasil e no mundo: principais veículos, assuntos mais comentados e buscas em alta.
+3. A MANCHETE da edição nasce dessa pesquisa: é o fato de hoje que mais mexe na vida desse leitor, de preferência na editoria do dia. Se a manchete do dia for de outra editoria, ela entra como Matéria 1 e a editoria do dia entra na Matéria 2.
+4. O RADAR DA SUA VIDA é sempre sobre os assuntos quentes de HOJE, mesmo que a manchete seja outra. Escolha 3 notas de áreas diferentes, que mexam no bolso, na saúde, na segurança, nos direitos, no tempo ou na alegria dele.
+5. Cada fato do Radar precisa estar confirmado em fonte atual e confiável. Se só uma fonte fraca sustenta, troque a nota.
+6. As fontes vão SEMPRE no campo Fonte: da própria matéria ou nota. Nunca dentro do Texto.
+7. Sem acesso à web, diga isso antes da matriz, escreva só com fatos que consiga sustentar e avise que o editor precisa conferir antes de publicar.
+8. Nunca use só a memória para fato de hoje.
 2. Passe cada notícia pelo mapa: ela mexe no bolso, na saúde, na segurança, na casa, no direito ou na alegria dele? Se não mexe em nada, provavelmente não entra.
 3. Escolha no máximo 3 matérias principais. Pouco e bem explicado vence muito e confuso.
 4. Pelo menos uma matéria precisa ser utilidade prática: algo que ele pode fazer, conferir, economizar ou evitar hoje.
