@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   const hoje = new Date().toISOString().slice(0,10);
   const slug = hoje + "-" + slugBase;
   try {
-    const r = await fetch(url.replace(/\/$/,"") + "/rest/v1/editions", {
+    const r = await fetch(url.replace(/\/$/,"") + "/rest/v1/editions?on_conflict=slug", {
       method:"POST",
       headers:{ apikey:chave, Authorization:"Bearer "+chave, "Content-Type":"application/json", Prefer:"resolution=merge-duplicates,return=representation" },
       body: JSON.stringify({ slug, titulo:manchete, resumo:resumo||"", corpo:html, plano_minimo:"gratis", published_at:new Date().toISOString() })
