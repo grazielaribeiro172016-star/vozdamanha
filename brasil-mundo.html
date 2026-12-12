@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasil e mundo sem gritaria — Voz da Manhã</title><style>
+body{margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16;font-size:20px;line-height:1.65}
+.topo{background:#12264a;color:#f5b26b;font-family:Arial,sans-serif;letter-spacing:3px;font-size:13px;padding:22px;border-radius:0 0 16px 16px}
+main{max-width:800px;margin:0 auto;padding:30px 22px 70px}h1{color:#12264a;font-size:36px;line-height:1.25}h2{color:#12264a;font-size:26px}
+a{color:#c75b0a}.cartao{background:#fff;border:1px solid #e3dacb;border-radius:14px;padding:22px;margin:18px 0}
+button{background:#e86a17;color:#fff;border:0;border-radius:10px;padding:14px 20px;font-family:Arial,sans-serif;font-weight:700;font-size:17px;cursor:pointer;margin:10px 8px 10px 0}
+.dia{font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;color:#c75b0a;font-weight:700}
+</style></head><body><div class="topo">VOZ DA MANHÃ</div><main><p class="dia">SEXTA-FEIRA</p><h1>Brasil e mundo sem gritaria</h1><p>O fato do dia e o que muda para você.</p>
+<button onclick="ouvir()">▶ Ouvir esta página</button><button onclick="parar()">Parar</button>
+<div class="cartao"><h2>Notícia boa é a que responde: o que muda na minha vida?</h2><p>Toda sexta, a gente resume o fato mais importante da semana em linguagem simples: o que aconteceu, por que importa e o que muda para quem é aposentado, usa o SUS e faz mercado.</p><p>Sem torcida partidária, sem apelido e sem medo fabricado. Fato com fonte, para você formar sua opinião com calma.</p><p>Se nada mudar na sua vida, a gente diz isso também. Respeitar seu tempo faz parte da notícia.</p>
+<p>Fonte: <a href="https://www.gov.br">https://www.gov.br</a></p></div>
+<p>As matérias novas desta editoria entram aqui toda semana, e as antigas ficam no arquivo para ouvir quando quiser.</p>
+<p><a href="/portal.html">Todas as editorias</a> · <a href="/">Página inicial</a> · <a href="/arquivo.html">Arquivo de edições</a></p>
+</main><script>
+function ouvir(){speechSynthesis.cancel();const t=document.querySelector('main').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
+function parar(){speechSynthesis.cancel();}
+</script></body></html>
