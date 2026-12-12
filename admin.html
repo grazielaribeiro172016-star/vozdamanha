@@ -53,8 +53,9 @@ Imagem: "></textarea>
   <div id="previa"></div>
   <label for="assunto">Assunto do e-mail</label>
   <input id="assunto" placeholder="Preenchido pela matriz — pode editar">
-  <button class="secundario" id="criar">Criar no Brevo sem enviar (conferir antes)</button>
-  <button class="enviar" id="enviar">Enviar para a lista do Voz da Manhã</button>
+  <button class="principal" id="publicar">Publicar no site</button>
+  <button class="secundario" id="criar">Criar newsletter no Brevo sem enviar (conferir antes)</button>
+  <button class="enviar" id="enviar">Enviar newsletter para a lista</button>
   <p id="aviso" role="status"></p>
 </main>
 <script>
@@ -187,6 +188,18 @@ async function mandar(teste){
     $("#aviso").textContent = d.ok ? "✅ " + d.aviso : "⚠️ " + (d.erro || "Algo deu errado") + (d.detalhe ? " (" + d.detalhe + ")" : "");
   }catch(e){ $("#aviso").textContent = "⚠️ Não consegui falar com o servidor. Tente de novo."; }
 }
+$("#publicar").onclick = async () => {
+  if (!edicao) $("#preencher").click(); if (!edicao) return;
+  if (!confirm("Publicar esta edição no site, no arquivo público?")) return;
+  $("#aviso").textContent = "Publicando no site...";
+  try{
+    const r = await fetch("/api/publicar-edicao", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ senha: $("#senha").value, manchete: edicao.manchete, resumo: edicao.resumo, html: montarHtml(edicao) }) });
+    const d = await r.json().catch(()=>({}));
+    $("#aviso").innerHTML = d.ok ? "✅ " + d.aviso + ' <a href="' + d.link + '" target="_blank">Abrir a edição publicada</a>'
+      : "⚠️ " + (d.erro || "Algo deu errado") + (d.detalhe ? " (" + d.detalhe + ")" : "");
+  }catch(e){ $("#aviso").textContent = "⚠️ Não consegui falar com o servidor. Tente de novo."; }
+};
 $("#criar").onclick = () => mandar(true);
 $("#enviar").onclick = () => mandar(false);
 </script>

@@ -2,4 +2,11 @@
 <title>Arquivo de edições — Voz da Manhã</title><style>body{margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16;font-size:19px;line-height:1.65}
 main{max-width:760px;margin:0 auto;padding:34px 22px 70px}h1{color:#12264a;font-size:34px;line-height:1.25}a{color:#c75b0a}
 .topo{background:#12264a;color:#f5b26b;font-family:Arial,sans-serif;letter-spacing:3px;font-size:13px;padding:22px;border-radius:0 0 16px 16px}</style></head>
-<body><div class="topo">VOZ DA MANHÃ</div><main><h1>Arquivo de edições</h1><p>As edições publicadas ficam guardadas aqui, para ouvir ou ler com letra grande quando quiser.</p><p><strong>Edição de teste</strong> — bom dia, sem pressa e sem medo: como confirmar uma mensagem estranha antes de pagar qualquer coisa. Enviada para a lista de teste em dezembro de 2026.</p><p>A primeira edição regular chega na segunda-feira de manhã, para quem está na lista.</p><p><a href="/">Voltar para a página inicial</a></p></main></body></html>
+<body><div class="topo">VOZ DA MANHÃ</div><main><h1>Arquivo de edições</h1><p>As edições publicadas ficam guardadas aqui, para ouvir ou ler com letra grande quando quiser.</p><p><strong>Edição de teste</strong> — bom dia, sem pressa e sem medo: como confirmar uma mensagem estranha antes de pagar qualquer coisa. Enviada para a lista de teste em dezembro de 2026.</p><p>A primeira edição regular chega na segunda-feira de manhã, para quem está na lista.</p><p><a href="/">Voltar para a página inicial</a></p><div id="lista"><p>Carregando edições publicadas…</p></div></main>
+<script>
+fetch("/api/edicoes").then(r=>r.json()).then(d=>{
+  const l=document.getElementById("lista");
+  if(!d.edicoes||!d.edicoes.length){l.innerHTML="<p>A primeira edição regular chega segunda-feira de manhã.</p>";return;}
+  l.innerHTML=d.edicoes.map(e=>'<div class="cartao"><h2><a href="/edicao.html?e='+e.slug+'">'+e.titulo+'</a></h2><p>'+(e.resumo||"")+'</p></div>').join("");
+}).catch(()=>{});
+</script></body></html>
