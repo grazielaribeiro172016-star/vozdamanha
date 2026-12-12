@@ -17,8 +17,8 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         name: "Voz da Manhã — " + assunto,
         subject: assunto,
-        sender: { name: "Voz da Manhã", email: "edicao@ptcego.com.br" },
-        replyTo: "oi@ptcego.com.br",
+        sender: { name: "Voz da Manhã", email: "grazielaribeiro172016@gmail.com" },
+        replyTo: "grazielaribeiro172016@gmail.com",
         type: "classic",
         htmlContent: html,
         recipients: { listIds: [listId] },
