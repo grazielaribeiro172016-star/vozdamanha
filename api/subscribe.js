@@ -43,5 +43,38 @@ export default async function handler(req, res) {
   if (failed) {
     return res.status(502).json({ error: 'Não consegui cadastrar agora', results });
   }
+
+  // Boas-vindas automático pelo Brevo (transacional). Se falhar, o cadastro continua válido.
+  if (process.env.BREVO_API_KEY) {
+    try {
+      const w = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          sender: { name: 'Voz da Manhã', email: 'grazielaribeiro172016@gmail.com' },
+          replyTo: { name: 'Voz da Manhã', email: 'grazielaribeiro172016@gmail.com' },
+          to: [{ email, name: nome || undefined }],
+          subject: 'Bem-vindo ao Voz da Manhã ☀️',
+          htmlContent: `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16">
+          <div style="max-width:640px;margin:0 auto;padding:0 0 34px">
+            <div style="background:#12264a;padding:26px 22px;border-radius:0 0 16px 16px">
+              <p style="font-family:Arial,sans-serif;font-size:13px;letter-spacing:3px;margin:0;color:#f5b26b">VOZ DA MANHÃ</p>
+              <p style="font-size:16px;margin:8px 0 0;color:#eef3fa">A notícia resumida, com letra grande e botão de ouvir.</p>
+            </div>
+            <div style="padding:28px 22px 0">
+              <h1 style="font-size:30px;line-height:1.25;margin:0 0 16px;color:#12264a">Que bom ter você aqui.</h1>
+              <p style="font-size:19px;line-height:1.65">Você entrou na lista de teste do <strong>Voz da Manhã</strong>: a notícia da manhã, resumida, em letra grande — e com botão para <strong>ouvir</strong> em vez de ler, se preferir.</p>
+              <p style="font-size:19px;line-height:1.65">Nesta fase de teste, a edição chega pela manhã de <strong>segunda, quarta e quinta</strong>. Sem anúncio, sem pressa e sem cobrança.</p>
+              <p style="font-size:19px;line-height:1.65">Enquanto a primeira edição não chega, conheça a página e teste o botão Ouvir: <a href="https://vozdamanha.vercel.app" style="color:#c75b0a">vozdamanha.vercel.app</a></p>
+              <p style="font-size:19px;line-height:1.65">E me conta uma coisa, respondendo este e-mail: <strong>o que você mais quer ouvir de manhã — notícia do Brasil, saúde, dinheiro ou esporte?</strong> Quem lê aqui é gente de verdade.</p>
+              <p style="font-size:19px;line-height:1.65">Até a próxima manhã,<br><strong>Equipe Voz da Manhã</strong></p>
+              <p style="font-size:15px;color:#6b6257;line-height:1.6">Se não foi você que se cadastrou, é só ignorar este e-mail. Sem problema nenhum.</p>
+            </div>
+          </div></body></html>`
+        })
+      });
+      results.boasVindas = w.status;
+    } catch (e) { results.boasVindas = 'falhou'; }
+  }
   return res.status(200).json({ ok: true, results });
 }
