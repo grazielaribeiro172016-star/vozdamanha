@@ -6,7 +6,7 @@ main{max-width:800px;margin:0 auto;padding:30px 22px 70px}h1{color:#12264a;font-
 a{color:#c75b0a}.cartao{background:#fff;border:1px solid #e3dacb;border-radius:14px;padding:22px;margin:18px 0}
 button{background:#e86a17;color:#fff;border:0;border-radius:10px;padding:14px 20px;font-family:Arial,sans-serif;font-weight:700;font-size:17px;cursor:pointer;margin:10px 8px 10px 0}
 .dia{font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;color:#c75b0a;font-weight:700}
-</style></head><body><div class="topo">VOZ DA MANHÃ</div><main><div id="conteudo"><p>Carregando a edição…</p></div>
+</style></head><body><div class="topo">VOZ DA MANHÃ</div><main><button onclick="ouvir()">▶ Ouvir esta edição</button><button onclick="parar()">Parar</button><div id="conteudo"><p>Carregando a edição…</p></div>
 <p><a href="/arquivo.html">Arquivo de edições</a> · <a href="/portal.html">Editorias</a> · <a href="/">Página inicial</a></p></main>
 <script>
 const slug=new URLSearchParams(location.search).get("e")||"";
@@ -15,4 +15,6 @@ fetch("/api/edicoes?e="+encodeURIComponent(slug)).then(r=>r.json()).then(d=>{
   document.getElementById("conteudo").innerHTML = e ? e.corpo : "<h1>Edição não encontrada</h1><p>Veja o arquivo de edições.</p>";
   if(e) document.title=e.titulo+" — Voz da Manhã";
 }).catch(()=>{document.getElementById("conteudo").innerHTML="<p>Não consegui carregar. Tente de novo.</p>";});
+function ouvir(){speechSynthesis.cancel();const t=document.getElementById("conteudo").innerText;const f=new SpeechSynthesisUtterance(t);f.lang="pt-BR";f.rate=.95;speechSynthesis.speak(f);}
+function parar(){speechSynthesis.cancel();}
 </script></body></html>

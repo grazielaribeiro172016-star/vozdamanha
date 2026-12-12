@@ -140,7 +140,7 @@ function montarHtml(ed){
     ${ed.conversar?`<h2 style="font-size:24px;margin:34px 0 10px;color:#12264a">Para conversar</h2><p style="font-size:19px;line-height:1.65">${esc(ed.conversar)}</p>`:""}
     ${ed.pausa?`<p style="font-size:19px;line-height:1.65;font-style:italic">${esc(ed.pausa)}</p>`:""}
     <hr style="border:0;border-top:2px solid #f5b26b;margin:34px 0 18px">
-    <p style="font-size:16px;line-height:1.6">Quer ouvir esta edição em áudio, com letra grande? Abra o Voz da Manhã: <a href="https://vozdamanha.vercel.app" style="color:#c75b0a">vozdamanha.vercel.app</a></p>
+    <p style="font-size:16px;line-height:1.6">Quer ouvir esta edição em áudio, com letra grande? Abra o Voz da Manhã: <a href="https://vozdamanha.com.br" style="color:#c75b0a">vozdamanha.com.br</a></p>
     <p style="font-size:16px;line-height:1.6">Responda este e-mail se algo ficou difícil de entender. A gente lê tudo.</p>
     <p style="font-size:14px;color:#6b6257">Você recebe porque se cadastrou no Voz da Manhã, em fase de teste. Para sair, use o link de descadastro no rodapé.</p>
     </div>
@@ -149,7 +149,7 @@ function montarHtml(ed){
 $("#copiar-prompt").onclick = async () => {
   try{ const t = await (await fetch("/prompt.txt")).text(); await navigator.clipboard.writeText(t);
     $("#aviso").textContent = "Prompt copiada. Cole na IA, receba a edição pronta e cole o resultado na matriz."; }
-  catch(e){ $("#aviso").textContent = "Não consegui copiar. Abra vozdamanha.vercel.app/prompt.txt e copie de lá."; }
+  catch(e){ $("#aviso").textContent = "Não consegui copiar. Abra vozdamanha.com.br/prompt.txt e copie de lá."; }
 };
 $("#preencher").onclick = () => {
   edicao = parseMatriz($("#matriz").value);
