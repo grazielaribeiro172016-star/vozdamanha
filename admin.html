@@ -39,7 +39,7 @@ Fonte: https://exemplo.com/noticia
 Outro texto curto.
 
 Fonte: https://exemplo.com/outra"></textarea>
-  <p class="hint">Formato: <code>#</code> título da edição · linha seguinte = resumo · <code>##</code> título de cada matéria · <code>Fonte:</code> link da fonte.</p>
+  <p class="hint">Formato: <code>#</code> título da edição · linha seguinte = resumo · <code>##</code> título de cada matéria · <code>Fonte:</code> link da fonte · <code>Imagem:</code> link da imagem da matéria, se tiver.</p>
   <button class="secundario" id="copiar-prompt">Copiar prompt para IA</button>
   <button class="principal" id="preencher">Preencher tudo com um botão</button>
   <button class="secundario" id="ouvir">Ouvir a edição</button>
@@ -59,8 +59,9 @@ function parseMatriz(texto){
   const ed = { titulo:"", resumo:"", materias:[] }; let atual = null;
   for (const linha of texto.split(/\r?\n/)){
     const l = linha.trim();
-    if (l.startsWith("## ")){ atual = { titulo:l.slice(3).trim(), paragrafos:[], fonte:"" }; ed.materias.push(atual); }
+    if (l.startsWith("## ")){ atual = { titulo:l.slice(3).trim(), paragrafos:[], fonte:"", imagem:"" }; ed.materias.push(atual); }
     else if (l.startsWith("# ")){ ed.titulo = l.slice(2).trim(); }
+    else if (/^imagem:/i.test(l)){ if (atual) atual.imagem = l.replace(/^imagem:\s*/i,"").trim(); }
     else if (/^fonte:/i.test(l)){ if (atual) atual.fonte = l.replace(/^fonte:\s*/i,"").trim(); }
     else if (l){ if (atual) atual.paragrafos.push(l); else if (!ed.resumo) ed.resumo = l; else ed.resumo += " " + l; }
   }
@@ -68,19 +69,25 @@ function parseMatriz(texto){
 }
 function montarHtml(ed){
   const materias = ed.materias.map(m => `
-    <h2 style="font-size:24px;line-height:1.3;margin:30px 0 10px">${esc(m.titulo)}</h2>
+    <h2 style="font-size:24px;line-height:1.3;margin:30px 0 10px;color:#12264a">${esc(m.titulo)}</h2>
+    ${m.imagem ? `<img src="${esc(m.imagem)}" alt="" style="width:100%;border-radius:12px;margin:0 0 14px">` : ""}
     ${m.paragrafos.map(p => `<p style="font-size:19px;line-height:1.65;margin:0 0 14px">${esc(p)}</p>`).join("")}
-    ${m.fonte ? `<p style="font-size:15px;margin:0 0 14px">Fonte: <a href="${esc(m.fonte)}" style="color:#c2540a">${esc(m.fonte)}</a></p>` : ""}`).join("");
-  return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#faf6ef;font-family:Georgia,serif;color:#1d1a16">
-  <div style="max-width:640px;margin:0 auto;padding:34px 22px">
-    <p style="font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;margin:0 0 18px">VOZ DA MANHÃ</p>
-    <h1 style="font-size:32px;line-height:1.25;margin:0 0 14px">${esc(ed.titulo)}</h1>
+    ${m.fonte ? `<p style="font-size:15px;margin:0 0 14px">Fonte: <a href="${esc(m.fonte)}" style="color:#c75b0a">${esc(m.fonte)}</a></p>` : ""}`).join("");
+  return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16">
+  <div style="max-width:640px;margin:0 auto;padding:0 0 34px">
+    <div style="background:#12264a;padding:26px 22px;border-radius:0 0 16px 16px">
+      <p style="font-family:Arial,sans-serif;font-size:13px;letter-spacing:3px;margin:0;color:#f5b26b">VOZ DA MANHÃ</p>
+      <p style="font-size:16px;margin:8px 0 0;color:#eef3fa">A notícia resumida, com letra grande e botão de ouvir.</p>
+    </div>
+    <div style="padding:28px 22px 0">
+    <h1 style="font-size:32px;line-height:1.25;margin:0 0 14px;color:#12264a">${esc(ed.titulo)}</h1>
     <p style="font-size:20px;line-height:1.6;margin:0 0 10px">${esc(ed.resumo)}</p>
     ${materias}
-    <hr style="border:0;border-top:1px solid #d8cfc0;margin:34px 0 18px">
-    <p style="font-size:16px;line-height:1.6">Quer ouvir esta edição em áudio, com letra grande? Abra o Voz da Manhã: <a href="https://vozdamanha.vercel.app" style="color:#c2540a">vozdamanha.vercel.app</a></p>
+    <hr style="border:0;border-top:2px solid #f5b26b;margin:34px 0 18px">
+    <p style="font-size:16px;line-height:1.6">Quer ouvir esta edição em áudio, com letra grande? Abra o Voz da Manhã: <a href="https://vozdamanha.vercel.app" style="color:#c75b0a">vozdamanha.vercel.app</a></p>
     <p style="font-size:16px;line-height:1.6">Responda este e-mail se algo ficou difícil de entender. A gente lê tudo.</p>
     <p style="font-size:14px;color:#6b6257">Você recebe porque se cadastrou no Voz da Manhã, em fase de teste. Para sair, use o link de descadastro no rodapé.</p>
+    </div>
   </div></body></html>`;
 }
 $("#copiar-prompt").onclick = async () => {
