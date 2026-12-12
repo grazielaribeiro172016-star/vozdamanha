@@ -64,13 +64,13 @@ const esc = t => String(t||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",
 function parseMatriz(texto){
   const ed = {assunto:"",editoriaDia:"",manchete:"",resumo:"",compartilhar:"",bomDia:"",materias:[],radar:[],utilidade:{titulo:"",passos:[]},conversar:"",pausa:""};
   let secao="", item=null, campo=null;
-  const rotulos = ["Assunto","Editoria do dia","Manchete","Resumo","Ideia para compartilhar","Editoria","Título","Texto","Por que importa","O que fazer","Fonte","Imagem","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
+  const rotulos = ["Assunto","Editoria do dia","Manchete","Resumo","Ideia para compartilhar","Editoria","Título","Texto","Por que importa","O que fazer","Fonte","Imagem","Desenho","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
   for (const bruta of texto.split(/\r?\n/)){
     const l = bruta.trim(); if(!l) continue;
     const secoes=["BOM DIA","O QUE IMPORTA HOJE","RADAR DA SUA VIDA","UTILIDADE DO DIA","PARA CONVERSAR","PAUSA"];
     const tituloSecao=l.replace(/^#+\s*/,"").trim().toUpperCase();
     if (secoes.includes(tituloSecao)){ secao=tituloSecao; item=null; campo=null; continue; }
-    if (/^Matéria \d+$/i.test(l)){ item={editoria:"",titulo:"",texto:"",importa:"",fazer:"",fonte:"",imagem:""}; ed.materias.push(item); campo=null; continue; }
+    if (/^Matéria \d+$/i.test(l)){ item={editoria:"",titulo:"",texto:"",importa:"",fazer:"",fonte:"",imagem:"",desenho:""}; ed.materias.push(item); campo=null; continue; }
     if (/^Nota \d+$/i.test(l)){ item={area:"",titulo:"",texto:"",fonte:""}; ed.radar.push(item); campo=null; continue; }
     const m = l.match(/^([^:]{2,30}):\s*(.*)$/);
     if (m && rotulos.includes(m[1].trim())){
@@ -94,6 +94,7 @@ function parseMatriz(texto){
         else if (rot==="O que fazer") item.fazer=val;
         else if (rot==="Fonte") item.fonte=val;
         else if (rot==="Imagem") item.imagem=val;
+        else if (rot==="Desenho") item.desenho=val;
       }
       continue;
     }
@@ -157,7 +158,7 @@ $("#preencher").onclick = () => {
   $("#previa").innerHTML = `<div class="card"><h2>Resumo da edição</h2>` +
     linha("Assunto",edicao.assunto)+linha("Editoria do dia",edicao.editoriaDia)+linha("Manchete",edicao.manchete)+
     linha("Resumo",edicao.resumo)+linha("Ideia para compartilhar",edicao.compartilhar)+linha("Bom dia",edicao.bomDia)+
-    edicao.materias.map((m,i)=>`<h3>Matéria ${i+1} — ${esc(m.titulo)}</h3>`+linha("Editoria",m.editoria)+m.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")+linha("Por que importa",m.importa)+linha("O que fazer",m.fazer)+linha("Fonte",m.fonte)+linha("Imagem",m.imagem)).join("") +
+    edicao.materias.map((m,i)=>`<h3>Matéria ${i+1} — ${esc(m.titulo)}</h3>`+linha("Editoria",m.editoria)+m.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")+linha("Por que importa",m.importa)+linha("O que fazer",m.fazer)+linha("Fonte",m.fonte)+linha("Desenho",m.desenho)+linha("Imagem",m.imagem)).join("") +
     `<h3>Radar da sua vida: ${edicao.radar.length} de 3 notas</h3>` +
     edicao.radar.map((n,i)=>linha("Nota "+(i+1), n.area+" — "+n.titulo+". "+n.texto)).join("") +
     linha("Utilidade do dia",edicao.utilidade.titulo)+linha("Passos",edicao.utilidade.passos.join(" · "))+

@@ -102,7 +102,8 @@ Texto: o que aconteceu, em frases curtas, um parágrafo por linha
 Por que importa: uma ou duas frases, o que muda na vida do leitor
 O que fazer: ação concreta de hoje, ou "Nada por enquanto" se não houver
 Fonte: link completo da fonte
-Imagem: link da imagem, ou deixe vazio
+Desenho: descrição da ilustração desta matéria, em uma frase, cena concreta sem texto
+Imagem: deixe vazio, o editor preenche com o link da ilustração pronta
 Matéria 2
 Editoria: editoria desta matéria
 Título: título curto e concreto
@@ -110,7 +111,8 @@ Texto: o que aconteceu
 Por que importa: o que muda na vida do leitor
 O que fazer: ação concreta, ou "Nada por enquanto"
 Fonte: link completo da fonte
-Imagem: link da imagem, ou deixe vazio
+Desenho: descrição da ilustração desta matéria, em uma frase, cena concreta sem texto
+Imagem: deixe vazio, o editor preenche com o link da ilustração pronta
 Matéria 3
 Editoria: editoria desta matéria
 Título: título curto e concreto
@@ -118,7 +120,8 @@ Texto: o que aconteceu
 Por que importa: o que muda na vida do leitor
 O que fazer: ação concreta, ou "Nada por enquanto"
 Fonte: link completo da fonte
-Imagem: link da imagem, ou deixe vazio
+Desenho: descrição da ilustração desta matéria, em uma frase, cena concreta sem texto
+Imagem: deixe vazio, o editor preenche com o link da ilustração pronta
 
 # RADAR DA SUA VIDA
 Nota 1
@@ -153,6 +156,7 @@ Regras do formato:
 - No máximo 3 matérias. Se só houver 2 boas, entregue 2 e apague o bloco da Matéria 3 inteiro.
 - Radar: exatamente 3 notas, de áreas diferentes, só com fato confirmado hoje. Sem fato, troque a área.
 - Cada matéria nasce no SUCCESs: simplicidade, inesperado, concretude, credibilidade com fonte, emoção e história que vira conversa.
+- IMAGEM: cada matéria tem ilustração em aquarela e pastel, azul-marinho, laranja do nascer do sol e creme, sem texto, sem foto gritante, espírito de revista séria. O campo Desenho descreve a cena; o campo Imagem fica vazio para o editor colar o link da ilustração gerada e hospedada. Nunca invente link de imagem.
 - Fonte sempre no campo Fonte:, nunca dentro do Texto.
 - Um parágrafo por linha no Texto de cada matéria.
 - Não repita a manchete no corpo. Não escreva saudação com nome do leitor.
