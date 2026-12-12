@@ -20,7 +20,17 @@ export default async function handler(req, res) {
       body: JSON.stringify({ slug, titulo:manchete, resumo:resumo||"", corpo:html, plano_minimo:"gratis", published_at:new Date().toISOString() })
     });
     const d = await r.json().catch(()=>({}));
-    if (!r.ok) return res.status(502).json({ ok:false, erro:"Supabase recusou publicar", detalhe:(d.message||d.hint||r.status)+"" });
+    if (!r.ok) {
+      const bruto = ((d.message||"")+" "+(d.hint||"")).toLowerCase();
+      let motivo = "O banco de dados recusou publicar. Tente de novo em alguns minutos.";
+      if (bruto.includes("duplicate key") || bruto.includes("unique constraint"))
+        motivo = "Esta edição já está publicada no site, com o mesmo título e a mesma data. Não precisa publicar de novo. Se mudou o texto, recarregue a página e clique outra vez para atualizar.";
+      else if (bruto.includes("row-level security") || bruto.includes("violates row-level"))
+        motivo = "Falta a chave de serviço do Supabase na Vercel (SUPABASE_SERVICE_ROLE_KEY), ou ela ainda não foi republicada. Sem ela, o site lê edições, mas não grava.";
+      else if (bruto.includes("jwt") || bruto.includes("invalid api key") || bruto.includes("unauthorized"))
+        motivo = "A chave do Supabase que está na Vercel não foi aceita. Confira se colou a chave service_role inteira, sem espaço no começo ou no fim.";
+      return res.status(502).json({ ok:false, erro:motivo });
+    }
     return res.status(200).json({ ok:true, slug, link:"/edicao.html?e="+slug, aviso:"Edição publicada no site." });
   } catch(e){ return res.status(502).json({ ok:false, erro:"Falha de rede ao falar com o Supabase" }); }
 }
