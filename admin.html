@@ -23,25 +23,31 @@
 <body>
 <main>
   <h1>Admin — Voz da Manhã</h1>
-  <p class="sub">Cole a edição na matriz, aperte um botão, confira e envie. Igual ao Ponto Cego, só que enxuto: poucas matérias, texto curto, letra grande.</p>
+  <p class="sub">Cole aqui o texto completo da edição, vindo da prompt-mestre, e clique em Preencher campos. Cada campo vai para o seu lugar, igual ao Ponto Cego.</p>
   <label for="senha">Sua senha do admin</label>
   <input id="senha" type="password" autocomplete="current-password" placeholder="A senha que você colocou na Vercel (ADMIN_SENHA)">
   <label for="matriz">Matriz da edição — cole tudo aqui</label>
-  <textarea id="matriz" placeholder="# Título da edição de hoje
-Resumo de uma frase para abrir o e-mail.
+  <textarea id="matriz" placeholder="Assunto: ...
+Editoria do dia: Bolso
+Manchete: ...
+Resumo: ...
+Ideia para compartilhar: ...
 
-## Primeira matéria
-Texto curto, em linguagem simples.
+# BOM DIA
+Texto: ...
 
-Fonte: https://exemplo.com/noticia
-
-## Segunda matéria
-Outro texto curto.
-
-Fonte: https://exemplo.com/outra"></textarea>
-  <p class="hint">Formato: <code>#</code> título da edição · linha seguinte = resumo · <code>##</code> título de cada matéria · <code>Fonte:</code> link da fonte · <code>Imagem:</code> link da imagem da matéria, se tiver.</p>
+# O QUE IMPORTA HOJE
+Matéria 1
+Editoria: Bolso
+Título: ...
+Texto: ...
+Por que importa: ...
+O que fazer: ...
+Fonte: https://...
+Imagem: "></textarea>
+  <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt-mestre: Assunto, Editoria do dia, Manchete, Resumo, Matéria 1 a 3, Nota 1 a 3 do Radar, Utilidade, Para conversar e Pausa.</p>
   <button class="secundario" id="copiar-prompt">Copiar prompt para IA</button>
-  <button class="principal" id="preencher">Preencher tudo com um botão</button>
+  <button class="principal" id="preencher">Preencher campos</button>
   <button class="secundario" id="ouvir">Ouvir a edição</button>
   <button class="secundario" id="parar">Parar</button>
   <div id="previa"></div>
@@ -54,25 +60,67 @@ Fonte: https://exemplo.com/outra"></textarea>
 <script>
 const $ = s => document.querySelector(s);
 let edicao = null;
-const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = t => String(t||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function parseMatriz(texto){
-  const ed = { titulo:"", resumo:"", materias:[] }; let atual = null;
-  for (const linha of texto.split(/\r?\n/)){
-    const l = linha.trim();
-    if (l.startsWith("## ")){ atual = { titulo:l.slice(3).trim(), paragrafos:[], fonte:"", imagem:"" }; ed.materias.push(atual); }
-    else if (l.startsWith("# ")){ ed.titulo = l.slice(2).trim(); }
-    else if (/^imagem:/i.test(l)){ if (atual) atual.imagem = l.replace(/^imagem:\s*/i,"").trim(); }
-    else if (/^fonte:/i.test(l)){ if (atual) atual.fonte = l.replace(/^fonte:\s*/i,"").trim(); }
-    else if (l){ if (atual) atual.paragrafos.push(l); else if (!ed.resumo) ed.resumo = l; else ed.resumo += " " + l; }
+  const ed = {assunto:"",editoriaDia:"",manchete:"",resumo:"",compartilhar:"",bomDia:"",materias:[],radar:[],utilidade:{titulo:"",passos:[]},conversar:"",pausa:""};
+  let secao="", item=null, campo=null;
+  const rotulos = ["Assunto","Editoria do dia","Manchete","Resumo","Ideia para compartilhar","Editoria","Título","Texto","Por que importa","O que fazer","Fonte","Imagem","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
+  for (const bruta of texto.split(/\r?\n/)){
+    const l = bruta.trim(); if(!l) continue;
+    if (l.startsWith("# ")){ secao=l.slice(2).trim().toUpperCase(); item=null; campo=null; continue; }
+    if (/^Matéria \d+$/i.test(l)){ item={editoria:"",titulo:"",texto:"",importa:"",fazer:"",fonte:"",imagem:""}; ed.materias.push(item); campo=null; continue; }
+    if (/^Nota \d+$/i.test(l)){ item={area:"",titulo:"",texto:"",fonte:""}; ed.radar.push(item); campo=null; continue; }
+    const m = l.match(/^([^:]{2,30}):\s*(.*)$/);
+    if (m && rotulos.includes(m[1].trim())){
+      const rot=m[1].trim(), val=m[2].trim(); campo=null;
+      if (rot==="Assunto") ed.assunto=val;
+      else if (rot==="Editoria do dia") ed.editoriaDia=val;
+      else if (rot==="Manchete") ed.manchete=val;
+      else if (rot==="Resumo") ed.resumo=val;
+      else if (rot==="Ideia para compartilhar") ed.compartilhar=val;
+      else if (rot==="Pergunta") ed.conversar=val;
+      else if (rot.startsWith("Passo")) ed.utilidade.passos.push(val);
+      else if (rot==="Texto" && secao==="BOM DIA") ed.bomDia=val;
+      else if (rot==="Texto" && secao==="PAUSA") ed.pausa=val;
+      else if (rot==="Título" && secao.startsWith("UTILIDADE")) ed.utilidade.titulo=val;
+      else if (item){
+        if (rot==="Editoria") item.editoria=val;
+        else if (rot==="Área") item.area=val;
+        else if (rot==="Título") item.titulo=val;
+        else if (rot==="Texto"){ item.texto=val; campo=item; }
+        else if (rot==="Por que importa") item.importa=val;
+        else if (rot==="O que fazer") item.fazer=val;
+        else if (rot==="Fonte") item.fonte=val;
+        else if (rot==="Imagem") item.imagem=val;
+      }
+      continue;
+    }
+    if (campo) campo.texto += "\n" + l;
   }
+  ed.materias = ed.materias.filter(m=>m.titulo||m.texto);
+  ed.radar = ed.radar.filter(n=>n.titulo||n.texto);
   return ed;
 }
+function contarCampos(ed){
+  let n=0; const tem=v=>{ if(v&&String(v).trim()) n++; };
+  [ed.assunto,ed.editoriaDia,ed.manchete,ed.resumo,ed.compartilhar,ed.bomDia,ed.conversar,ed.pausa,ed.utilidade.titulo].forEach(tem);
+  ed.materias.forEach(m=>Object.values(m).forEach(tem));
+  ed.radar.forEach(m=>Object.values(m).forEach(tem));
+  ed.utilidade.passos.forEach(tem);
+  return n;
+}
 function montarHtml(ed){
-  const materias = ed.materias.map(m => `
-    <h2 style="font-size:24px;line-height:1.3;margin:30px 0 10px;color:#12264a">${esc(m.titulo)}</h2>
-    ${m.imagem ? `<img src="${esc(m.imagem)}" alt="" style="width:100%;border-radius:12px;margin:0 0 14px">` : ""}
-    ${m.paragrafos.map(p => `<p style="font-size:19px;line-height:1.65;margin:0 0 14px">${esc(p)}</p>`).join("")}
-    ${m.fonte ? `<p style="font-size:15px;margin:0 0 14px">Fonte: <a href="${esc(m.fonte)}" style="color:#c75b0a">${esc(m.fonte)}</a></p>` : ""}`).join("");
+  const materias = ed.materias.map(m=>`
+    <p style="font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#c75b0a;font-weight:700;margin:30px 0 4px">${esc((m.editoria||"").toUpperCase())}</p>
+    <h2 style="font-size:24px;line-height:1.3;margin:0 0 10px;color:#12264a">${esc(m.titulo)}</h2>
+    ${m.imagem?`<img src="${esc(m.imagem)}" alt="" style="width:100%;border-radius:12px;margin:0 0 14px">`:""}
+    ${m.texto.split("\n").map(p=>`<p style="font-size:19px;line-height:1.65;margin:0 0 14px">${esc(p)}</p>`).join("")}
+    ${m.importa?`<p style="font-size:19px;line-height:1.65;margin:0 0 14px"><strong>Por que importa:</strong> ${esc(m.importa)}</p>`:""}
+    ${m.fazer?`<p style="font-size:19px;line-height:1.65;margin:0 0 14px"><strong>O que fazer:</strong> ${esc(m.fazer)}</p>`:""}
+    ${m.fonte?`<p style="font-size:15px;margin:0 0 14px">Fonte: <a href="${esc(m.fonte)}" style="color:#c75b0a">${esc(m.fonte)}</a></p>`:""}`).join("");
+  const radar = ed.radar.length?`<h2 style="font-size:24px;margin:34px 0 10px;color:#12264a">Radar da sua vida</h2>`+ed.radar.map(n=>`
+    <p style="font-size:19px;line-height:1.65;margin:0 0 14px"><strong>${esc(n.area)} — ${esc(n.titulo)}.</strong> ${esc(n.texto)} ${n.fonte?`<a href="${esc(n.fonte)}" style="color:#c75b0a">Fonte</a>`:""}</p>`).join(""):"";
+  const util = ed.utilidade.titulo?`<h2 style="font-size:24px;margin:34px 0 10px;color:#12264a">Utilidade do dia: ${esc(ed.utilidade.titulo)}</h2><ol style="font-size:19px;line-height:1.65">${ed.utilidade.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`:"";
   return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16">
   <div style="max-width:640px;margin:0 auto;padding:0 0 34px">
     <div style="background:#12264a;padding:26px 22px;border-radius:0 0 16px 16px">
@@ -80,9 +128,13 @@ function montarHtml(ed){
       <p style="font-size:16px;margin:8px 0 0;color:#eef3fa">A notícia resumida, com letra grande e botão de ouvir.</p>
     </div>
     <div style="padding:28px 22px 0">
-    <h1 style="font-size:32px;line-height:1.25;margin:0 0 14px;color:#12264a">${esc(ed.titulo)}</h1>
+    ${ed.editoriaDia?`<p style="font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#c75b0a;font-weight:700;margin:0 0 6px">${esc(ed.editoriaDia.toUpperCase())}</p>`:""}
+    <h1 style="font-size:32px;line-height:1.25;margin:0 0 14px;color:#12264a">${esc(ed.manchete)}</h1>
     <p style="font-size:20px;line-height:1.6;margin:0 0 10px">${esc(ed.resumo)}</p>
-    ${materias}
+    ${ed.bomDia?`<p style="font-size:19px;line-height:1.65">${esc(ed.bomDia)}</p>`:""}
+    ${materias}${radar}${util}
+    ${ed.conversar?`<h2 style="font-size:24px;margin:34px 0 10px;color:#12264a">Para conversar</h2><p style="font-size:19px;line-height:1.65">${esc(ed.conversar)}</p>`:""}
+    ${ed.pausa?`<p style="font-size:19px;line-height:1.65;font-style:italic">${esc(ed.pausa)}</p>`:""}
     <hr style="border:0;border-top:2px solid #f5b26b;margin:34px 0 18px">
     <p style="font-size:16px;line-height:1.6">Quer ouvir esta edição em áudio, com letra grande? Abra o Voz da Manhã: <a href="https://vozdamanha.vercel.app" style="color:#c75b0a">vozdamanha.vercel.app</a></p>
     <p style="font-size:16px;line-height:1.6">Responda este e-mail se algo ficou difícil de entender. A gente lê tudo.</p>
@@ -97,16 +149,26 @@ $("#copiar-prompt").onclick = async () => {
 };
 $("#preencher").onclick = () => {
   edicao = parseMatriz($("#matriz").value);
-  if (!edicao.titulo || !edicao.materias.length){ $("#aviso").textContent = "A matriz precisa de um título (#) e pelo menos uma matéria (##)."; return; }
-  $("#assunto").value = edicao.titulo;
-  $("#previa").innerHTML = `<div class="card"><h2>${esc(edicao.titulo)}</h2><p>${esc(edicao.resumo)}</p>` +
-    edicao.materias.map(m => `<h3>${esc(m.titulo)}</h3>${m.paragrafos.map(p=>`<p>${esc(p)}</p>`).join("")}${m.fonte?`<p class="hint">Fonte: ${esc(m.fonte)}</p>`:""}`).join("") + `</div>`;
-  $("#aviso").textContent = `Preenchido: título, resumo e ${edicao.materias.length} matéria(s). Confira acima.`;
+  if (!edicao.manchete || !edicao.materias.length){ $("#aviso").textContent = "A matriz precisa de Manchete: e pelo menos Matéria 1, nos rótulos da prompt-mestre."; edicao=null; return; }
+  $("#assunto").value = edicao.assunto || edicao.manchete;
+  const linha=(r,v)=>`<p><strong>${r}:</strong> ${v?esc(v):'<em>vazio</em>'}</p>`;
+  $("#previa").innerHTML = `<div class="card"><h2>Resumo da edição</h2>` +
+    linha("Assunto",edicao.assunto)+linha("Editoria do dia",edicao.editoriaDia)+linha("Manchete",edicao.manchete)+
+    linha("Resumo",edicao.resumo)+linha("Ideia para compartilhar",edicao.compartilhar)+linha("Bom dia",edicao.bomDia)+
+    edicao.materias.map((m,i)=>`<h3>Matéria ${i+1} — ${esc(m.titulo)}</h3>`+linha("Editoria",m.editoria)+m.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")+linha("Por que importa",m.importa)+linha("O que fazer",m.fazer)+linha("Fonte",m.fonte)+linha("Imagem",m.imagem)).join("") +
+    `<h3>Radar da sua vida: ${edicao.radar.length} de 3 notas</h3>` +
+    edicao.radar.map((n,i)=>linha("Nota "+(i+1), n.area+" — "+n.titulo+". "+n.texto)).join("") +
+    linha("Utilidade do dia",edicao.utilidade.titulo)+linha("Passos",edicao.utilidade.passos.join(" · "))+
+    linha("Para conversar",edicao.conversar)+linha("Pausa",edicao.pausa)+`</div>`;
+  $("#aviso").textContent = `Preenchi ${contarCampos(edicao)} campo(s). Veja o resumo abaixo e confira antes de enviar.`;
 };
 $("#ouvir").onclick = () => {
   if (!edicao) $("#preencher").click(); if (!edicao) return;
   speechSynthesis.cancel();
-  const texto = [edicao.titulo, edicao.resumo, ...edicao.materias.flatMap(m => [m.titulo, ...m.paragrafos])].join(". ");
+  const texto = [edicao.bomDia, edicao.manchete, edicao.resumo,
+    ...edicao.materias.flatMap(m=>[m.titulo,m.texto,"Por que importa. "+m.importa,"O que fazer. "+m.fazer]),
+    ...edicao.radar.map(n=>n.area+". "+n.titulo+". "+n.texto),
+    edicao.utilidade.titulo, ...edicao.utilidade.passos, edicao.conversar, edicao.pausa].join(". ");
   const fala = new SpeechSynthesisUtterance(texto); fala.lang = "pt-BR"; fala.rate = 0.95;
   speechSynthesis.speak(fala);
 };
