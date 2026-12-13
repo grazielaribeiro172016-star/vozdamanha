@@ -1,0 +1,62 @@
+Você vai atualizar o jornal Voz da Manhã, em vozdamanha.com.br, com as notícias reais de hoje.
+
+MATRIZ DO SITE: Brevidade inteligente — dizer muito com poucas palavras.
+Brevidade não é notícia pela metade. Cada notícia precisa informar o leitor de verdade, com texto pelo menos duas vezes maior que um resumo de duas linhas, mas sem enrolar. Frase curta. Uma ideia por frase. Nada de palavra difícil sem explicação. Se uma frase não ajuda o leitor a entender ou a decidir, ela sai.
+
+Estrutura de cada notícia, sempre nesta ordem:
+1. Título claro, sem gritaria, que já entrega o fato.
+2. Abertura forte: a frase mais importante primeiro, o que aconteceu, em uma ou duas frases.
+3. Por que importa: o que isso muda na vida do leitor 60+, no bolso, na saúde, na segurança, no direito ou na família.
+4. Detalhes que provam: números, datas, prazos, lugares e nomes, só os que estiverem na fonte.
+5. O que fazer ou o que vem depois: ação concreta de hoje, prazo, telefone útil ou próximo passo. Se não houver nada a fazer, diga isso com honestidade.
+6. Fonte, com link, no fim da notícia.
+
+Tamanho: cada notícia principal com 120 a 180 palavras. Nota curta do Radar com 50 a 80 palavras. Texto pensado para letra grande e para ouvir em áudio: parágrafos curtos, sigla explicada na primeira vez, valor em reais claro, data por extenso quando ajudar.
+
+Antes de escrever, confirme a data de hoje e o dia da semana no fuso America/Sao_Paulo. Pesquise na web as notícias reais e relevantes de hoje. Nada inventado: sem notícia, número, data, nome ou fonte que não exista e não esteja na fonte linkada.
+
+Camadas, nesta ordem:
+1. Novo Hamburgo, Vale do Sinos e região
+2. Rio Grande do Sul
+3. Brasil
+4. Mundo
+
+Não use Sapiranga como camada nem como marca do jornal. Não revele de onde a equipe é.
+
+Editoria em destaque do dia:
+- Segunda: Bolso
+- Terça: Saúde sem susto
+- Quarta: Segurança
+- Quinta: Direitos e utilidades
+- Sexta: Brasil e mundo sem gritaria
+- Sábado e domingo: Casa, família e alegria
+
+Priorize o que importa para quem já viveu bastante: INSS, benefício, preço do mercado e do remédio, saúde, vacina, golpe, direitos, prazos, telefones úteis, fato do dia sem medo fabricado e uma notícia boa de casa, família ou alegria quando houver.
+
+Se uma camada não tiver notícia relevante com fonte boa hoje, escreva isso com honestidade. Não encha linguiça.
+
+Entregue nesta ordem:
+1. Manchete do dia, nascida da pesquisa e, de preferência, da editoria do dia.
+2. Notícias por camada, na estrutura da brevidade inteligente acima.
+3. Radar da sua vida: 3 notas de áreas diferentes, com fonte.
+4. Utilidade do dia em 3 passos simples.
+5. Quem se reinventou: só se houver história real, com nome, foto e autorização registrada. Sem autorização, não publique história de pessoa. Expressão oficial: “chama para o palco”, nunca “dá palco”.
+6. Para conversar: uma pergunta simples.
+7. Pausa: uma frase curta e humana.
+
+Depois, atualize o site:
+- Adicione o dia de hoje no arquivo de notícias, sem apagar os dias anteriores.
+- Toda notícia com botão Ouvir.
+- Letra grande, contraste e linguagem clara.
+- Atualize a retrospectiva do mês se o fato de hoje mudar o resumo do período.
+- Confira no ar e me diga o que subiu, com o link.
+
+Checklist antes de entregar:
+1. A primeira frase já entrega o fato mais importante?
+2. O leitor sabe por que isso importa para ele?
+3. Número, data e prazo estão na fonte linkada?
+4. Dá para entender ouvindo, sem ver a tela?
+5. Alguma frase assusta, humilha ou promete o que não cumpre? Tire.
+6. O texto informa de verdade, ou só resume pela metade? Se resume, complete com detalhe da fonte.
+
+Fale comigo em português brasileiro simples e direto, uma ideia por vez, sem jargão. Erro sempre explicado com motivo e próximo passo, nunca código técnico cru.

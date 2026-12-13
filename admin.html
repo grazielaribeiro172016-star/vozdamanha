@@ -47,6 +47,7 @@ Fonte: https://...
 Imagem: "></textarea>
   <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt-mestre: Assunto, Editoria do dia, Manchete, Resumo, Matéria 1 a 3, Nota 1 a 3 do Radar, Utilidade, Para conversar, Quem se reinventou (quando houver história autorizada) e Pausa.</p>
   <button class="secundario" id="copiar-prompt">Copiar prompt para IA</button>
+  <button class="secundario" id="copiar-prompt-jornal">Copiar prompt do jornal do dia</button>
   <button class="principal" id="preencher">Preencher campos</button>
   <button class="secundario" id="ouvir">Ouvir a edição</button>
   <button class="secundario" id="parar">Parar</button>
@@ -160,6 +161,11 @@ $("#copiar-prompt").onclick = async () => {
   try{ const t = await (await fetch("/prompt.txt")).text(); await navigator.clipboard.writeText(t);
     $("#aviso").textContent = "Prompt copiada. Cole na IA, receba a edição pronta e cole o resultado na matriz."; }
   catch(e){ $("#aviso").textContent = "Não consegui copiar. Abra vozdamanha.com.br/prompt.txt e copie de lá."; }
+};
+$("#copiar-prompt-jornal").onclick = async () => {
+  try{ const t = await (await fetch("/prompt-jornal.txt")).text(); await navigator.clipboard.writeText(t);
+    $("#aviso").textContent = "Prompt do jornal copiada. Cole na IA para atualizar as notícias de hoje."; }
+  catch(e){ $("#aviso").textContent = "Não consegui copiar. Abra vozdamanha.com.br/prompt-jornal.txt e copie de lá."; }
 };
 $("#preencher").onclick = () => {
   edicao = parseMatriz($("#matriz").value);
