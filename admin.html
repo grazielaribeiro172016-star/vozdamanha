@@ -45,7 +45,7 @@ Por que importa: ...
 O que fazer: ...
 Fonte: https://...
 Imagem: "></textarea>
-  <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt-mestre: Assunto, Editoria do dia, Manchete, Resumo, Matéria 1 a 3, Nota 1 a 3 do Radar, Utilidade, Para conversar e Pausa.</p>
+  <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt-mestre: Assunto, Editoria do dia, Manchete, Resumo, Matéria 1 a 3, Nota 1 a 3 do Radar, Utilidade, Para conversar, Quem se reinventou (quando houver história autorizada) e Pausa.</p>
   <button class="secundario" id="copiar-prompt">Copiar prompt para IA</button>
   <button class="principal" id="preencher">Preencher campos</button>
   <button class="secundario" id="ouvir">Ouvir a edição</button>
@@ -63,12 +63,12 @@ const $ = s => document.querySelector(s);
 let edicao = null;
 const esc = t => String(t||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function parseMatriz(texto){
-  const ed = {assunto:"",editoriaDia:"",manchete:"",resumo:"",compartilhar:"",bomDia:"",materias:[],radar:[],utilidade:{titulo:"",passos:[]},conversar:"",pausa:""};
+  const ed = {assunto:"",editoriaDia:"",manchete:"",resumo:"",compartilhar:"",bomDia:"",materias:[],radar:[],utilidade:{titulo:"",passos:[]},conversar:"",historia:{nome:"",cidade:"",titulo:"",texto:"",frase:"",foto:"",legenda:"",autorizacao:""},pausa:""};
   let secao="", item=null, campo=null;
-  const rotulos = ["Assunto","Editoria do dia","Manchete","Resumo","Ideia para compartilhar","Editoria","Título","Texto","Por que importa","O que fazer","Fonte","Imagem","Desenho","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
+  const rotulos = ["Assunto","Editoria do dia","Manchete","Resumo","Ideia para compartilhar","Editoria","Título","Texto","Por que importa","O que fazer","Fonte","Imagem","Desenho","Área","Nome","Cidade","Frase","Foto","Legenda","Autorização","Passo 1","Passo 2","Passo 3","Pergunta"];
   for (const bruta of texto.split(/\r?\n/)){
     const l = bruta.trim(); if(!l) continue;
-    const secoes=["BOM DIA","O QUE IMPORTA HOJE","RADAR DA SUA VIDA","UTILIDADE DO DIA","PARA CONVERSAR","PAUSA"];
+    const secoes=["BOM DIA","O QUE IMPORTA HOJE","RADAR DA SUA VIDA","UTILIDADE DO DIA","PARA CONVERSAR","QUEM SE REINVENTOU","PAUSA"];
     const tituloSecao=l.replace(/^#+\s*/,"").trim().toUpperCase();
     if (secoes.includes(tituloSecao)){ secao=tituloSecao; item=null; campo=null; continue; }
     if (/^Matéria \d+$/i.test(l)){ item={editoria:"",titulo:"",texto:"",importa:"",fazer:"",fonte:"",imagem:"",desenho:""}; ed.materias.push(item); campo=null; continue; }
@@ -82,6 +82,14 @@ function parseMatriz(texto){
       else if (rot==="Resumo") ed.resumo=val;
       else if (rot==="Ideia para compartilhar") ed.compartilhar=val;
       else if (rot==="Pergunta") ed.conversar=val;
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Nome") ed.historia.nome=val;
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Cidade") ed.historia.cidade=val;
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Título") ed.historia.titulo=val;
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Texto"){ ed.historia.texto=val; campo=ed.historia; }
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Frase") ed.historia.frase=val;
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Foto") ed.historia.foto=val;
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Legenda") ed.historia.legenda=val;
+      else if (secao==="QUEM SE REINVENTOU" && rot==="Autorização") ed.historia.autorizacao=val;
       else if (rot.startsWith("Passo")) ed.utilidade.passos.push(val);
       else if (rot==="Texto" && secao==="BOM DIA") ed.bomDia=val;
       else if (rot==="Texto" && secao==="PAUSA") ed.pausa=val;
@@ -110,6 +118,7 @@ function contarCampos(ed){
   [ed.assunto,ed.editoriaDia,ed.manchete,ed.resumo,ed.compartilhar,ed.bomDia,ed.conversar,ed.pausa,ed.utilidade.titulo].forEach(tem);
   ed.materias.forEach(m=>Object.values(m).forEach(tem));
   ed.radar.forEach(m=>Object.values(m).forEach(tem));
+  Object.values(ed.historia).forEach(tem);
   ed.utilidade.passos.forEach(tem);
   return n;
 }
@@ -138,6 +147,7 @@ function montarHtml(ed){
     ${ed.bomDia?`<p style="font-size:19px;line-height:1.65">${esc(ed.bomDia)}</p>`:""}
     ${materias}${radar}${util}
     ${ed.conversar?`<h2 style="font-size:24px;margin:34px 0 10px;color:#12264a">Para conversar</h2><p style="font-size:19px;line-height:1.65">${esc(ed.conversar)}</p>`:""}
+    ${(ed.historia.nome&&ed.historia.autorizacao)?`<p style="font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#c75b0a;font-weight:700;margin:34px 0 4px">QUEM SE REINVENTOU</p><h2 style="font-size:26px;line-height:1.3;margin:0 0 12px;color:#12264a">${esc(ed.historia.titulo||ed.historia.nome)}</h2>${ed.historia.foto?`<figure style="margin:0 0 14px"><img src="${esc(ed.historia.foto)}" alt="${esc(ed.historia.legenda||ed.historia.nome)}" style="width:100%;border-radius:12px"><figcaption style="font-family:Arial,sans-serif;font-size:15px;color:#4a5872;margin-top:6px">${esc(ed.historia.legenda)}</figcaption></figure>`:""}${ed.historia.texto.split("\n").map(p=>`<p style="font-size:19px;line-height:1.65;margin:0 0 14px">${esc(p)}</p>`).join("")}${ed.historia.frase?`<blockquote style="font-size:21px;line-height:1.55;margin:18px 0;color:#12264a">“${esc(ed.historia.frase)}”</blockquote>`:""}<p style="font-size:16px;line-height:1.6">Mais histórias com nome e foto: <a href="https://vozdamanha.com.br/historias.html" style="color:#c75b0a">vozdamanha.com.br/historias.html</a></p>`:""}
     ${ed.pausa?`<p style="font-size:19px;line-height:1.65;font-style:italic">${esc(ed.pausa)}</p>`:""}
     <hr style="border:0;border-top:2px solid #f5b26b;margin:34px 0 18px">
     <p style="font-size:16px;line-height:1.6">Quer ouvir esta edição em áudio, com letra grande? Abra o Voz da Manhã: <a href="https://vozdamanha.com.br" style="color:#c75b0a">vozdamanha.com.br</a></p>
@@ -163,7 +173,9 @@ $("#preencher").onclick = () => {
     `<h3>Radar da sua vida: ${edicao.radar.length} de 3 notas</h3>` +
     edicao.radar.map((n,i)=>linha("Nota "+(i+1), n.area+" — "+n.titulo+". "+n.texto)).join("") +
     linha("Utilidade do dia",edicao.utilidade.titulo)+linha("Passos",edicao.utilidade.passos.join(" · "))+
-    linha("Para conversar",edicao.conversar)+linha("Pausa",edicao.pausa)+`</div>`;
+    linha("Para conversar",edicao.conversar)+
+    (edicao.historia.nome?`<h3>Quem se reinventou — ${esc(edicao.historia.nome)}</h3>`+linha("Cidade",edicao.historia.cidade)+linha("Título da história",edicao.historia.titulo)+edicao.historia.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")+linha("Frase",edicao.historia.frase)+linha("Foto",edicao.historia.foto)+linha("Legenda",edicao.historia.legenda)+linha("Autorização",edicao.historia.autorizacao)+(edicao.historia.autorizacao?"":'<p><strong>⚠️ Sem autorização registrada: esta história não entra no e-mail nem no site.</strong></p>'):"")+
+    linha("Pausa",edicao.pausa)+`</div>`;
   $("#aviso").textContent = `Preenchi ${contarCampos(edicao)} campo(s). Veja o resumo abaixo e confira antes de enviar.`;
 };
 $("#ouvir").onclick = () => {
@@ -172,7 +184,7 @@ $("#ouvir").onclick = () => {
   const texto = [edicao.bomDia, edicao.manchete, edicao.resumo,
     ...edicao.materias.flatMap(m=>[m.titulo,m.texto,"Por que importa. "+m.importa,"O que fazer. "+m.fazer]),
     ...edicao.radar.map(n=>n.area+". "+n.titulo+". "+n.texto),
-    edicao.utilidade.titulo, ...edicao.utilidade.passos, edicao.conversar, edicao.pausa].join(". ");
+    edicao.utilidade.titulo, ...edicao.utilidade.passos, edicao.conversar, (edicao.historia.nome&&edicao.historia.autorizacao)?("Quem se reinventou. "+(edicao.historia.titulo||edicao.historia.nome)+". "+edicao.historia.texto+" "+edicao.historia.frase):"", edicao.pausa].join(". ");
   const fala = new SpeechSynthesisUtterance(texto); fala.lang = "pt-BR"; fala.rate = 0.95;
   speechSynthesis.speak(fala);
 };

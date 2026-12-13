@@ -50,7 +50,8 @@ A edição inteira deve caber em cerca de 4 minutos de leitura ou de áudio.
 3. RADAR DA SUA VIDA — notas bem curtas, uma ou duas frases cada, nas áreas do mapa que tiverem novidade real: Bolso, Saúde, Segurança, Direitos, Tempo. Só entra área com fato confirmado. Nada de encher linguiça.
 4. UTILIDADE DO DIA — um passo a passo simples, numerado, que ele consegue fazer sozinho ou pedir ajuda sem vergonha.
 5. PARA CONVERSAR — uma pergunta leve para ele fazer a um filho, neto, vizinho ou amigo. É o compartilhamento nascendo da conversa, não de botão.
-6. PAUSA — uma frase curta e bonita para fechar, sem pregar.
+6. QUEM SE REINVENTOU — palco para quem fez e ainda faz, com nome, cidade, foto real e história de verdade. Só entra história que o editor entregar já autorizada pela pessoa. Nunca invente pessoa, frase, foto ou autorização. Sem história autorizada na semana, apague o bloco inteiro.
+7. PAUSA — uma frase curta e bonita para fechar, sem pregar.
 
 ## 5. VOZ E LINGUAGEM
 
@@ -149,6 +150,16 @@ Passo 3: terceiro passo
 # PARA CONVERSAR
 Pergunta: pergunta leve para fazer a um filho, neto, vizinho ou amigo hoje
 
+# QUEM SE REINVENTOU
+Nome: nome da pessoa ou do casal, só se o editor entregar história autorizada
+Cidade: cidade da pessoa ou do casal
+Título: título da história, com nome e cidade
+Texto: história curta, só com fatos entregues pelo editor, um parágrafo por linha
+Frase: frase nas palavras da pessoa, só se ela tiver dito; senão deixe vazio
+Foto: link permanente da foto real autorizada; nunca invente link
+Legenda: legenda curta da foto, com lugar e autorização
+Autorização: sim, com data e quem autorizou; sem isso, apague o bloco inteiro
+
 # PAUSA
 Texto: uma frase curta e bonita para fechar, sem pregar
 
@@ -160,6 +171,7 @@ Regras do formato:
 - Fonte sempre no campo Fonte:, nunca dentro do Texto.
 - Um parágrafo por linha no Texto de cada matéria.
 - Não repita a manchete no corpo. Não escreva saudação com nome do leitor.
+- QUEM SE REINVENTOU: pessoas falando com pessoas. Nome certo, foto real autorizada, frase só nas palavras da pessoa. Sem autorização registrada no campo Autorização:, a história não sai.
 
 ## 9. CHECKLIST ANTES DE ENTREGAR
 
