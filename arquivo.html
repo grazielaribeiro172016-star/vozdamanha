@@ -7,6 +7,6 @@ main{max-width:760px;margin:0 auto;padding:34px 22px 70px}h1{color:#12264a;font-
 fetch("/api/edicoes").then(r=>r.json()).then(d=>{
   const l=document.getElementById("lista");
   if(!d.edicoes||!d.edicoes.length){l.innerHTML="<p>A primeira edição regular chega segunda-feira de manhã.</p>";return;}
-  l.innerHTML=d.edicoes.map(e=>'<div class="cartao"><h2><a href="/edicao.html?e='+e.slug+'">'+e.titulo+'</a></h2><p>'+(e.resumo||"")+'</p></div>').join("");
+  l.innerHTML=d.edicoes.filter(e=>!/^(jornal|historia|cuidado)-/.test(e.slug)).map(e=>'<div class="cartao"><h2><a href="/edicao.html?e='+e.slug+'">'+e.titulo+'</a></h2><p>'+(e.resumo||"")+'</p></div>').join("");
 }).catch(()=>{});
 </script></body></html>

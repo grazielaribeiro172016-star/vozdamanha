@@ -18,14 +18,44 @@
   .card h2{margin:0 0 8px;font-size:25px} .card h3{margin:20px 0 6px;font-size:21px}
   #aviso{font-family:Arial,sans-serif;font-weight:700;margin-top:16px}
   code{background:#efe7d8;padding:1px 6px;border-radius:5px}
+  .destinos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 6px}
+  @media(max-width:640px){.destinos{grid-template-columns:1fr}}
+  .destino{background:#fff;border:2px solid #12264a;border-radius:14px;padding:18px}
+  .destino h2{margin:0 0 8px;font-size:22px;color:#12264a} .destino p{margin:0 0 8px;font-size:16px}
+  .destino a{font-family:Arial,sans-serif;font-weight:700;color:#c2540a}
+  .titulo-destino{font-size:29px;color:#12264a;margin:44px 0 4px}
+  .separa{border:0;border-top:3px solid #f5b26b;margin:54px 0 0}
+  .aviso-destino{font-family:Arial,sans-serif;font-weight:700;margin-top:16px}
 </style>
 </head>
 <body>
 <main>
   <h1>Admin — Voz da Manhã</h1>
-  <p class="sub">Cole aqui o texto completo da edição, vindo da prompt-mestre, e clique em Preencher campos. Cada campo vai para o seu lugar, igual ao Ponto Cego.</p>
+  <p class="sub">Quatro destinos, cada um com seu campo e seu botão: edição do e-mail, jornal do dia, histórias e cuidados contra golpes. Você nunca precisa adivinhar onde cada coisa publica.</p>
   <label for="senha">Sua senha do admin</label>
   <input id="senha" type="password" autocomplete="current-password" placeholder="A senha que você colocou na Vercel (ADMIN_SENHA)">
+  <p class="hint" style="font-size:15px">A senha acima vale para os quatro destinos. Cada destino tem seu campo, sua prompt e seu botão de publicar. Nada de um campo só para tudo: escolha para onde a coisa vai.</p>
+  <nav class="destinos" aria-label="Destinos da admin">
+    <div class="destino"><h2>1 · Edição do e-mail</h2>
+      <p><strong>Para onde vai:</strong> a newsletter que chega no e-mail da lista, e o arquivo público de edições do site.</p>
+      <p><strong>Prompt:</strong> “Copiar prompt para IA”, logo abaixo.</p>
+      <a href="#destino-edicao">Ir para a Edição do e-mail ↓</a></div>
+    <div class="destino"><h2>2 · Jornal do dia</h2>
+      <p><strong>Para onde vai:</strong> a página de notícias do site, no arquivo dia a dia.</p>
+      <p><strong>Prompt:</strong> “Copiar prompt do jornal do dia”, no destino 2.</p>
+      <a href="#destino-jornal">Ir para o Jornal do dia ↓</a></div>
+    <div class="destino"><h2>3 · Histórias</h2>
+      <p><strong>Para onde vai:</strong> a página “Quem se reinventou”, com nome e foto.</p>
+      <p><strong>Prompt:</strong> “Copiar prompt da entrevista”, no destino 3. Só publica com autorização registrada.</p>
+      <a href="#destino-historias">Ir para Histórias ↓</a></div>
+    <div class="destino"><h2>4 · Cuidados contra golpes</h2>
+      <p><strong>Para onde vai:</strong> a página de Segurança, como alerta de golpe do dia.</p>
+      <p><strong>Prompt:</strong> “Copiar prompt de cuidados”, no destino 4.</p>
+      <a href="#destino-cuidados">Ir para Cuidados contra golpes ↓</a></div>
+  </nav>
+  <h2 class="titulo-destino" id="destino-edicao">1 · Edição do e-mail</h2>
+  <p class="sub">Cole a matriz da edição, clique em Preencher campos, confira o resumo e só então publique no site ou envie pelo Brevo. Publicar no site guarda a edição no arquivo público; enviar manda para a lista de e-mails. São dois botões diferentes, de propósito.</p>
+
   <label for="matriz">Matriz da edição — cole tudo aqui</label>
   <textarea id="matriz" placeholder="Assunto: ...
 Editoria do dia: Bolso
@@ -47,7 +77,6 @@ Fonte: https://...
 Imagem: "></textarea>
   <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt-mestre: Assunto, Editoria do dia, Manchete, Resumo, Matéria 1 a 3, Nota 1 a 3 do Radar, Utilidade, Para conversar, Quem se reinventou (quando houver história autorizada) e Pausa.</p>
   <button class="secundario" id="copiar-prompt">Copiar prompt para IA</button>
-  <button class="secundario" id="copiar-prompt-jornal">Copiar prompt do jornal do dia</button>
   <button class="principal" id="preencher">Preencher campos</button>
   <button class="secundario" id="ouvir">Ouvir a edição</button>
   <button class="secundario" id="parar">Parar</button>
@@ -58,6 +87,88 @@ Imagem: "></textarea>
   <button class="secundario" id="criar">Criar newsletter no Brevo sem enviar (conferir antes)</button>
   <button class="enviar" id="enviar">Enviar newsletter para a lista</button>
   <p id="aviso" role="status"></p>
+  <hr class="separa">
+  <h2 class="titulo-destino" id="destino-jornal">2 · Jornal do dia (notícias)</h2>
+  <p class="sub"><strong>Para onde vai:</strong> a página de notícias do site — <a href="/noticias.html" target="_blank">vozdamanha.com.br/noticias.html</a> — no topo do arquivo dia a dia, com botão Ouvir em cada notícia. Não manda e-mail para ninguém.<br>
+  <strong>Como faz:</strong> copie a prompt do jornal, cole na IA, cole o resultado no campo abaixo, clique em Conferir antes de publicar e só então em Publicar o jornal do dia. Republicar o mesmo dia atualiza o dia, não duplica. Notícia sem fonte com link não publica.</p>
+  <button class="secundario" id="copiar-prompt-jornal">Copiar prompt do jornal do dia</button>
+  <label for="jornal-data">Data do jornal</label>
+  <input id="jornal-data" type="date">
+  <label for="matriz-jornal">Jornal do dia — cole aqui o resultado da prompt</label>
+  <textarea id="matriz-jornal" placeholder="Data: 2026-12-14
+Manchete do dia: ...
+
+Notícia 1
+Camada: Brasil
+Título: ...
+Texto: ...
+Por que importa: ...
+O que fazer: ...
+Fonte: https://...
+
+# RADAR DA SUA VIDA
+Nota 1
+Área: Bolso
+Título: ...
+Texto: ...
+Fonte: https://..."></textarea>
+  <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt do jornal: Data, Manchete do dia, Notícia 1 a 5 com Camada, Título, Texto, Por que importa, O que fazer e Fonte, Radar, Utilidade, Para conversar e Pausa.</p>
+  <button class="principal" id="conferir-jornal">Conferir antes de publicar</button>
+  <button class="secundario" id="ouvir-jornal">Ouvir o jornal</button>
+  <button class="secundario" id="parar-jornal">Parar</button>
+  <div id="previa-jornal"></div>
+  <button class="enviar" id="publicar-jornal">Publicar o jornal do dia</button>
+  <p class="aviso-destino" id="aviso-jornal" role="status"></p>
+
+  <hr class="separa">
+  <h2 class="titulo-destino" id="destino-historias">3 · Histórias — Quem se reinventou</h2>
+  <p class="sub"><strong>Para onde vai:</strong> a página <a href="/historias.html" target="_blank">vozdamanha.com.br/historias.html</a>, junto com a história do Moacir e da Cladis, sem apagar a deles. O Voz da Manhã chama para o palco quem fez e ainda faz.<br>
+  <strong>Como faz:</strong> copie a prompt da entrevista, converse com a pessoa, preencha os campos abaixo, confira e publique. <strong>Sem autorização registrada, o botão não publica</strong> — é a trava que protege a pessoa e a confiança do jornal.</p>
+  <button class="secundario" id="copiar-prompt-historia">Copiar prompt da entrevista</button>
+  <label for="hist-nome">Nome da pessoa ou do casal</label>
+  <input id="hist-nome" placeholder="Ex.: Moacir e Cladis Waschileski">
+  <label for="hist-cidade">Cidade</label>
+  <input id="hist-cidade" placeholder="Ex.: Sapiranga">
+  <label for="hist-titulo">Título da história</label>
+  <input id="hist-titulo" placeholder="Ex.: Nome, de Cidade: quem fez, ainda faz">
+  <label for="hist-texto">Texto da história</label>
+  <textarea id="hist-texto" style="min-height:160px" placeholder="Um parágrafo por linha. Só fatos contados pela própria pessoa."></textarea>
+  <label for="hist-frase">Frase nas palavras da pessoa (se ela tiver dito)</label>
+  <input id="hist-frase" placeholder="Deixe vazio se ela não disse nenhuma frase">
+  <label for="hist-foto">Foto real autorizada (link permanente)</label>
+  <input id="hist-foto" placeholder="https://... deixe vazio se ainda não tiver foto">
+  <label for="hist-legenda">Legenda da foto</label>
+  <input id="hist-legenda" placeholder="Ex.: O casal em viagem, foto autorizada pela família">
+  <label for="hist-autorizacao">Autorização — quem autorizou e quando</label>
+  <input id="hist-autorizacao" placeholder="Ex.: Sim, autorizado pelo casal em 13/12/2026">
+  <button class="principal" id="conferir-historia">Conferir antes de publicar</button>
+  <button class="secundario" id="ouvir-historia">Ouvir a história</button>
+  <button class="secundario" id="parar-historia">Parar</button>
+  <div id="previa-historia"></div>
+  <button class="enviar" id="publicar-historia">Publicar a história</button>
+  <p class="aviso-destino" id="aviso-historia" role="status"></p>
+
+  <hr class="separa">
+  <h2 class="titulo-destino" id="destino-cuidados">4 · Cuidados contra golpes</h2>
+  <p class="sub"><strong>Para onde vai:</strong> a página de Segurança — <a href="/seguranca.html" target="_blank">vozdamanha.com.br/seguranca.html</a> — como alerta do golpe do dia, com botão Ouvir. Não manda e-mail para ninguém.<br>
+  <strong>Como faz:</strong> copie a prompt de cuidados, cole na IA, preencha os campos, confira e publique. Sem fonte com link não publica. Aqui nunca se diz “pode pagar, é seguro” e nunca se pede senha ou código: o caminho é parar e confirmar por outro caminho.</p>
+  <button class="secundario" id="copiar-prompt-cuidados">Copiar prompt de cuidados</button>
+  <label for="cuid-titulo">Título do alerta</label>
+  <input id="cuid-titulo" placeholder="Ex.: Mensagem falsa cobra taxa para liberar encomenda">
+  <label for="cuid-texto">O que está acontecendo</label>
+  <textarea id="cuid-texto" style="min-height:140px" placeholder="Um parágrafo por linha, em português simples: como o golpe chega e o que ele pede."></textarea>
+  <label for="cuid-passos">Como se proteger — um passo por linha</label>
+  <textarea id="cuid-passos" style="min-height:110px" placeholder="Pare e não pague na pressa.
+Confirme ligando para o número antigo da pessoa.
+Nenhum banco pede senha ou código: se pedirem, desligue."></textarea>
+  <label for="cuid-fonte">Fonte (link completo)</label>
+  <input id="cuid-fonte" placeholder="https://...">
+  <button class="principal" id="conferir-cuidado">Conferir antes de publicar</button>
+  <button class="secundario" id="ouvir-cuidado">Ouvir o alerta</button>
+  <button class="secundario" id="parar-cuidado">Parar</button>
+  <div id="previa-cuidado"></div>
+  <button class="enviar" id="publicar-cuidado">Publicar o alerta de cuidado</button>
+  <p class="aviso-destino" id="aviso-cuidado" role="status"></p>
 </main>
 <script>
 const $ = s => document.querySelector(s);
@@ -164,8 +275,8 @@ $("#copiar-prompt").onclick = async () => {
 };
 $("#copiar-prompt-jornal").onclick = async () => {
   try{ const t = await (await fetch("/prompt-jornal.txt")).text(); await navigator.clipboard.writeText(t);
-    $("#aviso").textContent = "Prompt do jornal copiada. Cole na IA para atualizar as notícias de hoje."; }
-  catch(e){ $("#aviso").textContent = "Não consegui copiar. Abra vozdamanha.com.br/prompt-jornal.txt e copie de lá."; }
+    $("#aviso-jornal").textContent = "Prompt do jornal copiada. Cole na IA e cole o resultado no campo do Jornal do dia, aqui embaixo."; }
+  catch(e){ $("#aviso-jornal").textContent = "Não consegui copiar. Abra vozdamanha.com.br/prompt-jornal.txt e copie de lá."; }
 };
 $("#preencher").onclick = () => {
   edicao = parseMatriz($("#matriz").value);
@@ -220,6 +331,238 @@ $("#publicar").onclick = async () => {
 };
 $("#criar").onclick = () => mandar(true);
 $("#enviar").onclick = () => mandar(false);
+// ===== Destinos: Jornal do dia, Histórias e Cuidados contra golpes =====
+function copiarPrompt(arquivo, avisoSel, mensagem){
+  return async () => {
+    try{ const t = await (await fetch(arquivo)).text(); await navigator.clipboard.writeText(t);
+      $(avisoSel).textContent = mensagem; }
+    catch(e){ $(avisoSel).textContent = "Não consegui copiar. Abra vozdamanha.com.br" + arquivo + " e copie de lá."; }
+  };
+}
+$("#copiar-prompt-historia").onclick = copiarPrompt("/prompt-historia.txt", "#aviso-historia", "Prompt da entrevista copiada. Converse com a pessoa e preencha os campos abaixo.");
+$("#copiar-prompt-cuidados").onclick = copiarPrompt("/prompt-cuidados.txt", "#aviso-cuidado", "Prompt de cuidados copiada. Cole na IA e preencha os campos abaixo com o resultado.");
+function falar(texto){
+  speechSynthesis.cancel();
+  const fala = new SpeechSynthesisUtterance(texto); fala.lang = "pt-BR"; fala.rate = 0.95;
+  speechSynthesis.speak(fala);
+}
+async function publicarDestino(tipo, titulo, resumo, html, data, avisoSel, pergunta){
+  if (!$("#senha").value){ $(avisoSel).textContent = "⚠️ Falta a sua senha do admin, lá no topo da página. Sem ela, nada publica."; return; }
+  if (!confirm(pergunta)) return;
+  $(avisoSel).textContent = "Publicando...";
+  try{
+    const r = await fetch("/api/publicar-destino", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ senha: $("#senha").value, tipo, titulo, resumo, html, data }) });
+    const d = await r.json().catch(()=>({}));
+    $(avisoSel).innerHTML = d.ok ? "✅ " + d.aviso + ' <a href="' + d.link + '" target="_blank">Abrir a página publicada</a>'
+      : "⚠️ " + (d.erro || "Algo deu errado. Nada foi publicado.");
+  }catch(e){ $(avisoSel).textContent = "⚠️ Não consegui falar com o servidor. Nada foi publicado. Tente de novo."; }
+}
+const linkOk = v => /^https?:\/\/\S+$/.test(String(v||"").trim());
+const palavras = t => String(t||"").trim().split(/\s+/).filter(Boolean).length;
+
+// ----- Jornal do dia -----
+function parseJornal(texto){
+  const j = { data:"", manchete:"", noticias:[], radar:[], utilidade:{titulo:"",passos:[]}, conversar:"", pausa:"" };
+  let secao="", item=null, campo=null;
+  const rotulos = ["Data","Manchete do dia","Camada","Título","Texto","Por que importa","O que fazer","Fonte","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
+  for (const bruta of texto.split(/\r?\n/)){
+    const l = bruta.trim(); if(!l) continue;
+    const secoes = ["RADAR DA SUA VIDA","UTILIDADE DO DIA","PARA CONVERSAR","PAUSA"];
+    const tituloSecao = l.replace(/^#+\s*/,"").trim().toUpperCase();
+    if (secoes.includes(tituloSecao)){ secao=tituloSecao; item=null; campo=null; continue; }
+    if (/^Notícia \d+$/i.test(l)){ item={camada:"",titulo:"",texto:"",importa:"",fazer:"",fonte:""}; j.noticias.push(item); campo=null; continue; }
+    if (/^Nota \d+$/i.test(l)){ item={area:"",titulo:"",texto:"",fonte:""}; j.radar.push(item); campo=null; continue; }
+    const m = l.match(/^([^:]{2,30}):\s*(.*)$/);
+    if (m && rotulos.includes(m[1].trim())){
+      const rot=m[1].trim(), val=m[2].trim(); campo=null;
+      if (rot==="Data") j.data=val;
+      else if (rot==="Manchete do dia") j.manchete=val;
+      else if (rot==="Pergunta") j.conversar=val;
+      else if (rot.startsWith("Passo")) j.utilidade.passos.push(val);
+      else if (rot==="Título" && secao.startsWith("UTILIDADE")) j.utilidade.titulo=val;
+      else if (rot==="Texto" && secao==="PAUSA"){ j.pausa=val; }
+      else if (item){
+        if (rot==="Camada") item.camada=val;
+        else if (rot==="Área") item.area=val;
+        else if (rot==="Título") item.titulo=val;
+        else if (rot==="Texto"){ item.texto=val; campo=item; }
+        else if (rot==="Por que importa") item.importa=val;
+        else if (rot==="O que fazer") item.fazer=val;
+        else if (rot==="Fonte") item.fonte=val;
+      }
+      continue;
+    }
+    if (campo) campo.texto += "\n" + l;
+  }
+  j.noticias = j.noticias.filter(n=>n.titulo||n.texto);
+  j.radar = j.radar.filter(n=>n.titulo||n.texto);
+  return j;
+}
+function problemasJornal(j){
+  const p = [];
+  if (!j.manchete) p.push("Falta a Manchete do dia.");
+  if (!j.noticias.length) p.push("Não achei nenhuma notícia. Confira se cada uma começa com “Notícia 1”, “Notícia 2”...");
+  j.noticias.forEach((n,i)=>{
+    if (!n.titulo) p.push("Notícia " + (i+1) + " sem Título.");
+    if (!n.texto) p.push("Notícia " + (i+1) + " sem Texto.");
+    if (!linkOk(n.fonte)) p.push("Notícia " + (i+1) + " (“" + (n.titulo||"sem título") + "”) sem Fonte com link. Notícia sem fonte não publica: cole o link completo no campo Fonte.");
+  });
+  j.radar.forEach((n,i)=>{ if (!linkOk(n.fonte)) p.push("Nota " + (i+1) + " do Radar sem Fonte com link."); });
+  return p;
+}
+function avisosJornal(j){
+  const a = [];
+  j.noticias.forEach((n,i)=>{
+    const total = palavras(n.texto) + palavras(n.importa) + palavras(n.fazer);
+    if (total && total < 80) a.push("Notícia " + (i+1) + " está curta (" + total + " palavras). Na Brevidade Inteligente, notícia principal tem 120 a 180 palavras: confira se não ficou pela metade.");
+  });
+  if (j.radar.length && j.radar.length < 3) a.push("Radar com " + j.radar.length + " nota(s). O combinado são 3 notas de áreas diferentes.");
+  return a;
+}
+function htmlJornal(j){
+  const noticias = j.noticias.map(n=>`<article class="noticia"><p class="camada">${esc(n.camada)}</p><h3>${esc(n.titulo)}</h3>` +
+    n.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("") +
+    (n.importa?`<p><strong>Por que importa:</strong> ${esc(n.importa)}</p>`:"") +
+    (n.fazer?`<p><strong>O que fazer:</strong> ${esc(n.fazer)}</p>`:"") +
+    `<p class="fonte">Fonte: <a href="${esc(n.fonte)}" target="_blank" rel="noopener">${esc(n.fonte)}</a></p>` +
+    `<button onclick="ouvir(this)">▶ Ouvir esta notícia</button><button onclick="parar()">Parar</button></article>`).join("");
+  const radar = j.radar.length ? `<h3>Radar da sua vida</h3>` + j.radar.map(n=>`<article class="noticia"><p class="camada">${esc(n.area)}</p><h3>${esc(n.titulo)}</h3>` +
+    n.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("") +
+    `<p class="fonte">Fonte: <a href="${esc(n.fonte)}" target="_blank" rel="noopener">${esc(n.fonte)}</a></p>` +
+    `<button onclick="ouvir(this)">▶ Ouvir esta nota</button><button onclick="parar()">Parar</button></article>`).join("") : "";
+  const util = j.utilidade.titulo ? `<h3>Utilidade do dia: ${esc(j.utilidade.titulo)}</h3><ol>${j.utilidade.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>` : "";
+  return noticias + radar + util +
+    (j.conversar?`<h3>Para conversar</h3><p>${esc(j.conversar)}</p>`:"") +
+    (j.pausa?`<p><em>${esc(j.pausa)}</em></p>`:"");
+}
+let jornal = null;
+function conferirJornal(){
+  jornal = parseJornal($("#matriz-jornal").value);
+  const dataCampo = $("#jornal-data").value;
+  if (dataCampo) jornal.data = dataCampo;
+  else if (/^\d{4}-\d{2}-\d{2}$/.test(jornal.data)) $("#jornal-data").value = jornal.data;
+  const problemas = problemasJornal(jornal), avisos = avisosJornal(jornal);
+  $("#previa-jornal").innerHTML = `<div class="card"><h2>Prévia do jornal do dia</h2>` +
+    `<p><strong>Data:</strong> ${esc(jornal.data || "hoje")} · <strong>Manchete do dia:</strong> ${esc(jornal.manchete || "vazia")}</p>` +
+    jornal.noticias.map((n,i)=>`<h3>Notícia ${i+1} — ${esc(n.camada)} · ${esc(n.titulo)}</h3>` +
+      n.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("") +
+      (n.importa?`<p><strong>Por que importa:</strong> ${esc(n.importa)}</p>`:"") +
+      (n.fazer?`<p><strong>O que fazer:</strong> ${esc(n.fazer)}</p>`:"") +
+      `<p><strong>Fonte:</strong> ${linkOk(n.fonte)?esc(n.fonte):"<em>faltando — sem fonte não publica</em>"}</p>`).join("") +
+    (jornal.radar.length?`<h3>Radar da sua vida: ${jornal.radar.length} nota(s)</h3>`+jornal.radar.map(n=>`<p><strong>${esc(n.area)} — ${esc(n.titulo)}.</strong> ${esc(n.texto)}</p>`).join(""):"") +
+    (problemas.length?`<p><strong>⚠️ Para publicar, falta:</strong></p><ul>${problemas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"") +
+    (avisos.length?`<p><strong>Para conferir:</strong></p><ul>${avisos.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"") +
+    `</div>`;
+  $("#aviso-jornal").textContent = problemas.length
+    ? "⚠️ Ainda não dá para publicar: " + problemas[0]
+    : `✅ Jornal conferido: ${jornal.noticias.length} notícia(s), todas com fonte. Vai para a página de notícias.`;
+  return problemas;
+}
+$("#conferir-jornal").onclick = conferirJornal;
+$("#ouvir-jornal").onclick = () => {
+  if (!jornal) conferirJornal();
+  falar([jornal.manchete, ...jornal.noticias.flatMap(n=>[n.titulo,n.texto,"Por que importa. "+n.importa,"O que fazer. "+n.fazer]),
+    ...jornal.radar.map(n=>n.area+". "+n.titulo+". "+n.texto), jornal.conversar, jornal.pausa].join(". "));
+};
+$("#parar-jornal").onclick = () => speechSynthesis.cancel();
+$("#publicar-jornal").onclick = () => {
+  const problemas = conferirJornal();
+  if (problemas.length) return;
+  publicarDestino("jornal", jornal.manchete, jornal.noticias[0] ? jornal.noticias[0].titulo : "", htmlJornal(jornal),
+    jornal.data, "#aviso-jornal", "Publicar o jornal deste dia na página de notícias? Se já houver jornal publicado neste dia, ele será atualizado.");
+};
+
+// ----- Histórias -----
+function lerHistoria(){
+  return { nome:$("#hist-nome").value.trim(), cidade:$("#hist-cidade").value.trim(), titulo:$("#hist-titulo").value.trim(),
+    texto:$("#hist-texto").value.trim(), frase:$("#hist-frase").value.trim(), foto:$("#hist-foto").value.trim(),
+    legenda:$("#hist-legenda").value.trim(), autorizacao:$("#hist-autorizacao").value.trim() };
+}
+function problemasHistoria(h){
+  const p = [];
+  if (!h.nome) p.push("Falta o nome da pessoa ou do casal.");
+  if (!h.texto) p.push("Falta o texto da história.");
+  if (h.foto && !linkOk(h.foto)) p.push("O link da foto não parece um link completo. Cole o endereço inteiro, começando com https://, ou deixe vazio.");
+  if (!h.autorizacao) p.push("Falta a autorização registrada. Sem autorização de quem contou, a história não publica — é a trava que protege a pessoa e a confiança do jornal. Converse com a pessoa, peça a autorização e escreva aqui quem autorizou e quando.");
+  return p;
+}
+function htmlHistoria(h){
+  return `<p class="camada">QUEM SE REINVENTOU</p><h2>${esc(h.titulo || h.nome)}</h2>` +
+    (h.cidade?`<p><strong>${esc(h.nome)}, de ${esc(h.cidade)}.</strong></p>`:`<p><strong>${esc(h.nome)}.</strong></p>`) +
+    (h.foto?`<figure style="margin:0 0 14px"><img src="${esc(h.foto)}" alt="${esc(h.legenda || h.nome)}" style="width:100%;border-radius:12px">${h.legenda?`<figcaption style="font-family:Arial,sans-serif;font-size:16px;color:#4a5872;margin-top:6px">${esc(h.legenda)}</figcaption>`:""}</figure>`:"") +
+    h.texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("") +
+    (h.frase?`<blockquote style="font-size:23px;line-height:1.55;margin:18px 0;color:#12264a">“${esc(h.frase)}”</blockquote>`:"") +
+    `<button onclick="ouvirHistoria(this)">▶ Ouvir esta história</button><button onclick="parar()">Parar</button>`;
+}
+function conferirHistoria(){
+  const h = lerHistoria(), problemas = problemasHistoria(h);
+  $("#previa-historia").innerHTML = `<div class="card"><h2>Prévia da história</h2>` +
+    `<p><strong>${esc(h.titulo || h.nome || "sem título")}</strong>${h.cidade?" · "+esc(h.cidade):""}</p>` +
+    h.texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("") +
+    (h.frase?`<p><em>“${esc(h.frase)}”</em></p>`:"") +
+    `<p><strong>Foto:</strong> ${h.foto?esc(h.foto):"<em>sem foto por enquanto</em>"} · <strong>Autorização:</strong> ${h.autorizacao?esc(h.autorizacao):"<em>faltando — sem autorização não publica</em>"}</p>` +
+    (problemas.length?`<p><strong>⚠️ Para publicar, falta:</strong></p><ul>${problemas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"") + `</div>`;
+  $("#aviso-historia").textContent = problemas.length
+    ? "⚠️ Ainda não dá para publicar: " + problemas[0]
+    : "✅ História conferida, com autorização registrada. Vai para a página Quem se reinventou.";
+  return { h, problemas };
+}
+$("#conferir-historia").onclick = conferirHistoria;
+$("#ouvir-historia").onclick = () => { const {h} = conferirHistoria(); falar([h.titulo||h.nome, h.texto, h.frase].join(". ")); };
+$("#parar-historia").onclick = () => speechSynthesis.cancel();
+$("#publicar-historia").onclick = () => {
+  const { h, problemas } = conferirHistoria();
+  if (problemas.length) return;
+  publicarDestino("historia", h.titulo || h.nome, h.nome + (h.cidade ? ", de " + h.cidade : ""), htmlHistoria(h),
+    "", "#aviso-historia", "Publicar esta história na página Quem se reinventou? Ela fica pública, com nome e foto.");
+};
+
+// ----- Cuidados contra golpes -----
+function lerCuidado(){
+  return { titulo:$("#cuid-titulo").value.trim(), texto:$("#cuid-texto").value.trim(),
+    passos:$("#cuid-passos").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean), fonte:$("#cuid-fonte").value.trim() };
+}
+function problemasCuidado(c){
+  const p = [], tudo = (c.titulo + " " + c.texto + " " + c.passos.join(" ")).toLowerCase();
+  if (!c.titulo) p.push("Falta o título do alerta.");
+  if (!c.texto) p.push("Falta explicar o que está acontecendo.");
+  if (c.passos.length < 2) p.push("Escreva pelo menos 2 passos de como se proteger, um por linha.");
+  if (!linkOk(c.fonte)) p.push("Falta a fonte com link completo. Alerta sem fonte não publica: cole o endereço da fonte oficial ou da notícia.");
+  if (/pode pagar|é seguro|eh seguro|pode confiar e pagar/.test(tudo)) p.push("O texto diz que pode pagar ou que é seguro. Aqui nunca se garante isso: o caminho é parar e confirmar por outro caminho. Corrija o texto.");
+  if (/(informe|passe|digite|envie).{0,20}(senha|código|codigo)/.test(tudo)) p.push("O texto parece pedir senha ou código. Nunca peça isso ao leitor: ensine a nunca passar senha ou código a ninguém.");
+  return p;
+}
+function htmlCuidado(c){
+  const hoje = new Date().toLocaleDateString("pt-BR", { timeZone:"America/Sao_Paulo" });
+  return `<p class="dia">CUIDADOS CONTRA GOLPES · ${hoje}</p><h2>${esc(c.titulo)}</h2>` +
+    c.texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("") +
+    `<p><strong>Como se proteger:</strong></p><ol>${c.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>` +
+    `<p>Na dúvida, pare e confirme por outro caminho: ligue para o número antigo da pessoa ou para o número atrás do seu cartão. Nenhum banco sério pede senha ou código do celular.</p>` +
+    `<p>Fonte: <a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(c.fonte)}</a></p>` +
+    `<button onclick="ouvirCuidado(this)">▶ Ouvir este alerta</button><button onclick="parar()">Parar</button>`;
+}
+function conferirCuidado(){
+  const c = lerCuidado(), problemas = problemasCuidado(c);
+  $("#previa-cuidado").innerHTML = `<div class="card"><h2>Prévia do alerta</h2><p><strong>${esc(c.titulo || "sem título")}</strong></p>` +
+    c.texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("") +
+    (c.passos.length?`<p><strong>Como se proteger:</strong></p><ol>${c.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`:"") +
+    `<p><strong>Fonte:</strong> ${linkOk(c.fonte)?esc(c.fonte):"<em>faltando — sem fonte não publica</em>"}</p>` +
+    (problemas.length?`<p><strong>⚠️ Para publicar, falta:</strong></p><ul>${problemas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"") + `</div>`;
+  $("#aviso-cuidado").textContent = problemas.length
+    ? "⚠️ Ainda não dá para publicar: " + problemas[0]
+    : "✅ Alerta conferido, com fonte. Vai para a página de Segurança.";
+  return { c, problemas };
+}
+$("#conferir-cuidado").onclick = conferirCuidado;
+$("#ouvir-cuidado").onclick = () => { const {c} = conferirCuidado(); falar([c.titulo, c.texto, "Como se proteger.", ...c.passos].join(". ")); };
+$("#parar-cuidado").onclick = () => speechSynthesis.cancel();
+$("#publicar-cuidado").onclick = () => {
+  const { c, problemas } = conferirCuidado();
+  if (problemas.length) return;
+  publicarDestino("cuidado", c.titulo, c.texto.split("\n")[0], htmlCuidado(c),
+    "", "#aviso-cuidado", "Publicar este alerta na página de Segurança?");
+};
 </script>
 </body>
 </html>

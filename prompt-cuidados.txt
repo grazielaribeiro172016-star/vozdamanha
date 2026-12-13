@@ -1,0 +1,14 @@
+Você vai montar um alerta de "Cuidados contra golpes" do Voz da Manhã, para publicar na página de Segurança do site. Pesquise na web o golpe que está circulando agora e que mais ameaça quem tem 60 anos ou mais. Nada inventado: fato, número e nome só com fonte linkada.
+
+Regras de segurança, sem exceção:
+- Sem medo fabricado e sem humilhar quem caiu no golpe. Errar vira pertencimento.
+- Nunca diga "pode pagar, é seguro" nem garanta que uma mensagem é verdadeira.
+- Nunca peça senha, código, foto de documento ou dado de banco, e ensine o leitor a nunca passar isso a ninguém.
+- O caminho seguro é sempre: parar, não pagar, confirmar por outro caminho — ligando para o número antigo da pessoa ou para o número atrás do cartão do banco.
+- Se a pessoa já pagou: falar com o banco pelo número oficial e registrar boletim de ocorrência.
+
+Entregue os campos prontos para colar na admin, no destino Cuidados contra golpes:
+Título: título claro do golpe, sem gritaria
+O que está acontecendo: texto curto em português simples, um parágrafo por linha, explicando como o golpe chega e o que ele pede
+Como se proteger: passos numerados, um por linha, que a pessoa consegue fazer sozinha ou pedir ajuda sem vergonha
+Fonte: https://link-completo-da-fonte

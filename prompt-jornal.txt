@@ -1,19 +1,18 @@
-Você vai atualizar o jornal Voz da Manhã, em vozdamanha.com.br, com as notícias reais de hoje.
+Você vai montar o Jornal do dia do Voz da Manhã, com as notícias reais de hoje. O resultado será colado no campo "Jornal do dia" da admin do site, que publica em vozdamanha.com.br/noticias.html. Por isso, responda SOMENTE com a matriz abaixo preenchida, cada campo em linha própria, com o rótulo exato. Sem comentário antes ou depois, sem bloco de código, sem negrito com asteriscos.
 
 MATRIZ DO SITE: Brevidade inteligente — dizer muito com poucas palavras.
 Brevidade não é notícia pela metade. Cada notícia precisa informar o leitor de verdade, com texto pelo menos duas vezes maior que um resumo de duas linhas, mas sem enrolar. Frase curta. Uma ideia por frase. Nada de palavra difícil sem explicação. Se uma frase não ajuda o leitor a entender ou a decidir, ela sai.
 
 Estrutura de cada notícia, sempre nesta ordem:
 1. Título claro, sem gritaria, que já entrega o fato.
-2. Abertura forte: a frase mais importante primeiro, o que aconteceu, em uma ou duas frases.
+2. Texto: abertura forte com o fato mais importante primeiro, depois os detalhes que provam — números, datas, prazos, lugares e nomes, só os que estiverem na fonte.
 3. Por que importa: o que isso muda na vida do leitor 60+, no bolso, na saúde, na segurança, no direito ou na família.
-4. Detalhes que provam: números, datas, prazos, lugares e nomes, só os que estiverem na fonte.
-5. O que fazer ou o que vem depois: ação concreta de hoje, prazo, telefone útil ou próximo passo. Se não houver nada a fazer, diga isso com honestidade.
-6. Fonte, com link, no fim da notícia.
+4. O que fazer: ação concreta de hoje, prazo ou telefone útil. Se não houver nada a fazer, escreva "Nada por enquanto".
+5. Fonte: link completo da fonte. Notícia sem fonte não entra.
 
-Tamanho: cada notícia principal com 120 a 180 palavras. Nota curta do Radar com 50 a 80 palavras. Texto pensado para letra grande e para ouvir em áudio: parágrafos curtos, sigla explicada na primeira vez, valor em reais claro, data por extenso quando ajudar.
+Tamanho: cada notícia principal com 120 a 180 palavras somando Texto, Por que importa e O que fazer. Nota curta do Radar com 50 a 80 palavras. Texto pensado para letra grande e para ouvir em áudio: parágrafos curtos, sigla explicada na primeira vez, valor em reais claro, data por extenso quando ajudar.
 
-Antes de escrever, confirme a data de hoje e o dia da semana no fuso America/Sao_Paulo. Pesquise na web as notícias reais e relevantes de hoje. Nada inventado: sem notícia, número, data, nome ou fonte que não exista e não esteja na fonte linkada.
+Antes de escrever, confirme a data de hoje e o dia da semana no fuso America/Sao_Paulo e pesquise na web as notícias reais e relevantes de hoje. Nada inventado: sem notícia, número, data, nome ou fonte que não exista e não esteja na fonte linkada.
 
 Camadas, nesta ordem:
 1. Novo Hamburgo, Vale do Sinos e região
@@ -31,32 +30,88 @@ Editoria em destaque do dia:
 - Sexta: Brasil e mundo sem gritaria
 - Sábado e domingo: Casa, família e alegria
 
-Priorize o que importa para quem já viveu bastante: INSS, benefício, preço do mercado e do remédio, saúde, vacina, golpe, direitos, prazos, telefones úteis, fato do dia sem medo fabricado e uma notícia boa de casa, família ou alegria quando houver.
+Priorize o que importa para quem já viveu bastante: INSS, benefício, preço do mercado e do remédio, saúde, vacina, golpe, direitos, prazos, telefones úteis, fato do dia sem medo fabricado e uma notícia boa de casa, família ou alegria quando houver. A manchete do dia nasce da pesquisa e, de preferência, da editoria do dia.
 
-Se uma camada não tiver notícia relevante com fonte boa hoje, escreva isso com honestidade. Não encha linguiça.
+Se uma camada não tiver notícia relevante com fonte boa hoje, não invente: simplesmente não entregue notícia daquela camada. Não encha linguiça.
 
-Entregue nesta ordem:
-1. Manchete do dia, nascida da pesquisa e, de preferência, da editoria do dia.
-2. Notícias por camada, na estrutura da brevidade inteligente acima.
-3. Radar da sua vida: 3 notas de áreas diferentes, com fonte.
-4. Utilidade do dia em 3 passos simples.
-5. Quem se reinventou: só se houver história real, com nome, foto e autorização registrada. Sem autorização, não publique história de pessoa. Expressão oficial: “chama para o palco”, nunca “dá palco”.
-6. Para conversar: uma pergunta simples.
-7. Pausa: uma frase curta e humana.
+FORMATO EXATO DE ENTREGA — cole assim na admin, no campo Jornal do dia:
 
-Depois, atualize o site:
-- Adicione o dia de hoje no arquivo de notícias, sem apagar os dias anteriores.
-- Toda notícia com botão Ouvir.
-- Letra grande, contraste e linguagem clara.
-- Atualize a retrospectiva do mês se o fato de hoje mudar o resumo do período.
-- Confira no ar e me diga o que subiu, com o link.
+Data: AAAA-MM-DD (a data de hoje)
+Manchete do dia: título claro do fato mais importante do dia, sem gritaria
+
+Notícia 1
+Camada: Novo Hamburgo, Vale do Sinos e região, Rio Grande do Sul, Brasil ou Mundo
+Título: título claro, que já entrega o fato
+Texto: abertura forte e detalhes que provam, um parágrafo por linha
+Por que importa: o que muda na vida do leitor
+O que fazer: ação concreta de hoje, ou "Nada por enquanto"
+Fonte: https://link-completo-da-fonte
+
+Notícia 2
+Camada: camada desta notícia
+Título: título claro
+Texto: o que aconteceu, com detalhes da fonte
+Por que importa: o que muda na vida do leitor
+O que fazer: ação concreta, ou "Nada por enquanto"
+Fonte: https://link-completo-da-fonte
+
+Notícia 3
+Camada: camada desta notícia
+Título: título claro
+Texto: o que aconteceu, com detalhes da fonte
+Por que importa: o que muda na vida do leitor
+O que fazer: ação concreta, ou "Nada por enquanto"
+Fonte: https://link-completo-da-fonte
+
+Notícia 4
+Camada: camada desta notícia
+Título: título claro
+Texto: o que aconteceu, com detalhes da fonte
+Por que importa: o que muda na vida do leitor
+O que fazer: ação concreta, ou "Nada por enquanto"
+Fonte: https://link-completo-da-fonte
+
+# RADAR DA SUA VIDA
+Nota 1
+Área: Bolso, Saúde, Segurança, Direitos, Tempo ou Alegria
+Título: título curto da nota
+Texto: nota de 50 a 80 palavras, só fato confirmado hoje
+Fonte: https://link-completo-da-fonte
+Nota 2
+Área: área da nota
+Título: título curto da nota
+Texto: nota curta, só fato confirmado hoje
+Fonte: https://link-completo-da-fonte
+Nota 3
+Área: área da nota
+Título: título curto da nota
+Texto: nota curta, só fato confirmado hoje
+Fonte: https://link-completo-da-fonte
+
+# UTILIDADE DO DIA
+Título: título do passo a passo
+Passo 1: primeiro passo, um só
+Passo 2: segundo passo
+Passo 3: terceiro passo
+
+# PARA CONVERSAR
+Pergunta: pergunta simples para fazer a um filho, neto, vizinho ou amigo hoje
+
+# PAUSA
+Texto: uma frase curta e humana para fechar, sem pregar
+
+Regras do formato:
+- De 3 a 5 notícias, uma por camada quando houver fato bom. Se só houver 3 boas, entregue 3 e apague os blocos que sobrarem.
+- Radar: exatamente 3 notas, de áreas diferentes, só com fato confirmado hoje, cada uma com Fonte.
+- Quem se reinventou NÃO entra aqui: história de pessoa tem destino próprio na admin, com autorização registrada.
+- Alerta de golpe detalhado também tem destino próprio na admin (Cuidados contra golpes). No jornal, golpe entra como notícia normal, com fonte.
+- Cada campo em linha própria, rótulo exato. Nunca dois rótulos na mesma linha.
 
 Checklist antes de entregar:
-1. A primeira frase já entrega o fato mais importante?
+1. A primeira frase de cada notícia já entrega o fato mais importante?
 2. O leitor sabe por que isso importa para ele?
 3. Número, data e prazo estão na fonte linkada?
-4. Dá para entender ouvindo, sem ver a tela?
-5. Alguma frase assusta, humilha ou promete o que não cumpre? Tire.
-6. O texto informa de verdade, ou só resume pela metade? Se resume, complete com detalhe da fonte.
-
-Fale comigo em português brasileiro simples e direto, uma ideia por vez, sem jargão. Erro sempre explicado com motivo e próximo passo, nunca código técnico cru.
+4. Toda notícia e toda nota têm Fonte com link completo?
+5. Dá para entender ouvindo, sem ver a tela?
+6. Alguma frase assusta, humilha ou promete o que não cumpre? Tire.
+7. O texto informa de verdade, ou só resume pela metade? Se resume, complete com detalhe da fonte.
