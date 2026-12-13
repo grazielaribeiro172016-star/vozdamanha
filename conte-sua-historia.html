@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conte sua história — Voz da Manhã</title><meta name="description" content="O Voz da Manhã chama para o palco quem fez e ainda faz. Conte sua história, com nome e foto, só com a sua autorização.">
+<title>Conte sua história — Voz da Manhã</title><meta name="description" content="O Voz da Manhã traz em destaque quem fez e ainda faz. Conte sua história, com nome e foto, só com a sua autorização.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16;font-size:21px;line-height:1.6}
 .topo{background:#12264a;color:#fdf3e7;padding:18px 22px}.topo b{font-size:24px}.topo nav{font-family:Arial,sans-serif;font-size:16px;margin-top:8px}.topo a{color:#f5b26b;font-weight:700;margin-right:16px}
@@ -21,7 +21,7 @@ textarea{min-height:120px}.passo{font-family:Arial,sans-serif;font-weight:700;co
 <nav><a href="/noticias.html">Jornal</a><a href="/historias.html">Histórias</a><a href="/seguranca.html">Fique atento</a></nav></header>
 <main>
 <p class="dia">QUEM SE REINVENTOU</p>
-<h1>Você fez. Você ainda faz. A gente chama para o palco.</h1>
+<h1>Você fez. Você ainda faz. A gente traz em destaque.</h1>
 <p>Tem história que não pode ficar só na mesa da família. Conte a sua do seu jeito, sem pressa e sem vergonha de escrever pouco. A edição revisa com carinho e mostra para você antes de publicar. <strong>Nada sai sem a sua aprovação.</strong></p>
 <button onclick="ouvir('convite')">▶ Ouvir este convite</button><button class="sec" onclick="parar()">Parar</button>
 
@@ -61,7 +61,7 @@ textarea{min-height:120px}.passo{font-family:Arial,sans-serif;font-weight:700;co
 <button type="submit" id="enviar">Enviar minha história</button>
 <p id="aviso" role="status"></p>
 </form>
-<p class="fonte">Toda semana, o Voz da Manhã chama para o palco uma história de verdade, com nome e foto. <a href="/historias.html">Veja a primeira, do Moacir e da Cladis</a>.</p>
+<p class="fonte">Toda semana, o Voz da Manhã traz em destaque uma história de verdade, com nome e foto. <a href="/historias.html">Veja a primeira, do Moacir e da Cladis</a>.</p>
 </main>
 <script>
 function ouvir(id){speechSynthesis.cancel();const t=document.getElementById(id).innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
