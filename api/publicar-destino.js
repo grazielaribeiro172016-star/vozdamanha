@@ -1,10 +1,10 @@
-// Voz da Manhã — publicar nos destinos certos: jornal, histórias e cuidados contra golpes.
+// Voz da Manhã — publicar nos destinos certos: jornal, histórias e Fique atento.
 // Cada destino grava no Supabase (editions) com um começo de endereço próprio:
 // jornal-AAAA-MM-DD, historia-..., cuidado-AAAA-MM-DD-... Republicar atualiza, não duplica.
 const DESTINOS = {
   jornal:   { link: "/noticias.html",   aviso: "Jornal do dia publicado na página de notícias." },
   historia: { link: "/historias.html",  aviso: "História publicada na página Quem se reinventou." },
-  cuidado:  { link: "/seguranca.html",  aviso: "Alerta de cuidado publicado na página de Segurança." }
+  cuidado:  { link: "/seguranca.html",  aviso: "Alerta publicado no Fique atento, na página de Segurança." }
 };
 function slugificar(t) {
   return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   if (!senha) return res.status(503).json({ ok: false, erro: "Falta a variável ADMIN_SENHA na Vercel. Sem ela, a admin não publica nada." });
   const { senha: enviada, tipo, titulo, resumo, html, data } = req.body || {};
   if (!enviada || enviada !== senha) return res.status(401).json({ ok: false, erro: "Senha errada. Confira a senha do admin e tente de novo. Nada foi publicado." });
-  if (!DESTINOS[tipo]) return res.status(400).json({ ok: false, erro: "Destino desconhecido. Use Jornal do dia, Histórias ou Cuidados contra golpes." });
+  if (!DESTINOS[tipo]) return res.status(400).json({ ok: false, erro: "Destino desconhecido. Use Jornal do dia, Histórias ou Fique atento." });
   if (!titulo || !html) return res.status(400).json({ ok: false, erro: "Falta título ou conteúdo. Confira a prévia antes de publicar." });
   if (String(html).length > 200000) return res.status(400).json({ ok: false, erro: "Conteúdo grande demais para publicar de uma vez. Divida em partes menores." });
   const url = process.env.SUPABASE_URL;

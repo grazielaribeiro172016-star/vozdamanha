@@ -10,7 +10,7 @@ button{background:#e86a17;color:#fff;border:0;border-radius:10px;padding:14px 20
 <button onclick="ouvir()">▶ Ouvir esta página</button><button onclick="parar()">Parar</button>
 <div class="cartao"><h2>O golpe novo não pede sua senha. Ele pede pressa.</h2><p>A mensagem chega parecendo de um filho: troquei de número, preciso de um Pix agora. A pressa é a arma — quem para para confirmar, quase sempre escapa.</p><p>Não pague e não confirme pelo número que mandou a mensagem. Ligue para o número antigo da pessoa, aquele que você já tinha guardado, ou fale pessoalmente.</p><p>Nenhum banco sério pede senha ou código do celular. Se pedirem, desligue e ligue você mesmo para o número atrás do seu cartão.</p>
 <p>Fonte: <a href="https://www.bcb.gov.br">https://www.bcb.gov.br</a></p></div>
-<div id="cuidados-dinamicos"></div><p>As matérias novas desta editoria entram aqui toda semana, e as antigas ficam no arquivo para ouvir quando quiser.</p>
+<h2>Fique atento</h2><p>Alertas curtos sobre o golpe que está circulando, com o que fazer para não cair.</p><div id="cuidados-dinamicos"></div><p>As matérias novas desta editoria entram aqui toda semana, e as antigas ficam no arquivo para ouvir quando quiser.</p>
 <p><a href="/portal.html">Todas as editorias</a> · <a href="/">Página inicial</a> · <a href="/arquivo.html">Arquivo de edições</a></p>
 </main><script>
 function ouvir(){speechSynthesis.cancel();const t=document.querySelector('main').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}

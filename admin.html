@@ -31,7 +31,7 @@
 <body>
 <main>
   <h1>Admin — Voz da Manhã</h1>
-  <p class="sub">Quatro destinos, cada um com seu campo e seu botão: edição do e-mail, jornal do dia, histórias e cuidados contra golpes. Você nunca precisa adivinhar onde cada coisa publica.</p>
+  <p class="sub">Quatro destinos, cada um com seu campo e seu botão: edição do e-mail, jornal do dia, histórias e Fique atento. Você nunca precisa adivinhar onde cada coisa publica.</p>
   <label for="senha">Sua senha do admin</label>
   <input id="senha" type="password" autocomplete="current-password" placeholder="A senha que você colocou na Vercel (ADMIN_SENHA)">
   <p class="hint" style="font-size:15px">A senha acima vale para os quatro destinos. Cada destino tem seu campo, sua prompt e seu botão de publicar. Nada de um campo só para tudo: escolha para onde a coisa vai.</p>
@@ -48,10 +48,10 @@
       <p><strong>Para onde vai:</strong> a página “Quem se reinventou”, com nome e foto.</p>
       <p><strong>Prompt:</strong> “Copiar prompt da entrevista”, no destino 3. Só publica com autorização registrada.</p>
       <a href="#destino-historias">Ir para Histórias ↓</a></div>
-    <div class="destino"><h2>4 · Cuidados contra golpes</h2>
+    <div class="destino"><h2>4 · Fique atento</h2>
       <p><strong>Para onde vai:</strong> a página de Segurança, como alerta de golpe do dia.</p>
-      <p><strong>Prompt:</strong> “Copiar prompt de cuidados”, no destino 4.</p>
-      <a href="#destino-cuidados">Ir para Cuidados contra golpes ↓</a></div>
+      <p><strong>Prompt:</strong> “Copiar prompt do Fique atento”, no destino 4.</p>
+      <a href="#destino-cuidados">Ir para Fique atento ↓</a></div>
   </nav>
   <h2 class="titulo-destino" id="destino-edicao">1 · Edição do e-mail</h2>
   <p class="sub">Cole a matriz da edição, clique em Preencher campos, confira o resumo e só então publique no site ou envie pelo Brevo. Publicar no site guarda a edição no arquivo público; enviar manda para a lista de e-mails. São dois botões diferentes, de propósito.</p>
@@ -149,10 +149,10 @@ Fonte: https://..."></textarea>
   <p class="aviso-destino" id="aviso-historia" role="status"></p>
 
   <hr class="separa">
-  <h2 class="titulo-destino" id="destino-cuidados">4 · Cuidados contra golpes</h2>
+  <h2 class="titulo-destino" id="destino-cuidados">4 · Fique atento</h2>
   <p class="sub"><strong>Para onde vai:</strong> a página de Segurança — <a href="/seguranca.html" target="_blank">vozdamanha.com.br/seguranca.html</a> — como alerta do golpe do dia, com botão Ouvir. Não manda e-mail para ninguém.<br>
-  <strong>Como faz:</strong> copie a prompt de cuidados, cole na IA, preencha os campos, confira e publique. Sem fonte com link não publica. Aqui nunca se diz “pode pagar, é seguro” e nunca se pede senha ou código: o caminho é parar e confirmar por outro caminho.</p>
-  <button class="secundario" id="copiar-prompt-cuidados">Copiar prompt de cuidados</button>
+  <strong>Como faz:</strong> copie a prompt do Fique atento, cole na IA, preencha os campos, confira e publique. Sem fonte com link não publica. Aqui nunca se diz “pode pagar, é seguro” e nunca se pede senha ou código: o caminho é parar e confirmar por outro caminho.</p>
+  <button class="secundario" id="copiar-prompt-cuidados">Copiar prompt do Fique atento</button>
   <label for="cuid-titulo">Título do alerta</label>
   <input id="cuid-titulo" placeholder="Ex.: Mensagem falsa cobra taxa para liberar encomenda">
   <label for="cuid-texto">O que está acontecendo</label>
@@ -167,7 +167,7 @@ Nenhum banco pede senha ou código: se pedirem, desligue."></textarea>
   <button class="secundario" id="ouvir-cuidado">Ouvir o alerta</button>
   <button class="secundario" id="parar-cuidado">Parar</button>
   <div id="previa-cuidado"></div>
-  <button class="enviar" id="publicar-cuidado">Publicar o alerta de cuidado</button>
+  <button class="enviar" id="publicar-cuidado">Publicar no Fique atento</button>
   <p class="aviso-destino" id="aviso-cuidado" role="status"></p>
 </main>
 <script>
@@ -331,7 +331,7 @@ $("#publicar").onclick = async () => {
 };
 $("#criar").onclick = () => mandar(true);
 $("#enviar").onclick = () => mandar(false);
-// ===== Destinos: Jornal do dia, Histórias e Cuidados contra golpes =====
+// ===== Destinos: Jornal do dia, Histórias e Fique atento =====
 function copiarPrompt(arquivo, avisoSel, mensagem){
   return async () => {
     try{ const t = await (await fetch(arquivo)).text(); await navigator.clipboard.writeText(t);
@@ -340,7 +340,7 @@ function copiarPrompt(arquivo, avisoSel, mensagem){
   };
 }
 $("#copiar-prompt-historia").onclick = copiarPrompt("/prompt-historia.txt", "#aviso-historia", "Prompt da entrevista copiada. Converse com a pessoa e preencha os campos abaixo.");
-$("#copiar-prompt-cuidados").onclick = copiarPrompt("/prompt-cuidados.txt", "#aviso-cuidado", "Prompt de cuidados copiada. Cole na IA e preencha os campos abaixo com o resultado.");
+$("#copiar-prompt-cuidados").onclick = copiarPrompt("/prompt-cuidados.txt", "#aviso-cuidado", "Prompt do Fique atento copiada. Cole na IA e preencha os campos abaixo com o resultado.");
 function falar(texto){
   speechSynthesis.cancel();
   const fala = new SpeechSynthesisUtterance(texto); fala.lang = "pt-BR"; fala.rate = 0.95;
@@ -518,7 +518,7 @@ $("#publicar-historia").onclick = () => {
     "", "#aviso-historia", "Publicar esta história na página Quem se reinventou? Ela fica pública, com nome e foto.");
 };
 
-// ----- Cuidados contra golpes -----
+// ----- Fique atento -----
 function lerCuidado(){
   return { titulo:$("#cuid-titulo").value.trim(), texto:$("#cuid-texto").value.trim(),
     passos:$("#cuid-passos").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean), fonte:$("#cuid-fonte").value.trim() };
@@ -535,7 +535,7 @@ function problemasCuidado(c){
 }
 function htmlCuidado(c){
   const hoje = new Date().toLocaleDateString("pt-BR", { timeZone:"America/Sao_Paulo" });
-  return `<p class="dia">CUIDADOS CONTRA GOLPES · ${hoje}</p><h2>${esc(c.titulo)}</h2>` +
+  return `<p class="dia">FIQUE ATENTO · ${hoje}</p><h2>${esc(c.titulo)}</h2>` +
     c.texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("") +
     `<p><strong>Como se proteger:</strong></p><ol>${c.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>` +
     `<p>Na dúvida, pare e confirme por outro caminho: ligue para o número antigo da pessoa ou para o número atrás do seu cartão. Nenhum banco sério pede senha ou código do celular.</p>` +
@@ -561,7 +561,7 @@ $("#publicar-cuidado").onclick = () => {
   const { c, problemas } = conferirCuidado();
   if (problemas.length) return;
   publicarDestino("cuidado", c.titulo, c.texto.split("\n")[0], htmlCuidado(c),
-    "", "#aviso-cuidado", "Publicar este alerta na página de Segurança?");
+    "", "#aviso-cuidado", "Publicar este alerta no Fique atento, na página de Segurança?");
 };
 </script>
 </body>
