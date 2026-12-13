@@ -151,6 +151,10 @@ Fonte: https://..."></textarea>
   <div id="previa-historia"></div>
   <button class="enviar" id="publicar-historia">Publicar a história</button>
   <p class="aviso-destino" id="aviso-historia" role="status"></p>
+  <h3>Histórias recebidas pelo link público</h3>
+  <p class="sub">Quem recebe o link <strong>vozdamanha.com.br/conte-sua-historia.html</strong> responde as perguntas e autoriza. Cai aqui como <strong>rascunho não publicado</strong> — nada aparece no site sozinho. Revise, mostre para a pessoa aprovar, e só então preencha os campos acima e publique.</p>
+  <button class="secundario" id="ver-rascunhos">Ver histórias recebidas</button>
+  <div id="rascunhos-historias"></div>
 
   <hr class="separa">
   <h2 class="titulo-destino" id="destino-cuidados">4 · Fique atento</h2>
@@ -558,6 +562,18 @@ $("#publicar-historia").onclick = () => {
   if (problemas.length) return;
   publicarDestino("historia", h.titulo || h.nome, h.nome + (h.cidade ? ", de " + h.cidade : ""), htmlHistoria(h),
     "", "#aviso-historia", "Publicar esta história na página Quem se reinventou? Ela fica pública, com nome e foto.");
+};
+
+
+$("#ver-rascunhos").onclick = async () => {
+  const alvo = $("#rascunhos-historias"); alvo.innerHTML = "<p>Buscando histórias recebidas...</p>";
+  try {
+    const r = await fetch("/api/rascunhos-historias", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ senha: $("#senha").value }) });
+    const d = await r.json().catch(()=>({}));
+    if (!d.ok) { alvo.innerHTML = "<p><strong>" + esc(d.erro || "Não consegui ler os rascunhos.") + "</strong></p>"; return; }
+    if (!d.rascunhos.length) { alvo.innerHTML = "<p>Nenhuma história recebida pelo link ainda. Mande o link no WhatsApp e ela cai aqui como rascunho.</p>"; return; }
+    alvo.innerHTML = d.rascunhos.map(x => '<div class="card"><h3>' + esc(x.titulo) + '</h3><pre style="white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.6">' + esc(x.corpo || "") + '</pre></div>').join("");
+  } catch(e) { alvo.innerHTML = "<p><strong>Falha de rede ao buscar os rascunhos. Tente de novo.</strong></p>"; }
 };
 
 // ----- Fique atento -----

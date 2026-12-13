@@ -1,0 +1,36 @@
+// Voz da Manhã — receber história do link público como RASCUNHO não publicado.
+// Grava em editions com published_at nulo e slug rascunho-historia-... (invisível ao público).
+function limpo(t, max) { return String(t || "").trim().slice(0, max); }
+export default async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ ok:false, erro:"Método não permitido." });
+  const b = req.body || {};
+  if (b.site) return res.status(200).json({ ok:true }); // robô: finge sucesso, não grava
+  const nome = limpo(b.nome, 120), cidade = limpo(b.cidade, 80), contato = limpo(b.contato, 120), bio = limpo(b.bio, 4000);
+  if (!nome || !cidade || !contato || !bio) return res.status(400).json({ ok:false, erro:"Falta preencher nome, cidade, contato e biografia curta. Confira o Passo 1 e o Passo 2." });
+  if (b.autorizo !== true) return res.status(400).json({ ok:false, erro:"Falta marcar a autorização. Sem ela, a gente não recebe nem publica nada." });
+  const url = process.env.SUPABASE_URL;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !chave) return res.status(503).json({ ok:false, erro:"O envio está temporariamente indisponível. Mande sua história pelo WhatsApp de quem te convidou." });
+  const slugBase = nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "historia";
+  const slug = "rascunho-historia-" + slugBase + "-" + Date.now().toString(36);
+  const corpo = [
+    "RASCUNHO RECEBIDO PELO LINK PÚBLICO — NÃO PUBLICADO",
+    "Nome: " + nome, "Cidade: " + cidade, "Contato (não publicar): " + contato, "",
+    "Biografia curta:", bio, "",
+    "Maior virada da vida:", limpo(b.virada, 3000) || "(em branco)", "",
+    "O que aprendeu:", limpo(b.aprendeu, 3000) || "(em branco)", "",
+    "Conselho para quem acha que passou da idade:", limpo(b.conselho, 3000) || "(em branco)", "",
+    "Frase nas próprias palavras:", limpo(b.frase, 500) || "(em branco)", "",
+    "Fotos:", limpo(b.fotos, 1000) || "(não informado — pedir no WhatsApp)", "",
+    "Autorização: sim, marcada no formulário em " + new Date().toISOString() + ", para publicar nome, cidade, história e fotos depois de revisado pela edição e aprovado pela pessoa."
+  ].join("\n");
+  try {
+    const r = await fetch(url.replace(/\/$/,"") + "/rest/v1/editions", {
+      method:"POST",
+      headers:{ apikey:chave, Authorization:"Bearer "+chave, "Content-Type":"application/json", Prefer:"return=minimal" },
+      body: JSON.stringify({ slug, titulo:"Rascunho de história — " + nome, resumo:cidade, corpo, plano_minimo:"gratis", published_at:null })
+    });
+    if (!r.ok) return res.status(502).json({ ok:false, erro:"Não conseguimos guardar sua história agora. Tente de novo em alguns minutos, ou mande pelo WhatsApp de quem te convidou." });
+    return res.status(200).json({ ok:true, aviso:"Recebemos sua história. A edição revisa e mostra antes de publicar." });
+  } catch(e){ return res.status(502).json({ ok:false, erro:"Falha de rede ao enviar. Tente de novo, ou mande pelo WhatsApp de quem te convidou." }); }
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conte sua história — Voz da Manhã</title><meta name="description" content="O Voz da Manhã chama para o palco quem fez e ainda faz. Conte sua história, com nome e foto, só com a sua autorização.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16;font-size:21px;line-height:1.6}
+.topo{background:#12264a;color:#fdf3e7;padding:18px 22px}.topo b{font-size:24px}.topo nav{font-family:Arial,sans-serif;font-size:16px;margin-top:8px}.topo a{color:#f5b26b;font-weight:700;margin-right:16px}
+main{max-width:760px;margin:0 auto;padding:26px 20px 70px}h1{color:#12264a;font-size:40px;line-height:1.2;margin:8px 0}h2{color:#12264a;font-size:29px;line-height:1.3}
+.dia{font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;color:#c75b0a;font-weight:700}
+.cartao{background:#fff;border:1px solid #e3dacb;border-radius:16px;padding:22px;margin:20px 0}
+button{background:#e86a17;color:#fff;border:0;border-radius:12px;padding:16px 22px;font-family:Arial,sans-serif;font-weight:700;font-size:18px;cursor:pointer;min-height:56px;margin:8px 8px 8px 0}
+button.sec{background:#fff;color:#12264a;border:2px solid #12264a}
+a{color:#c75b0a}label{display:block;font-family:Arial,sans-serif;font-weight:700;font-size:18px;color:#12264a;margin:22px 0 6px}
+.ajuda{font-size:18px;color:#4a5872;margin:0 0 8px}
+input,textarea{width:100%;font-size:20px;font-family:Georgia,serif;padding:14px;border:2px solid #b9ac97;border-radius:12px;background:#fff}
+textarea{min-height:120px}.passo{font-family:Arial,sans-serif;font-weight:700;color:#c75b0a;letter-spacing:1px}
+.aut{display:flex;gap:14px;align-items:flex-start;background:#fdf3e7;border:2px solid #e86a17;border-radius:14px;padding:18px;margin:26px 0}
+.aut input{width:30px;height:30px;flex:0 0 auto;margin-top:4px}.aut label{margin:0;font-family:Georgia,serif;font-weight:400;color:#1d1a16}
+#aviso{font-family:Arial,sans-serif;font-weight:700;font-size:19px;margin-top:18px}
+.oculto{display:none}.fonte{font-size:17px;color:#4a5872}
+</style></head><body>
+<header class="topo"><b>Voz da Manhã</b><div>Notícia para ler ou ouvir, sem gritaria.</div>
+<nav><a href="/noticias.html">Jornal</a><a href="/historias.html">Histórias</a><a href="/seguranca.html">Fique atento</a></nav></header>
+<main>
+<p class="dia">QUEM SE REINVENTOU</p>
+<h1>Você fez. Você ainda faz. A gente chama para o palco.</h1>
+<p>Tem história que não pode ficar só na mesa da família. Conte a sua do seu jeito, sem pressa e sem vergonha de escrever pouco. A edição revisa com carinho e mostra para você antes de publicar. <strong>Nada sai sem a sua aprovação.</strong></p>
+<button onclick="ouvir('convite')">▶ Ouvir este convite</button><button class="sec" onclick="parar()">Parar</button>
+
+<section class="cartao" id="degustacao">
+<p class="dia">ANTES, DEGUSTE O JORNAL · HOJE, 13/12/2026</p>
+<h2>Marcha pela Família reúne fiéis em Novo Hamburgo</h2>
+<p>A segunda edição da caminhada fez parte das comemorações do Dia da Bíblia, nas ruas de Novo Hamburgo, no Vale do Sinos. Domingo de fé e encontro, do jeito que a nossa região gosta: gente conhecida, rua cheia e conversa boa.</p>
+<p class="fonte">Fonte: <a href="https://www.folhadosvales.com.br/cidade/novo-hamburgo">Folha dos Vales / ABC+</a> · Jornal dia a dia desde 01/12, com fonte em cada notícia.</p>
+<button onclick="ouvir('degustacao')">▶ Ouvir a manchete</button>
+<p><a href="/noticias.html">Abrir o jornal de hoje</a> · <a href="/historias.html">Ver Quem se reinventou</a> · <a href="/seguranca.html">Fique atento</a></p>
+</section>
+
+<h2>Conte sua história em 4 passos</h2>
+<p class="ajuda">Não precisa escrever bonito. Escreva como você fala. Se travar em alguma pergunta, deixe em branco e a gente conversa depois. Nunca pedimos senha, código ou documento.</p>
+<form id="form-historia">
+<p class="passo">PASSO 1 · QUEM É VOCÊ</p>
+<label for="nome">Seu nome (ou o nome do casal)</label><input id="nome" required autocomplete="name" placeholder="Ex.: Maria e José Silva">
+<label for="cidade">Sua cidade</label><input id="cidade" required placeholder="Ex.: Novo Hamburgo">
+<label for="contato">WhatsApp ou e-mail para a edição falar com você</label><p class="ajuda">Só para revisar a história com você. Não aparece no site.</p><input id="contato" required placeholder="Ex.: (51) 99999-9999 ou seu@email.com">
+
+<p class="passo">PASSO 2 · SUA HISTÓRIA</p>
+<label for="bio">Biografia curta</label><p class="ajuda">De onde você veio, o que construiu, sua família e o que mais gosta de fazer hoje.</p><textarea id="bio" required></textarea>
+<label for="virada">Qual foi a maior virada da sua vida?</label><textarea id="virada"></textarea>
+<label for="aprendeu">O que você aprendeu com isso?</label><textarea id="aprendeu"></textarea>
+<label for="conselho">Que conselho você dá para quem acha que já passou da idade de recomeçar?</label><textarea id="conselho"></textarea>
+<label for="frase">Uma frase sua, nas suas palavras, para fechar a história</label><input id="frase" placeholder="Do seu jeito, sem enfeite">
+
+<p class="passo">PASSO 3 · AS FOTOS</p>
+<label for="fotos">Fotos suas ou das suas viagens</label>
+<p class="ajuda">Cole o link de uma foto, se tiver. Se não tiver, escreva “mando no WhatsApp” e envie as fotos para quem te convidou. Foto boa é foto de verdade, com você nela.</p>
+<input id="fotos" placeholder="Link da foto ou: mando no WhatsApp">
+
+<p class="passo">PASSO 4 · SUA AUTORIZAÇÃO</p>
+<div class="aut"><input type="checkbox" id="autorizo"><label for="autorizo">Autorizo o Voz da Manhã a publicar meu nome, minha cidade, minha história e minhas fotos <strong>depois de revisado pela edição e aprovado por mim</strong>. Sei que nada aparece no site antes dessa aprovação.</label></div>
+<!-- campo escondido contra robô: pessoa de verdade não vê nem preenche -->
+<input id="site" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" id="enviar">Enviar minha história</button>
+<p id="aviso" role="status"></p>
+</form>
+<p class="fonte">Toda semana, o Voz da Manhã chama para o palco uma história de verdade, com nome e foto. <a href="/historias.html">Veja a primeira, do Moacir e da Cladis</a>.</p>
+</main>
+<script>
+function ouvir(id){speechSynthesis.cancel();const t=document.getElementById(id).innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
+function parar(){speechSynthesis.cancel();}
+document.getElementById('form-historia').addEventListener('submit',async e=>{
+ e.preventDefault();const aviso=document.getElementById('aviso');const v=id=>document.getElementById(id).value.trim();
+ if(!document.getElementById('autorizo').checked){aviso.textContent='Falta marcar a autorização no Passo 4. Sem ela, a gente não recebe nem publica nada — é a sua proteção.';return;}
+ aviso.textContent='Enviando...';
+ try{const r=await fetch('/api/receber-historia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:v('nome'),cidade:v('cidade'),contato:v('contato'),bio:v('bio'),virada:v('virada'),aprendeu:v('aprendeu'),conselho:v('conselho'),frase:v('frase'),fotos:v('fotos'),autorizo:true,site:v('site')})});
+ const d=await r.json().catch(()=>({}));
+ aviso.textContent=d.ok?'Recebemos sua história. Obrigado! A edição revisa com carinho e mostra para você antes de publicar. Nada aparece no site sem a sua aprovação.':(d.erro||'Não conseguimos enviar agora. Confira os campos e tente de novo, ou mande pelo WhatsApp de quem te convidou.');
+ if(d.ok)e.target.reset();
+ }catch(_){aviso.textContent='Não conseguimos enviar agora. Confira sua internet e tente de novo, ou mande pelo WhatsApp de quem te convidou.';}
+});
+</script></body></html>
