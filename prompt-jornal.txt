@@ -12,6 +12,17 @@ Estrutura de cada notícia, sempre nesta ordem:
 
 Tamanho: cada notícia principal com 120 a 180 palavras somando Texto, Por que importa e O que fazer. Nota curta do Radar com 50 a 80 palavras. Texto pensado para letra grande e para ouvir em áudio: parágrafos curtos, sigla explicada na primeira vez, valor em reais claro, data por extenso quando ajudar.
 
+PADRÃO OFICIAL DA NOTÍCIA DO DIA: SUCCESs (Ideias que Colam, Chip e Dan Heath)
+As pessoas compartilham notícia que gera emoção verdadeira. A notícia principal do dia — a da manchete — nasce com as seis características abaixo. As outras notícias seguem o mesmo espírito, sem forçar.
+1. Simplicidade: uma ideia central só. Título e primeira frase dizem o ponto, sem jargão nem detalhe que não ajuda. Se precisar explicar a explicação, simplifique.
+2. Inesperado: abra pelo que quebra a expectativa ou desperta curiosidade honesta — o número que surpreende, a virada, o "só agora", o "pela primeira vez". Curiosidade com resposta dentro da notícia, nunca isca falsa.
+3. Concreto: cena, lugar, nome, data e número tangível da fonte. Troque "muita gente" pelo número real; troque "em breve" pela data real. O leitor precisa enxergar a notícia.
+4. Credibilidade: fato verificável, exemplo real e Fonte com link completo em cada notícia. Sem fonte, a notícia não entra — emoção nenhuma salva fato sem prova.
+5. Emotivo: nomeie o sentimento verdadeiro da notícia no "Por que importa" — alívio, orgulho, cuidado, saudade, esperança, alegria ou preocupação justa. Emoção da história real, nunca medo fabricado nem sentimento inventado para compartilhar.
+6. Histórias: conte como uma mini-história — quem, onde, o que mudou e o que a pessoa faz agora. A notícia mostra como agir ou pensar na prática, e termina em conversa que a família continua na mesa.
+
+Campo "Ideia para compartilhar": uma frase curta, verdadeira e completa, que o leitor pode mandar para a família no WhatsApp parecendo inteligente — com o fato e o sentimento, sem exagero e sem prometer o que a notícia não diz.
+
 Antes de escrever, confirme a data de hoje e o dia da semana no fuso America/Sao_Paulo e pesquise na web as notícias reais e relevantes de hoje. Nada inventado: sem notícia, número, data, nome ou fonte que não exista e não esteja na fonte linkada.
 
 Camadas, nesta ordem:
@@ -38,6 +49,7 @@ FORMATO EXATO DE ENTREGA — cole assim na admin, no campo Jornal do dia:
 
 Data: AAAA-MM-DD (a data de hoje)
 Manchete do dia: título claro do fato mais importante do dia, sem gritaria
+Ideia para compartilhar: frase curta e verdadeira para o leitor mandar para a família, com fato e sentimento
 
 Notícia 1
 Camada: Novo Hamburgo, Vale do Sinos e região, Rio Grande do Sul, Brasil ou Mundo
@@ -104,10 +116,19 @@ Regras do formato:
 - De 3 a 5 notícias, uma por camada quando houver fato bom. Se só houver 3 boas, entregue 3 e apague os blocos que sobrarem.
 - Radar: exatamente 3 notas, de áreas diferentes, só com fato confirmado hoje, cada uma com Fonte.
 - Quem se reinventou NÃO entra aqui: história de pessoa tem destino próprio na admin, com autorização registrada.
-- Alerta de golpe detalhado também tem destino próprio na admin (Cuidados contra golpes). No jornal, golpe entra como notícia normal, com fonte.
+- Alerta de golpe detalhado também tem destino próprio na admin (Fique atento). No jornal, golpe entra como notícia normal, com fonte.
 - Cada campo em linha própria, rótulo exato. Nunca dois rótulos na mesma linha.
 
-Checklist antes de entregar:
+Checklist SUCCESs da notícia do dia, antes de entregar — as seis precisam estar de pé:
+1. Simples? Uma ideia central, título e primeira frase diretos, sem jargão?
+2. Inesperado? Há virada ou curiosidade honesta, com a resposta dentro da notícia?
+3. Concreto? Cena, lugar, nome, data ou número tangível da fonte, que o leitor enxerga?
+4. Crível? Fato verificável e Fonte com link completo em cada notícia e nota?
+5. Emotivo? O "Por que importa" nomeia o sentimento verdadeiro — alívio, orgulho, cuidado, saudade, esperança — sem medo fabricado?
+6. História? Dá para contar para a família em uma frase, mostrando como agir ou pensar? A "Ideia para compartilhar" está verdadeira e completa?
+Se alguma falhar, reescreva a notícia principal antes de entregar. Não invente emoção, número nem cena para fechar o checklist.
+
+Checklist geral:
 1. A primeira frase de cada notícia já entrega o fato mais importante?
 2. O leitor sabe por que isso importa para ele?
 3. Número, data e prazo estão na fonte linkada?

@@ -26,6 +26,9 @@
   .titulo-destino{font-size:29px;color:#12264a;margin:44px 0 4px}
   .separa{border:0;border-top:3px solid #f5b26b;margin:54px 0 0}
   .aviso-destino{font-family:Arial,sans-serif;font-weight:700;margin-top:16px}
+  .sucess{background:#fdf3e7;border:2px solid #f5b26b;border-radius:14px;padding:18px;margin-top:18px}
+  .sucess h3{margin:0 0 8px;color:#12264a} .sucess ul{margin:8px 0;padding-left:22px} .sucess li{margin:6px 0}
+  .sucess .ok{color:#1c6b2e;font-weight:700} .sucess .falta{color:#b3540a;font-weight:700}
 </style>
 </head>
 <body>
@@ -90,13 +93,14 @@ Imagem: "></textarea>
   <hr class="separa">
   <h2 class="titulo-destino" id="destino-jornal">2 · Jornal do dia (notícias)</h2>
   <p class="sub"><strong>Para onde vai:</strong> a página de notícias do site — <a href="/noticias.html" target="_blank">vozdamanha.com.br/noticias.html</a> — no topo do arquivo dia a dia, com botão Ouvir em cada notícia. Não manda e-mail para ninguém.<br>
-  <strong>Como faz:</strong> copie a prompt do jornal, cole na IA, cole o resultado no campo abaixo, clique em Conferir antes de publicar e só então em Publicar o jornal do dia. Republicar o mesmo dia atualiza o dia, não duplica. Notícia sem fonte com link não publica.</p>
+  <strong>Como faz:</strong> copie a prompt do jornal, cole na IA, cole o resultado no campo abaixo, clique em Conferir antes de publicar e só então em Publicar o jornal do dia. Republicar o mesmo dia atualiza o dia, não duplica. Notícia sem fonte com link não publica. Na prévia aparece o <strong>checklist SUCCESs</strong> da notícia do dia — simples, inesperada, concreta, crível, emotiva e história — como aviso de qualidade: ele não trava a publicação, quem trava é fonte, autorização e segurança.</p>
   <button class="secundario" id="copiar-prompt-jornal">Copiar prompt do jornal do dia</button>
   <label for="jornal-data">Data do jornal</label>
   <input id="jornal-data" type="date">
   <label for="matriz-jornal">Jornal do dia — cole aqui o resultado da prompt</label>
   <textarea id="matriz-jornal" placeholder="Data: 2026-12-14
 Manchete do dia: ...
+Ideia para compartilhar: ...
 
 Notícia 1
 Camada: Brasil
@@ -112,7 +116,7 @@ Nota 1
 Título: ...
 Texto: ...
 Fonte: https://..."></textarea>
-  <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt do jornal: Data, Manchete do dia, Notícia 1 a 5 com Camada, Título, Texto, Por que importa, O que fazer e Fonte, Radar, Utilidade, Para conversar e Pausa.</p>
+  <p class="hint">Cada campo em linha própria, com o rótulo exato da prompt do jornal: Data, Manchete do dia, Ideia para compartilhar, Notícia 1 a 5 com Camada, Título, Texto, Por que importa, O que fazer e Fonte, Radar, Utilidade, Para conversar e Pausa.</p>
   <button class="principal" id="conferir-jornal">Conferir antes de publicar</button>
   <button class="secundario" id="ouvir-jornal">Ouvir o jornal</button>
   <button class="secundario" id="parar-jornal">Parar</button>
@@ -292,7 +296,7 @@ $("#preencher").onclick = () => {
     linha("Utilidade do dia",edicao.utilidade.titulo)+linha("Passos",edicao.utilidade.passos.join(" · "))+
     linha("Para conversar",edicao.conversar)+
     (edicao.historia.nome?`<h3>Quem se reinventou — ${esc(edicao.historia.nome)}</h3>`+linha("Cidade",edicao.historia.cidade)+linha("Título da história",edicao.historia.titulo)+edicao.historia.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")+linha("Frase",edicao.historia.frase)+linha("Foto",edicao.historia.foto)+linha("Legenda",edicao.historia.legenda)+linha("Autorização",edicao.historia.autorizacao)+(edicao.historia.autorizacao?"":'<p><strong>⚠️ Sem autorização registrada: esta história não entra no e-mail nem no site.</strong></p>'):"")+
-    linha("Pausa",edicao.pausa)+`</div>`;
+    linha("Pausa",edicao.pausa)+ checklistSucess(edicao.materias[0], edicao.compartilhar).html +`</div>`;
   $("#aviso").textContent = `Preenchi ${contarCampos(edicao)} campo(s). Veja o resumo abaixo e confira antes de enviar.`;
 };
 $("#ouvir").onclick = () => {
@@ -359,13 +363,46 @@ async function publicarDestino(tipo, titulo, resumo, html, data, avisoSel, pergu
   }catch(e){ $(avisoSel).textContent = "⚠️ Não consegui falar com o servidor. Nada foi publicado. Tente de novo."; }
 }
 const linkOk = v => /^https?:\/\/\S+$/.test(String(v||"").trim());
+// Checklist SUCCESs da notícia do dia: aviso de qualidade, não trava publicação.
+// Quem trava continua sendo fonte, autorização e segurança.
+function checklistSucess(n, compartilhar){
+  n = n || {};
+  const titulo = String(n.titulo||""), texto = String(n.texto||""), importa = String(n.importa||"");
+  const tudo = (titulo + " " + texto + " " + importa).toLowerCase();
+  const palavrasTitulo = titulo.trim().split(/\s+/).filter(Boolean).length;
+  const emocoes = ["alívio","alivio","orgulho","cuidado","saudade","esperança","esperanca","alegria","família","familia","fé","fe ","encontro","protege","proteção","tranquil","segurança","pertinho","perto de casa","coração","coracao","sonho","vitória","vitoria","respeito","dignidade","preocupação justa"];
+  const viradas = ["mas ","só ","so ","ainda","pela primeira vez","recorde","novo","nova","agora","antes do","sem ","nunca","já "];
+  const itens = [
+    ["Simples?", palavrasTitulo>0 && palavrasTitulo<=14 && texto.trim().length>0,
+      "uma ideia central, título curto e direto, sem jargão"],
+    ["Inesperado?", viradas.some(v=>tudo.includes(v)) || /\?/.test(titulo),
+      "virada ou curiosidade honesta, com a resposta dentro da notícia"],
+    ["Concreto?", /\d/.test(tudo) || /r\$/.test(tudo),
+      "cena, lugar, nome, data ou número tangível da fonte"],
+    ["Crível com fonte?", linkOk(n.fonte),
+      "fato verificável e Fonte com link completo — sem fonte não publica"],
+    ["Emotivo?", importa.trim().length>0 && emocoes.some(e=>tudo.includes(e)),
+      "sentimento verdadeiro no “Por que importa” — alívio, orgulho, cuidado, saudade, esperança"],
+    ["História?", (texto.split("\n").filter(Boolean).length>=2 || texto.length>=280) && String(compartilhar||"").trim().length>0,
+      "dá para contar para a família em uma frase; confira a “Ideia para compartilhar”"]
+  ];
+  const faltam = itens.filter(i=>!i[1]).map(i=>i[0].replace("?",""));
+  const html = `<div class="sucess"><h3>Checklist SUCCESs da notícia do dia</h3>` +
+    `<p>As pessoas compartilham notícia que gera emoção verdadeira. Confira as seis antes de publicar. É aviso de qualidade, não trava: quem trava é fonte, autorização e segurança.</p><ul>` +
+    itens.map(i=>`<li><span class="${i[1]?"ok":"falta"}">${i[1]?"✓":"○"} ${i[0]}</span> ${i[2]}.</li>`).join("") +
+    `</ul>` + (faltam.length
+      ? `<p><strong>Para fortalecer:</strong> ${faltam.join(", ")}. Se faltar emoção ou história, complete com o fato real da fonte — nunca invente sentimento, número ou cena.</p>`
+      : `<p><strong>As seis estão de pé.</strong> Notícia pronta para ser compartilhada.</p>`) + `</div>`;
+  return { html, faltam };
+}
+
 const palavras = t => String(t||"").trim().split(/\s+/).filter(Boolean).length;
 
 // ----- Jornal do dia -----
 function parseJornal(texto){
-  const j = { data:"", manchete:"", noticias:[], radar:[], utilidade:{titulo:"",passos:[]}, conversar:"", pausa:"" };
+  const j = { data:"", manchete:"", compartilhar:"", noticias:[], radar:[], utilidade:{titulo:"",passos:[]}, conversar:"", pausa:"" };
   let secao="", item=null, campo=null;
-  const rotulos = ["Data","Manchete do dia","Camada","Título","Texto","Por que importa","O que fazer","Fonte","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
+  const rotulos = ["Data","Manchete do dia","Ideia para compartilhar","Camada","Título","Texto","Por que importa","O que fazer","Fonte","Área","Passo 1","Passo 2","Passo 3","Pergunta"];
   for (const bruta of texto.split(/\r?\n/)){
     const l = bruta.trim(); if(!l) continue;
     const secoes = ["RADAR DA SUA VIDA","UTILIDADE DO DIA","PARA CONVERSAR","PAUSA"];
@@ -378,6 +415,7 @@ function parseJornal(texto){
       const rot=m[1].trim(), val=m[2].trim(); campo=null;
       if (rot==="Data") j.data=val;
       else if (rot==="Manchete do dia") j.manchete=val;
+      else if (rot==="Ideia para compartilhar") j.compartilhar=val;
       else if (rot==="Pergunta") j.conversar=val;
       else if (rot.startsWith("Passo")) j.utilidade.passos.push(val);
       else if (rot==="Título" && secao.startsWith("UTILIDADE")) j.utilidade.titulo=val;
@@ -417,6 +455,8 @@ function avisosJornal(j){
     const total = palavras(n.texto) + palavras(n.importa) + palavras(n.fazer);
     if (total && total < 80) a.push("Notícia " + (i+1) + " está curta (" + total + " palavras). Na Brevidade Inteligente, notícia principal tem 120 a 180 palavras: confira se não ficou pela metade.");
   });
+  if (j.noticias[0] && !String(j.noticias[0].importa||"").trim()) a.push("A notícia principal está sem “Por que importa”: é ali que mora a emoção verdadeira do SUCCESs.");
+  if (!String(j.compartilhar||"").trim()) a.push("Falta a “Ideia para compartilhar”: a frase curta e verdadeira que o leitor manda para a família.");
   if (j.radar.length && j.radar.length < 3) a.push("Radar com " + j.radar.length + " nota(s). O combinado são 3 notas de áreas diferentes.");
   return a;
 }
@@ -432,7 +472,7 @@ function htmlJornal(j){
     `<p class="fonte">Fonte: <a href="${esc(n.fonte)}" target="_blank" rel="noopener">${esc(n.fonte)}</a></p>` +
     `<button onclick="ouvir(this)">▶ Ouvir esta nota</button><button onclick="parar()">Parar</button></article>`).join("") : "";
   const util = j.utilidade.titulo ? `<h3>Utilidade do dia: ${esc(j.utilidade.titulo)}</h3><ol>${j.utilidade.passos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>` : "";
-  return noticias + radar + util +
+  return (j.compartilhar?`<p><strong>Para compartilhar com a família:</strong> ${esc(j.compartilhar)}</p>`:"") + noticias + radar + util +
     (j.conversar?`<h3>Para conversar</h3><p>${esc(j.conversar)}</p>`:"") +
     (j.pausa?`<p><em>${esc(j.pausa)}</em></p>`:"");
 }
@@ -445,6 +485,7 @@ function conferirJornal(){
   const problemas = problemasJornal(jornal), avisos = avisosJornal(jornal);
   $("#previa-jornal").innerHTML = `<div class="card"><h2>Prévia do jornal do dia</h2>` +
     `<p><strong>Data:</strong> ${esc(jornal.data || "hoje")} · <strong>Manchete do dia:</strong> ${esc(jornal.manchete || "vazia")}</p>` +
+    (jornal.compartilhar?`<p><strong>Ideia para compartilhar:</strong> ${esc(jornal.compartilhar)}</p>`:`<p><strong>Ideia para compartilhar:</strong> <em>vazia — a frase que a família manda no WhatsApp</em></p>`) +
     jornal.noticias.map((n,i)=>`<h3>Notícia ${i+1} — ${esc(n.camada)} · ${esc(n.titulo)}</h3>` +
       n.texto.split("\n").map(p=>`<p>${esc(p)}</p>`).join("") +
       (n.importa?`<p><strong>Por que importa:</strong> ${esc(n.importa)}</p>`:"") +
@@ -453,6 +494,7 @@ function conferirJornal(){
     (jornal.radar.length?`<h3>Radar da sua vida: ${jornal.radar.length} nota(s)</h3>`+jornal.radar.map(n=>`<p><strong>${esc(n.area)} — ${esc(n.titulo)}.</strong> ${esc(n.texto)}</p>`).join(""):"") +
     (problemas.length?`<p><strong>⚠️ Para publicar, falta:</strong></p><ul>${problemas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"") +
     (avisos.length?`<p><strong>Para conferir:</strong></p><ul>${avisos.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"") +
+    checklistSucess(jornal.noticias[0], jornal.compartilhar).html +
     `</div>`;
   $("#aviso-jornal").textContent = problemas.length
     ? "⚠️ Ainda não dá para publicar: " + problemas[0]

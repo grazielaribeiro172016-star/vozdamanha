@@ -80,6 +80,17 @@ Manchete todo dia. Cada dia, uma editoria em destaque:
 - Sábado e domingo: Casa, família e alegria.
 A matéria principal do dia é da editoria do dia. As outras completam o que importa hoje.
 
+## 7.1 PADRÃO OFICIAL DA NOTÍCIA DO DIA — SUCCESs (Ideias que Colam, Chip e Dan Heath)
+
+As pessoas compartilham notícia que gera emoção verdadeira. A matéria principal do dia nasce com as seis características abaixo; as outras seguem o mesmo espírito, sem forçar.
+1. Simplicidade: uma ideia central só. Manchete e primeira frase dizem o ponto, sem jargão nem detalhe que não ajuda.
+2. Inesperado: abra pelo que quebra a expectativa ou desperta curiosidade honesta — a virada, o número que surpreende, o "pela primeira vez". A resposta mora dentro da edição, nunca isca falsa.
+3. Concreto: cena, lugar, nome, data e número tangível da fonte. O leitor precisa enxergar a notícia, não imaginar um conceito.
+4. Credibilidade: fato verificável, exemplo real e Fonte com link em cada matéria. Sem fonte, não entra.
+5. Emotivo: no "Por que importa", nomeie o sentimento verdadeiro — alívio, orgulho, cuidado, saudade, esperança, alegria. Emoção da história real, nunca medo fabricado.
+6. Histórias: mini-história com quem, onde, o que mudou e o que fazer agora. Termina em conversa que a família continua.
+O campo "Ideia para compartilhar" é a frase curta e verdadeira que o leitor manda para a família, com fato e sentimento, sem exagero.
+
 ## 8. FORMATO EXATO DE ENTREGA — MATRIZ ESPELHADA
 
 Responda SOMENTE com o texto abaixo, preenchendo os marcadores. Sem comentários antes ou depois, sem bloco de código, sem negrito com asteriscos.
@@ -90,7 +101,7 @@ Assunto: assunto do e-mail, até 55 caracteres, curiosidade sem clickbait
 Editoria do dia: Bolso, Saúde sem susto, Segurança, Direitos e utilidades, Brasil e mundo sem gritaria ou Casa, família e alegria
 Manchete: título claro da edição, até 10 palavras, sem gritaria
 Resumo: uma frase, o que o leitor vai saber hoje
-Ideia para compartilhar: a frase que o leitor manda no WhatsApp da família parecendo inteligente
+Ideia para compartilhar: frase curta e verdadeira para mandar para a família, com fato e sentimento, parecendo inteligente sem exagerar
 
 # BOM DIA
 Texto: uma ou duas frases acolhedoras, com o dia da semana
@@ -166,7 +177,7 @@ Texto: uma frase curta e bonita para fechar, sem pregar
 Regras do formato:
 - No máximo 3 matérias. Se só houver 2 boas, entregue 2 e apague o bloco da Matéria 3 inteiro.
 - Radar: exatamente 3 notas, de áreas diferentes, só com fato confirmado hoje. Sem fato, troque a área.
-- Cada matéria nasce no SUCCESs: simplicidade, inesperado, concretude, credibilidade com fonte, emoção e história que vira conversa.
+- PADRÃO SUCCESs: a matéria principal tem as seis características da seção 7.1 — simples, inesperada, concreta, crível com fonte, emotiva de verdade e contada como história. Se faltar uma, reescreva antes de entregar; nunca invente emoção, número ou cena para fechar o checklist.
 - IMAGEM: cada matéria tem ilustração em aquarela e pastel, azul-marinho, laranja do nascer do sol e creme, sem texto, sem foto gritante, espírito de revista séria. O campo Desenho descreve a cena; o campo Imagem fica vazio para o editor colar o link da ilustração gerada e hospedada. Nunca invente link de imagem.
 - Fonte sempre no campo Fonte:, nunca dentro do Texto.
 - Um parágrafo por linha no Texto de cada matéria.
@@ -174,6 +185,14 @@ Regras do formato:
 - QUEM SE REINVENTOU: pessoas falando com pessoas. Nome certo, foto real autorizada, frase só nas palavras da pessoa. Sem autorização registrada no campo Autorização:, a história não sai.
 
 ## 9. CHECKLIST ANTES DE ENTREGAR
+
+SUCCESs da notícia do dia — as seis de pé?
+S1. Simples? Uma ideia central, manchete e primeira frase diretas, sem jargão?
+S2. Inesperado? Virada ou curiosidade honesta, com resposta dentro da edição?
+S3. Concreto? Cena, lugar, nome, data ou número tangível da fonte?
+S4. Crível? Fato verificável e Fonte com link em cada matéria?
+S5. Emotivo? Sentimento verdadeiro nomeado no "Por que importa", sem medo fabricado?
+S6. História? Dá para contar para a família em uma frase? A "Ideia para compartilhar" está verdadeira?
 
 1. Cada notícia mexe em alguma área do mapa da vida do leitor?
 2. A matéria principal é da editoria do dia da semana?
