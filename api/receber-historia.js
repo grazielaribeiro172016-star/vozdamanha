@@ -31,6 +31,22 @@ export default async function handler(req, res) {
       body: JSON.stringify({ slug, titulo:"Rascunho de história — " + nome, resumo:cidade, corpo, plano_minimo:"gratis", published_at:null })
     });
     if (!r.ok) return res.status(502).json({ ok:false, erro:"Não conseguimos guardar sua história agora. Tente de novo em alguns minutos, ou mande pelo WhatsApp de quem te convidou." });
+    // Aviso para a edição: história nova recebida (não bloqueia o envio se falhar)
+    try {
+      if (process.env.BREVO_API_KEY) {
+        const destino = process.env.AVISO_HISTORIA_EMAIL || "oi@ptcego.com.br";
+        await fetch("https://api.brevo.com/v3/smtp/email", {
+          method:"POST",
+          headers:{ "api-key":process.env.BREVO_API_KEY, "Content-Type":"application/json", Accept:"application/json" },
+          body: JSON.stringify({
+            sender:{ name:"Voz da Manhã", email:"grazielaribeiro172016@gmail.com" },
+            to:[{ email:destino }],
+            subject:"História nova recebida no Voz da Manhã: " + nome,
+            textContent:"Chegou uma história pelo link Conte sua história.\n\nNome: " + nome + "\nCidade: " + cidade + "\nContato: " + contato + "\n\nEla caiu como rascunho não publicado. Para ver: vozdamanha.com.br/admin, destino 3 Histórias, botão Ver histórias recebidas. Nada sai sem revisão e aprovação da pessoa."
+          })
+        });
+      }
+    } catch(e) {}
     return res.status(200).json({ ok:true, aviso:"Recebemos sua história. A edição revisa e mostra antes de publicar." });
   } catch(e){ return res.status(502).json({ ok:false, erro:"Falha de rede ao enviar. Tente de novo, ou mande pelo WhatsApp de quem te convidou." }); }
 }
