@@ -336,16 +336,13 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
   <div class="front">
     <div class="wrap">
       <article id="manchete">
-        <p class="kicker"><span class="live">Jornal de hoje</span><span>Domingo, 13 de dezembro de 2026</span><span>Novo Hamburgo, Vale do Sinos e região</span></p>
-        <h3 hidden>Marcha pela Família reúne fiéis em Novo Hamburgo</h3>
-        <h1>Marcha pela Família reúne fiéis em Novo Hamburgo</h1>
-        <p class="lead">A segunda edição da caminhada fez parte das comemorações do Dia da Bíblia e levou fé e encontro para as ruas da cidade. É a notícia que abre o nosso domingo: perto de casa, com nome, lugar e fonte — do jeito que jornal de verdade começa.</p>
-        <div class="body" hidden>
-          <p>Marcha pela Família reúne fiéis em Novo Hamburgo. A segunda edição da caminhada fez parte das comemorações do Dia da Bíblia.</p>
-          <p>Por que importa: fé e encontro nas ruas da cidade, perto de casa. Fonte: Folha dos Vales, ABC Mais.</p>
-        </div>
-        <p class="fonte"><strong>Para compartilhar com a família:</strong> domingo de fé e encontro nas ruas de Novo Hamburgo, na segunda Marcha pela Família do Dia da Bíblia.</p>
-        <p class="fonte">Fonte: <a href="https://www.folhadosvales.com.br/cidade/novo-hamburgo">Folha dos Vales / ABC+</a> · Arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia.</p>
+        <p class="kicker"><span class="live">Jornal de hoje</span><span id="data-hoje">Segunda-feira, 14 de dezembro de 2026</span><span>Novo Hamburgo, Vale do Sinos e região</span></p>
+        <h3 hidden>Confira o final do benefício da sua mãe antes de prometer o Natal</h3>
+        <h1>Confira o final do benefício da sua mãe antes de prometer o Natal</h1>
+        <p class="lead">O INSS de dezembro começa dia 22, e só quem recebe até um salário mínimo com final 1, dia 22, ou final 2, dia 23, recebe antes do Natal. Finais 3 a 5 recebem de 28 a 30 de dezembro; os demais, de 4 a 8 de janeiro.</p>
+        <div class="body" hidden><p>Confira o final do benefício da sua mãe antes de prometer o Natal. Só finais 1 e 2, até um salário mínimo, recebem antes do Natal, dias 22 e 23. Por que importa: saber o dia certo evita esperar um dinheiro que só cai em janeiro.</p></div>
+        <p class="fonte"><strong>Para compartilhar com a família:</strong> manda para sua mãe conferir o final do benefício antes de prometer o Natal.</p>
+        <p class="fonte">Fonte: <a href="https://maringafm.com.br/noticia/inss-divulga-calendario-de-dezembro-de-2026-saiba-quem-recebe-antes-do-natal">Maringá FM / GMC Online</a> · Arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia.</p>
         <div class="front-cta">
           <button type="button" class="btn" data-listen="manchete"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Ouvir a manchete</span></button>
           <a class="btn navy" href="/noticias.html">Abrir o jornal de hoje</a>
@@ -446,63 +443,18 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
       <div>
         <p class="eyebrow">Para filhos e filhas</p>
         <h2>Você assina. Seu pai só aperta um botão.</h2>
-        <p class="lead">Você configura uma vez, no seu tempo. Depois, todo dia de manhã, a notícia chega pronta para ele ler ou ouvir — sem anúncio, sem golpe disfarçado de notícia, sem letra miúda.</p>
+        <p class="lead">Você configura uma vez, no seu tempo. Depois, o jornal fica no site todo dia e o e-mail chega segunda, quarta e quinta nesta fase de teste, pronto para ele ler ou ouvir — sem anúncio, sem golpe disfarçado de notícia, sem letra miúda.</p>
         <ul>
-          <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Você paga com Pix, do seu celular, em poucos minutos.</span></li>
+          <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Nesta fase de teste é grátis: você cadastra uma vez, sem cartão e sem Pix.</span></li>
           <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Ele recebe no e-mail e ouve com um toque. Nada para instalar.</span></li>
           <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Se ele travar, fala com uma pessoa — não sobra tudo para você.</span></li>
         </ul>
       </div>
       <div class="family-card">
         <p class="big">“Mãe, aperta aqui que a notícia lê para você.”</p>
-        <p>É só isso que ela precisa aprender. O resto — cadastro, pagamento, horário — você resolve uma vez e pronto.</p>
-        <a class="btn navy block" href="#planos">Ver o plano família</a>
+        <p>É só isso que ela precisa aprender. O resto — cadastro e atalho na tela — você resolve uma vez e pronto.</p>
+        <a class="btn navy block" href="#assinar">Cadastrar grátis nesta fase</a>
       </div>
-    </div>
-  </section>
-
-  <!-- Planos -->
-  <section id="planos">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Planos</p>
-        <h2>Sem anúncio. Quem paga é o leitor, e só ele.</h2>
-        <p>Preços de exemplo, para você avaliar a ideia. Pague com Pix, cancele quando quiser, sem multa e sem ligação tentando convencer você a ficar.</p>
-      </div>
-
-      <div class="period" role="group" aria-label="Período de cobrança">
-        <button type="button" data-period="mensal" aria-pressed="true">Mensal</button>
-        <button type="button" data-period="anual" aria-pressed="false">Anual</button>
-      </div>
-
-      <div class="plans">
-        <article class="plan">
-          <p class="tag">Para você</p>
-          <h3>Leitor</h3>
-          <p class="price"><span data-price="leitor">R$ 19</span> <small data-price-note>por mês · exemplo</small></p>
-          <ul>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Edição todo dia de manhã, no seu e-mail</span></li>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Ouvir todas as matérias, sem limite</span></li>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Letra grande e contraste, do seu jeito</span></li>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Nenhum anúncio, nunca</span></li>
-          </ul>
-          <button type="button" class="btn ghost block" data-choose="Leitor">Quero o Leitor</button>
-        </article>
-
-        <article class="plan featured">
-          <p class="tag">Para você e sua família</p>
-          <h3>Família</h3>
-          <p class="price"><span data-price="familia">R$ 29</span> <small data-price-note>por mês · exemplo</small></p>
-          <ul>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Tudo do plano Leitor, para duas pessoas</span></li>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Você configura para seu pai ou sua mãe</span></li>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Ajuda de uma pessoa quando travar</span></li>
-            <li><svg class="line-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Pague com Pix, cancele quando quiser</span></li>
-          </ul>
-          <button type="button" class="btn block" data-choose="Família">Quero o Família</button>
-        </article>
-      </div>
-      <p class="plans-note">No anual de exemplo, são dez meses pagos e o ano inteiro de leitura. Sem renovação escondida: antes de vencer, a gente avisa e você decide.</p>
     </div>
   </section>
 
@@ -517,11 +469,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
       <div class="form-card">
         <form id="signup-form" novalidate>
           <div class="field">
-            <label for="f-plan">Plano escolhido</label>
-            <select id="f-plan">
-              <option>Leitor</option>
-              <option selected>Família</option>
-            </select>
+            <label for="f-plan">Nesta fase</label><select id="f-plan"><option selected>Teste gratuito, sem cobrança</option></select>
           </div>
           <div class="field">
             <label for="f-name">Como você se chama?</label>
@@ -542,14 +490,14 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
               <option>Nós dois, em família</option>
             </select>
           </div>
-          <p class="hint">A edição chega pela manhã, segunda, quarta e quinta nesta fase de teste.</p>
+          <p class="hint">O jornal fica no site todo dia. O e-mail chega segunda, quarta e quinta de manhã, nesta fase de teste.</p>
           <button type="submit" class="btn block">Começar agora</button>
           <p class="small muted">Cadastro gratuito nesta fase de teste. Nada é cobrado agora.</p>
         </form>
         <div class="confirm" id="signup-confirm" hidden tabindex="-1">
           <h3 id="confirm-title">Tudo certo!</h3>
           <p id="confirm-text"></p>
-          <p class="muted" id="confirm-note">Seu cadastro entrou na lista de teste. As edições de teste chegam segunda, quarta e quinta de manhã. Nada foi cobrado.</p>
+          <p class="muted" id="confirm-note">Seu cadastro entrou na lista de teste. O jornal fica no site todo dia; o e-mail de teste chega segunda, quarta e quinta de manhã. Nada foi cobrado.</p>
           <button type="button" class="btn ghost" id="confirm-back">Voltar e mudar alguma coisa</button>
         </div>
       </div>
@@ -599,7 +547,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
         <div class="help-card">
           <h3>Conhece alguém que ia gostar?</h3>
           <p>Quem acorda bem informado, conta para os outros. Copie o convite abaixo e mande para alguém da família, do seu jeito.</p>
-          <p class="invite-text" id="invite-text">Oi! Conheci a Voz da Manhã: notícia resumida todo dia de manhã, com letra grande e botão para ouvir em vez de ler. Sem anúncio. Acho que você ia gostar.</p>
+          <p class="invite-text" id="invite-text">Oi! Conheci a Voz da Manhã: jornal todo dia no site e e-mail segunda, quarta e quinta nesta fase de teste, com letra grande e botão para ouvir em vez de ler. Sem anúncio. Acho que você ia gostar.</p>
           <button type="button" class="btn ghost" id="copy-invite">Copiar o convite</button>
         </div>
       </div>
@@ -611,13 +559,13 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
   <div class="wrap foot">
     <div>
       <p class="brand">Voz da Manhã</p>
-      <p>Notícia clara de manhã, para ler ou ouvir. Sem anúncio, sustentada por quem lê. Fase de teste: matérias e preços de exemplo; cadastro de teste ligado, pagamento ainda não.</p>
+      <p>Notícia clara de manhã, para ler ou ouvir. Sem anúncio, sustentada por quem lê. Fase de teste gratuita: jornal todo dia no site, e-mail segunda, quarta e quinta. Sem anúncio e sem cobrança agora.</p>
     </div>
     <p style="max-width:42rem;overflow-wrap:break-word">Gosta de uma pergunta que faz pensar? Conheça o <a href="https://www.ptcego.com.br/?origem=voz-da-manha-rodape">Ponto Cego</a>, a psicologia por trás das notícias, em 6 minutos. Cadastro separado, só se você quiser.</p>
     <nav aria-label="Rodapé">
       <a href="#hoje">Hoje</a>
       <a href="#como">Como funciona</a>
-      <a href="#planos">Planos</a>
+      <a href="#assinar">Assinar grátis</a>
       <a href="#ajuda">Falar com uma pessoa</a>
     </nav>
   </div>
@@ -825,31 +773,6 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
     if (synth) { try { synth.cancel(); } catch (e) {} }
   });
 
-  /* ---------- planos: mensal / anual ---------- */
-  var prices = {
-    mensal: { leitor: "R$ 19", familia: "R$ 29", note: "por mês · exemplo" },
-    anual: { leitor: "R$ 190", familia: "R$ 290", note: "por ano · exemplo" }
-  };
-  $$("[data-period]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var period = btn.getAttribute("data-period");
-      $$("[data-period]").forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      $("[data-price='leitor']").textContent = prices[period].leitor;
-      $("[data-price='familia']").textContent = prices[period].familia;
-      $$("[data-price-note]").forEach(function (n) { n.textContent = prices[period].note; });
-    });
-  });
-
-  $$("[data-choose]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      $("#f-plan").value = btn.getAttribute("data-choose");
-      document.getElementById("assinar").scrollIntoView({ behavior: "smooth" });
-      toast("Plano " + btn.getAttribute("data-choose") + " escolhido. Agora é só o nome e o e-mail.");
-    });
-  });
-
   /* ---------- cadastro real: envia para /api/subscribe (Brevo) ---------- */
   $("#signup-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -913,5 +836,6 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 })();
 </script>
 <nav style="text-align:center;padding:18px;font-family:Arial,sans-serif;font-size:15px"><a href="/noticias.html">Jornal</a> · <a href="/portal.html">Editorias</a> · <a href="/arquivo.html">Arquivo de edições</a> · <a href="/historias.html">Quem se reinventou</a> · <a href="/conte-sua-historia.html">Conte sua história</a> · <a href="/escreva-com-a-gente.html">Escreva com a gente</a> · <a href="/termos.html">Termos de uso</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/cancelamento.html">Cancelamento</a></nav>
+<script>(function(){var el=document.getElementById("data-hoje");if(!el)return;try{var t=new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());el.textContent=t.charAt(0).toUpperCase()+t.slice(1);}catch(e){}})();</script>
 </body>
 </html>
