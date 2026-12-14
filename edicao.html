@@ -7,7 +7,8 @@ a{color:#c75b0a}.cartao{background:#fff;border:1px solid #e3dacb;border-radius:1
 button{background:#e86a17;color:#fff;border:0;border-radius:10px;padding:14px 20px;font-family:Arial,sans-serif;font-weight:700;font-size:17px;cursor:pointer;margin:10px 8px 10px 0}
 .dia{font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;color:#c75b0a;font-weight:700}
 </style></head><body><div class="topo">VOZ DA MANHÃ</div><main><button onclick="ouvir()">▶ Ouvir esta edição</button><button onclick="parar()">Parar</button><div id="conteudo"><p>Carregando a edição…</p></div>
-<p><a href="/arquivo.html">Arquivo de edições</a> · <a href="/portal.html">Editorias</a> · <a href="/">Página inicial</a></p></main>
+<p><a href="/arquivo.html">Arquivo de edições</a> · <a href="/portal.html">Editorias</a> · <a href="/">Página inicial</a></p><p style="text-align:center;max-width:42rem;margin:2rem auto 0;padding:0 1rem;overflow-wrap:break-word"><strong>Siga nas redes sociais:</strong> <a href="https://instagram.com/vozda_manha" target="_blank" rel="noopener">Instagram @vozda_manha</a></p>
+</main>
 <script>
 const slug=new URLSearchParams(location.search).get("e")||"";
 fetch("/api/edicoes?e="+encodeURIComponent(slug)).then(r=>r.json()).then(d=>{

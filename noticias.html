@@ -16,7 +16,8 @@
 <h3>Segurança</h3><p>O golpe da taxa falsa dos Correios foi o aviso mais útil do período: taxa por link é golpe. Temporal com alerta laranja também pediu cuidado no Vale do Sinos.</p>
 <h3>Direitos</h3><p>A Câmara aprovou a convenção de direitos dos idosos, mas o ajuste fiscal promulgado deixou regras do BPC mais rígidas e a OAB foi ao STF. Os dois lados, com fonte, sem gritaria.</p>
 <h3>Casa, família e alegria</h3><p>Natal no Vale do Sinos, Marcha pela Família em Novo Hamburgo e futebol no domingo lembram que jornal também é conversa boa.</p>
-<button onclick="ouvir(this)">▶ Ouvir a retrospectiva</button><button onclick="parar()">Parar</button></section></main>
+<button onclick="ouvir(this)">▶ Ouvir a retrospectiva</button><button onclick="parar()">Parar</button></section><p style="text-align:center;max-width:42rem;margin:2rem auto 0;padding:0 1rem;overflow-wrap:break-word"><strong>Siga nas redes sociais:</strong> <a href="https://instagram.com/vozda_manha" target="_blank" rel="noopener">Instagram @vozda_manha</a></p>
+</main>
 <script>function ouvir(b){speechSynthesis.cancel();const t=b.closest('article,section').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}function parar(){speechSynthesis.cancel();}</script><script>
 fetch("/api/edicoes?tipo=jornal").then(r=>r.json()).then(d=>{
   const alvo=document.getElementById("jornal-dinamico"); if(!alvo||!d.edicoes) return;
