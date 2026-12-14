@@ -66,7 +66,7 @@ export default async function handler(req, res) {
               <p style="font-size:19px;line-height:1.65">Você entrou na lista de teste do <strong>Voz da Manhã</strong>: a notícia da manhã, resumida, em letra grande — e com botão para <strong>ouvir</strong> em vez de ler, se preferir.</p>
               <p style="font-size:19px;line-height:1.65">Nesta fase de teste, a edição chega pela manhã de <strong>segunda, quarta e quinta</strong>. Sem anúncio, sem pressa e sem cobrança.</p>
               <p style="font-size:19px;line-height:1.65">Enquanto a primeira edição não chega, conheça a página e teste o botão Ouvir: <a href="https://vozdamanha.com.br" style="color:#c75b0a">vozdamanha.com.br</a></p>
-              <p style="font-size:19px;line-height:1.65">E me conta uma coisa, respondendo este e-mail: <strong>o que você mais quer ouvir de manhã — notícia do Brasil, saúde, dinheiro ou esporte?</strong> Quem lê aqui é gente de verdade.</p>
+              <p style="font-size:19px;line-height:1.65">E me conta uma coisa: <strong>o que você mais quer ouvir de manhã?</strong> Responda este e-mail com <strong>uma palavra só</strong>: Brasil, saúde, dinheiro ou esporte. Quem lê aqui é gente de verdade.</p>
               <p style="font-size:19px;line-height:1.65">Até a próxima manhã,<br><strong>Equipe Voz da Manhã</strong></p>
               <p style="font-size:15px;color:#6b6257;line-height:1.6">Se não foi você que se cadastrou, é só ignorar este e-mail. Sem problema nenhum.</p>
             </div>
