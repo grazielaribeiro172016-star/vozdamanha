@@ -34,10 +34,10 @@
 <body>
 <main>
   <h1>Admin — Voz da Manhã</h1>
-  <p class="sub">Quatro destinos, cada um com seu campo e seu botão: edição do e-mail, jornal do dia, histórias e Fique atento. Você nunca precisa adivinhar onde cada coisa publica.</p>
+  <p class="sub">Cinco destinos, cada um com seu campo e seu botão: edição do e-mail, jornal do dia, histórias, Fique atento e Tá na mídia. Você nunca precisa adivinhar onde cada coisa publica.</p>
   <label for="senha">Sua senha do admin</label>
   <input id="senha" type="password" autocomplete="current-password" placeholder="A senha que você colocou na Vercel (ADMIN_SENHA)">
-  <p class="hint" style="font-size:15px">A senha acima vale para os quatro destinos. Cada destino tem seu campo, sua prompt e seu botão de publicar. Nada de um campo só para tudo: escolha para onde a coisa vai.</p>
+  <p class="hint" style="font-size:15px">A senha acima vale para os cinco destinos. Cada destino tem seu campo, sua prompt e seu botão de publicar. Nada de um campo só para tudo: escolha para onde a coisa vai.</p>
   <nav class="destinos" aria-label="Destinos da admin">
     <div class="destino"><h2>1 · Edição do e-mail</h2>
       <p><strong>Para onde vai:</strong> a newsletter que chega no e-mail da lista, e o arquivo público de edições do site.</p>
@@ -55,6 +55,10 @@
       <p><strong>Para onde vai:</strong> a página de Segurança, como alerta de golpe do dia.</p>
       <p><strong>Prompt:</strong> “Copiar prompt do Fique atento”, no destino 4.</p>
       <a href="#destino-cuidados">Ir para Fique atento ↓</a></div>
+    <div class="destino"><h2>5 · Tá na mídia?</h2>
+      <p><strong>Para onde vai:</strong> a página Tá na mídia, com a notícia que todo mundo está comentando, foto com crédito e botão Ouvir.</p>
+      <p><strong>Prompt:</strong> “Copiar prompt do Tá na mídia”, no destino 5. Sem foto creditada e sem fonte não publica.</p>
+      <a href="#destino-midia">Ir para Tá na mídia ↓</a></div>
   </nav>
   <h2 class="titulo-destino" id="destino-edicao">1 · Edição do e-mail</h2>
   <p class="sub">Cole a matriz da edição, clique em Preencher campos, confira o resumo e só então publique no site ou envie pelo Brevo. Publicar no site guarda a edição no arquivo público; enviar manda para a lista de e-mails. São dois botões diferentes, de propósito.</p>
@@ -177,6 +181,39 @@ Nenhum banco pede senha ou código: se pedirem, desligue."></textarea>
   <div id="previa-cuidado"></div>
   <button class="enviar" id="publicar-cuidado">Publicar no Fique atento</button>
   <p class="aviso-destino" id="aviso-cuidado" role="status"></p>
+
+  <hr class="separa">
+  <h2 class="titulo-destino" id="destino-midia">5 · Tá na mídia?</h2>
+  <p class="sub"><strong>Para onde vai:</strong> a página <a href="/ta-na-midia.html" target="_blank">vozdamanha.com.br/ta-na-midia.html</a>, com a notícia que todo mundo está comentando, foto grande e botão Ouvir. Não manda e-mail para ninguém.<br>
+  <strong>Como faz:</strong> copie a prompt do Tá na mídia, cole na IA, preencha os campos, confira e publique. Foto oficial ou licenciada com crédito é obrigatória para engajar sem quebrar confiança. Não afirme dono, preço fechado ou boato sem confirmação oficial.</p>
+  <button class="secundario" id="copiar-prompt-midia">Copiar prompt do Tá na mídia</button>
+  <label for="midia-data">Data</label>
+  <input id="midia-data" type="date">
+  <label for="midia-titulo">Título</label>
+  <input id="midia-titulo" placeholder="Ex.: A Ferrari mais rara do Brasil apareceu em Porto Alegre e todo mundo quis opinar">
+  <label for="midia-texto">Texto</label>
+  <textarea id="midia-texto" style="min-height:180px" placeholder="Um parágrafo por linha. Só fato com fonte conferida."></textarea>
+  <label for="midia-foto">Foto oficial ou licenciada (link permanente)</label>
+  <input id="midia-foto" placeholder="https://...">
+  <label for="midia-legenda">Legenda e crédito da foto</label>
+  <input id="midia-legenda" placeholder="Ex.: Foto ilustrativa do modelo. Foto: autor, via Wikimedia Commons, licença CC BY-SA 4.0">
+  <label for="midia-importa">Por que importa</label>
+  <textarea id="midia-importa" style="min-height:90px" placeholder="Emoção verdadeira: admiração, orgulho, cuidado, surpresa."></textarea>
+  <label for="midia-conversar">Para conversar</label>
+  <textarea id="midia-conversar" style="min-height:90px" placeholder="Pergunta de identidade para comentários, sem pedir dado pessoal."></textarea>
+  <label for="midia-cuidado">Cuidado honesto</label>
+  <textarea id="midia-cuidado" style="min-height:90px" placeholder="O que é boato, o que não foi confirmado e o que nós não afirmamos."></textarea>
+  <label for="midia-fontes">Fontes — uma por linha, nome curto e link na mesma linha</label>
+  <textarea id="midia-fontes" style="min-height:90px" placeholder="Exotics Brazil, censo atualizado em 15/12/2026 https://www.exoticsbrazil.com.br/censo/"></textarea>
+  <label for="midia-compartilhar">Ideia para compartilhar</label>
+  <input id="midia-compartilhar" placeholder="Ex.: Manda para quem gosta de carro">
+  <button class="principal" id="conferir-midia">Conferir antes de publicar</button>
+  <button class="secundario" id="ouvir-midia">Ouvir a notícia</button>
+  <button class="secundario" id="parar-midia">Parar</button>
+  <div id="previa-midia"></div>
+  <button class="enviar" id="publicar-midia">Publicar no Tá na mídia</button>
+  <p class="aviso-destino" id="aviso-midia" role="status"></p>
+
 </main>
 <script>
 const $ = s => document.querySelector(s);
@@ -339,7 +376,7 @@ $("#publicar").onclick = async () => {
 };
 $("#criar").onclick = () => mandar(true);
 $("#enviar").onclick = () => mandar(false);
-// ===== Destinos: Jornal do dia, Histórias e Fique atento =====
+// ===== Destinos: Jornal do dia, Histórias, Fique atento e Tá na mídia =====
 function copiarPrompt(arquivo, avisoSel, mensagem){
   return async () => {
     try{ const t = await (await fetch(arquivo)).text(); await navigator.clipboard.writeText(t);
@@ -349,6 +386,7 @@ function copiarPrompt(arquivo, avisoSel, mensagem){
 }
 $("#copiar-prompt-historia").onclick = copiarPrompt("/prompt-historia.txt", "#aviso-historia", "Prompt da entrevista copiada. Converse com a pessoa e preencha os campos abaixo.");
 $("#copiar-prompt-cuidados").onclick = copiarPrompt("/prompt-cuidados.txt", "#aviso-cuidado", "Prompt do Fique atento copiada. Cole na IA e preencha os campos abaixo com o resultado.");
+$("#copiar-prompt-midia").onclick = copiarPrompt("/prompt-ta-na-midia.txt", "#aviso-midia", "Prompt do Tá na mídia copiada. Cole na IA e preencha os campos abaixo com o resultado.");
 function falar(texto){
   speechSynthesis.cancel();
   const fala = new SpeechSynthesisUtterance(texto); fala.lang = "pt-BR"; fala.rate = 0.95;
@@ -621,6 +659,65 @@ $("#publicar-cuidado").onclick = () => {
   publicarDestino("cuidado", c.titulo, c.texto.split("\n")[0], htmlCuidado(c),
     "", "#aviso-cuidado", "Publicar este alerta no Fique atento, na página de Segurança?");
 };
+// ----- Tá na mídia -----
+function lerMidia(){
+  return { data:$("#midia-data").value, titulo:$("#midia-titulo").value.trim(), texto:$("#midia-texto").value.trim(),
+    foto:$("#midia-foto").value.trim(), legenda:$("#midia-legenda").value.trim(), importa:$("#midia-importa").value.trim(),
+    conversar:$("#midia-conversar").value.trim(), cuidado:$("#midia-cuidado").value.trim(),
+    fontes:$("#midia-fontes").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
+    compartilhar:$("#midia-compartilhar").value.trim() };
+}
+function fonteMidia(linha){
+  const m=String(linha||"").match(/^(.*?)\s*(https?:\/\/\S+)$/);
+  return m ? { nome:m[1].replace(/[-–—:]+$/,"").trim() || m[2], url:m[2] } : null;
+}
+function problemasMidia(m){
+  const p=[];
+  if(!m.titulo) p.push("Falta o título da notícia.");
+  if(!m.texto) p.push("Falta o texto da notícia.");
+  if(!linkOk(m.foto)) p.push("Falta a foto oficial ou licenciada com link completo. Sem foto, a notícia não engaja; sem crédito, quebra a confiança.");
+  if(!m.legenda) p.push("Falta a legenda e o crédito da foto. Diga autor, fonte, licença e se a foto é ilustrativa.");
+  if(!m.fontes.length || m.fontes.some(f=>!fonteMidia(f))) p.push("Confira as fontes: uma por linha, nome curto e link completo na mesma linha, sem ponto e vírgula separando fonte.");
+  if(!m.conversar) p.push("Falta a pergunta Para conversar, aquela que faz a pessoa dizer quem ela é sem pedir dado pessoal.");
+  return p;
+}
+function htmlMidia(m){
+  const data=m.data ? m.data.split("-").reverse().join("/") : new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"});
+  const fontes=m.fontes.map(fonteMidia).filter(Boolean);
+  return `<p class="dia">TÁ NA MÍDIA? · ${esc(data)}</p><h2>${esc(m.titulo)}</h2>` +
+    `<figure style="margin:0 0 18px"><img src="${esc(m.foto)}" alt="${esc(m.legenda)}" style="width:100%;border-radius:14px;display:block"><figcaption style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#4a5872;margin-top:8px">${esc(m.legenda)}</figcaption></figure>` +
+    m.texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("") +
+    (m.importa?`<p><strong>Por que importa:</strong> ${esc(m.importa)}</p>`:"") +
+    (m.conversar?`<p><strong>Para conversar:</strong> ${esc(m.conversar)}</p>`:"") +
+    (m.cuidado?`<p><strong>Cuidado honesto:</strong> ${esc(m.cuidado)}</p>`:"") +
+    `<p class="fonte">Fontes: ${fontes.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>`).join(" · ")}</p>` +
+    (m.compartilhar?`<p><strong>Para compartilhar:</strong> ${esc(m.compartilhar)}</p>`:"") +
+    `<button onclick="ouvirMidia(this)">▶ Ouvir esta notícia</button><button onclick="parar()">Parar</button>`;
+}
+function conferirMidia(){
+  const m=lerMidia(), problemas=problemasMidia(m);
+  $("#previa-midia").innerHTML=`<div class="card"><h2>Prévia do Tá na mídia</h2><p><strong>${esc(m.titulo||"sem título")}</strong></p>` +
+    (linkOk(m.foto)?`<figure style="margin:0 0 14px"><img src="${esc(m.foto)}" alt="${esc(m.legenda)}" style="width:100%;border-radius:12px"><figcaption>${esc(m.legenda)}</figcaption></figure>`:"") +
+    m.texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("") +
+    (m.importa?`<p><strong>Por que importa:</strong> ${esc(m.importa)}</p>`:"") +
+    (m.conversar?`<p><strong>Para conversar:</strong> ${esc(m.conversar)}</p>`:"") +
+    (m.cuidado?`<p><strong>Cuidado honesto:</strong> ${esc(m.cuidado)}</p>`:"") +
+    `<p><strong>Fontes:</strong> ${m.fontes.length?m.fontes.map(esc).join("<br>"):"<em>faltando — sem fonte não publica</em>"}</p>` +
+    (problemas.length?`<p><strong>⚠️ Para publicar, falta:</strong></p><ul>${problemas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:"") + `</div>`;
+  $("#aviso-midia").textContent=problemas.length ? "⚠️ Ainda não dá para publicar: "+problemas[0]
+    : "✅ Notícia conferida, com foto creditada e fonte. Vai para a página Tá na mídia.";
+  return {m,problemas};
+}
+$("#conferir-midia").onclick=conferirMidia;
+$("#ouvir-midia").onclick=()=>{const {m}=conferirMidia(); falar([m.titulo,m.texto,"Por que importa. "+m.importa,"Para conversar. "+m.conversar].join(". "));};
+$("#parar-midia").onclick=()=>speechSynthesis.cancel();
+$("#publicar-midia").onclick=()=>{
+  const {m,problemas}=conferirMidia();
+  if(problemas.length) return;
+  publicarDestino("midia", m.titulo, m.conversar || m.texto.split("\n")[0], htmlMidia(m),
+    m.data, "#aviso-midia", "Publicar esta notícia no Tá na mídia, com foto e crédito?");
+};
+
 </script>
 </body>
 </html>
