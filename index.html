@@ -311,9 +311,38 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
   .hero-grid,.family-grid,.steps,.plans,.help-grid,.benefits{grid-template-columns:1fr}
   .btn{min-height:3.4rem}
 }
+
+/* letreiro de manchetes no topo: devagar, com pausa, sem gritaria */
+.letreiro{background:var(--navy);color:#fff;display:flex;align-items:stretch;max-width:100%;overflow:hidden}
+.letreiro-rotulo{flex:none;display:flex;align-items:center;padding:.45rem .8rem;font-weight:800;font-size:.92rem;background:var(--amber-bg);color:#fff}
+.letreiro-janela{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.letreiro-trilho{display:flex;flex:none;white-space:nowrap;animation:letreiro-passar 70s linear infinite;will-change:transform}
+.letreiro-trilho a{color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;padding:.55rem 3rem .55rem 0}
+.letreiro-trilho a b{color:#ffb37a}
+.letreiro-trilho a:hover,.letreiro-trilho a:focus-visible{text-decoration:underline}
+.letreiro:hover .letreiro-trilho,.letreiro:focus-within .letreiro-trilho,.letreiro.pausado .letreiro-trilho{animation-play-state:paused}
+@keyframes letreiro-passar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.letreiro-pausa{flex:none;background:transparent;color:#fff;border:0;border-left:1px solid rgba(255,255,255,.35);min-width:2.8rem;min-height:2.8rem;font-weight:800;font-size:.92rem;padding:.45rem .7rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){
+  .letreiro-trilho{animation:none!important;flex-wrap:wrap;white-space:normal;gap:.4rem 1.4rem;padding:.3rem .8rem}
+  .letreiro-janela{mask-image:none}
+  .letreiro-copia{display:none}
+}
+@media (max-width:520px){.letreiro-rotulo{padding:.45rem .55rem}.letreiro-trilho a{font-size:.95rem}}
 </style>
 </head>
 <body>
+
+<div class="letreiro" id="letreiro" aria-label="Manchetes de hoje">
+  <span class="letreiro-rotulo" aria-hidden="true">Hoje</span>
+  <div class="letreiro-janela">
+    <div class="letreiro-trilho">
+      <a href="/noticias.html"><b>Manchete de hoje:</b> <span data-letreiro-manchete>Confira o final do benefício da sua mãe antes de prometer o Natal</span></a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a>
+      <span class="letreiro-copia" aria-hidden="true" style="display:contents"><a href="/noticias.html"><b>Manchete de hoje:</b> <span data-letreiro-manchete>Confira o final do benefício da sua mãe antes de prometer o Natal</span></a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a></span>
+    </div>
+  </div>
+  <button type="button" class="letreiro-pausa" id="letreiro-pausa" aria-pressed="false" aria-label="Pausar o letreiro de manchetes">Pausar</button>
+</div>
 
 <div class="bar">
   <div class="wrap bar-in">
@@ -838,5 +867,18 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 </script>
 <nav style="text-align:center;padding:18px;font-family:Arial,sans-serif;font-size:15px"><a href="/noticias.html">Jornal</a> · <a href="/portal.html">Editorias</a> · <a href="/arquivo.html">Arquivo de edições</a> · <a href="/historias.html">Quem se reinventou</a> · <a href="/conte-sua-historia.html">Conte sua história</a> · <a href="/escreva-com-a-gente.html">Escreva com a gente</a> · <a href="/termos.html">Termos de uso</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/cancelamento.html">Cancelamento</a></nav>
 <script>(function(){var el=document.getElementById("data-hoje");if(!el)return;try{var t=new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());el.textContent=t.charAt(0).toUpperCase()+t.slice(1);}catch(e){}})();</script>
+<script>(function(){
+var l=document.getElementById("letreiro");if(!l)return;
+var h=document.querySelector("#manchete h1");
+if(h){l.querySelectorAll("[data-letreiro-manchete]").forEach(function(e){e.textContent=h.textContent.trim();});}
+l.querySelectorAll(".letreiro-copia a").forEach(function(a){a.setAttribute("tabindex","-1");});
+var b=document.getElementById("letreiro-pausa");
+b.addEventListener("click",function(){
+  var p=l.classList.toggle("pausado");
+  b.setAttribute("aria-pressed",p?"true":"false");
+  b.textContent=p?"Continuar":"Pausar";
+  b.setAttribute("aria-label",p?"Continuar o letreiro de manchetes":"Pausar o letreiro de manchetes");
+});
+})();</script>
 </body>
 </html>
