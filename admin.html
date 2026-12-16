@@ -29,15 +29,50 @@
   .sucess{background:#fdf3e7;border:2px solid #f5b26b;border-radius:14px;padding:18px;margin-top:18px}
   .sucess h3{margin:0 0 8px;color:#12264a} .sucess ul{margin:8px 0;padding-left:22px} .sucess li{margin:6px 0}
   .sucess .ok{color:#1c6b2e;font-weight:700} .sucess .falta{color:#b3540a;font-weight:700}
+  .colar-tudo{background:#12264a;color:#fff;border-radius:16px;padding:22px;margin:24px 0 8px}
+  .colar-tudo h2{margin:0 0 8px;font-size:27px;color:#fff}.colar-tudo p{margin:0 0 10px}
+  .colar-tudo label{color:#fff}.colar-tudo .hint{color:#eef3fa}
+  .colar-tudo button{width:100%;margin-right:0}
+  @media(min-width:641px){.colar-tudo button{width:auto;margin-right:8px}}
+  #resumo-dia{overflow-wrap:anywhere} #resumo-dia a{color:#c2540a;font-weight:700}
 </style>
 </head>
 <body>
 <main>
   <h1>Admin — Voz da Manhã</h1>
-  <p class="sub">Cinco destinos, cada um com seu campo e seu botão: edição do e-mail, jornal do dia, histórias, Fique atento e Tá na mídia. Você nunca precisa adivinhar onde cada coisa publica.</p>
+  <p class="sub">Cole tudo uma vez no campo azul. A admin divide sozinha em Jornal do dia, Tá na mídia, Fique atento e Edição do e-mail. Depois você confere cada parte e publica uma por vez. Histórias continua separada, porque precisa de autorização da pessoa.</p>
   <label for="senha">Sua senha do admin</label>
   <input id="senha" type="password" autocomplete="current-password" placeholder="A senha que você colocou na Vercel (ADMIN_SENHA)">
-  <p class="hint" style="font-size:15px">A senha acima vale para os cinco destinos. Cada destino tem seu campo, sua prompt e seu botão de publicar. Nada de um campo só para tudo: escolha para onde a coisa vai.</p>
+  <p class="hint" style="font-size:15px">A senha acima vale para publicar. Para só dividir e conferir, nem precisa dela.</p>
+  <section class="colar-tudo" id="destino-dia" aria-labelledby="titulo-dia">
+    <h2 id="titulo-dia">Colar tudo uma vez</h2>
+    <p>1. Copie a prompt diária única. 2. Cole na IA. 3. Cole o resultado inteiro aqui. 4. Clique em <strong>Preencher tudo</strong>.</p>
+    <p>A admin reconhece as partes <strong># JORNAL DO DIA</strong>, <strong># TÁ NA MÍDIA</strong>, <strong># FIQUE ATENTO</strong> e <strong># EDIÇÃO DO E-MAIL</strong> e preenche os campos certos abaixo. Também aceita uma parte só, sem o título da seção.</p>
+    <button class="enviar" id="copiar-prompt-dia" type="button">Copiar prompt diária única</button>
+    <label for="matriz-dia">Edição do dia inteira — cole tudo aqui, uma vez só</label>
+    <textarea id="matriz-dia" placeholder="# JORNAL DO DIA
+Data: 2026-12-16
+Manchete do dia: ...
+
+# TÁ NA MÍDIA
+Data: 2026-12-16
+Título: ...
+Foto: https://...
+Fontes: nome curto https://...
+
+# FIQUE ATENTO
+Título: ...
+O que está acontecendo: ...
+Como se proteger: ...
+Fonte: https://...
+
+# EDIÇÃO DO E-MAIL
+Assunto: ...
+Manchete: ..."></textarea>
+    <p class="hint">Preencher não publica e não manda e-mail. Só divide, preenche e mostra o que falta. Publicar continua um botão por destino, para nada sair sem você conferir.</p>
+    <button class="principal" id="preencher-tudo" type="button">Preencher tudo</button>
+    <div id="resumo-dia" role="status"></div>
+  </section>
   <nav class="destinos" aria-label="Destinos da admin">
     <div class="destino"><h2>1 · Edição do e-mail</h2>
       <p><strong>Para onde vai:</strong> a newsletter que chega no e-mail da lista, e o arquivo público de edições do site.</p>
@@ -163,8 +198,16 @@ Fonte: https://..."></textarea>
   <hr class="separa">
   <h2 class="titulo-destino" id="destino-cuidados">4 · Fique atento</h2>
   <p class="sub"><strong>Para onde vai:</strong> a página de Segurança — <a href="/seguranca.html" target="_blank">vozdamanha.com.br/seguranca.html</a> — como alerta do golpe do dia, com botão Ouvir. Não manda e-mail para ninguém.<br>
-  <strong>Como faz:</strong> copie a prompt do Fique atento, cole na IA, preencha os campos, confira e publique. Sem fonte com link não publica. Aqui nunca se diz “pode pagar, é seguro” e nunca se pede senha ou código: o caminho é parar e confirmar por outro caminho.</p>
+  <strong>Como faz:</strong> copie a prompt do Fique atento, cole na IA, cole o resultado inteiro no campo abaixo, clique em Preencher campos, confira e publique. Sem fonte com link não publica. Aqui nunca se diz “pode pagar, é seguro” e nunca se pede senha ou código: o caminho é parar e confirmar por outro caminho.</p>
   <button class="secundario" id="copiar-prompt-cuidados">Copiar prompt do Fique atento</button>
+  <label for="matriz-cuidado">Fique atento inteiro — cole tudo aqui</label>
+  <textarea id="matriz-cuidado" style="min-height:150px" placeholder="Título: ...
+O que está acontecendo: ...
+Como se proteger:
+1. ...
+2. ...
+Fonte: https://..."></textarea>
+  <button class="principal" id="preencher-cuidado" type="button">Preencher campos do Fique atento</button>
   <label for="cuid-titulo">Título do alerta</label>
   <input id="cuid-titulo" placeholder="Ex.: Mensagem falsa cobra taxa para liberar encomenda">
   <label for="cuid-texto">O que está acontecendo</label>
@@ -185,8 +228,20 @@ Nenhum banco pede senha ou código: se pedirem, desligue."></textarea>
   <hr class="separa">
   <h2 class="titulo-destino" id="destino-midia">5 · Tá na mídia?</h2>
   <p class="sub"><strong>Para onde vai:</strong> a página <a href="/ta-na-midia.html" target="_blank">vozdamanha.com.br/ta-na-midia.html</a>, com a notícia que todo mundo está comentando, foto grande e botão Ouvir. Não manda e-mail para ninguém.<br>
-  <strong>Como faz:</strong> copie a prompt do Tá na mídia, cole na IA, preencha os campos, confira e publique. Foto oficial ou licenciada com crédito é obrigatória para engajar sem quebrar confiança. Não afirme dono, preço fechado ou boato sem confirmação oficial.</p>
+  <strong>Como faz:</strong> copie a prompt do Tá na mídia, cole na IA, cole o resultado inteiro no campo abaixo, clique em Preencher campos, confira e publique. Foto oficial ou licenciada com crédito é obrigatória para engajar sem quebrar confiança. Não afirme dono, preço fechado ou boato sem confirmação oficial.</p>
   <button class="secundario" id="copiar-prompt-midia">Copiar prompt do Tá na mídia</button>
+  <label for="matriz-midia">Tá na mídia inteiro — cole tudo aqui</label>
+  <textarea id="matriz-midia" style="min-height:170px" placeholder="Data: 2026-12-16
+Título: ...
+Texto: ...
+Foto: https://...
+Legenda e crédito da foto: ...
+Por que importa: ...
+Para conversar: ...
+Cuidado honesto: ...
+Fontes: nome curto https://...
+Ideia para compartilhar: ..."></textarea>
+  <button class="principal" id="preencher-midia" type="button">Preencher campos do Tá na mídia</button>
   <label for="midia-data">Data</label>
   <input id="midia-data" type="date">
   <label for="midia-titulo">Título</label>
@@ -385,8 +440,8 @@ function copiarPrompt(arquivo, avisoSel, mensagem){
   };
 }
 $("#copiar-prompt-historia").onclick = copiarPrompt("/prompt-historia.txt", "#aviso-historia", "Prompt da entrevista copiada. Converse com a pessoa e preencha os campos abaixo.");
-$("#copiar-prompt-cuidados").onclick = copiarPrompt("/prompt-cuidados.txt", "#aviso-cuidado", "Prompt do Fique atento copiada. Cole na IA e preencha os campos abaixo com o resultado.");
-$("#copiar-prompt-midia").onclick = copiarPrompt("/prompt-ta-na-midia.txt", "#aviso-midia", "Prompt do Tá na mídia copiada. Cole na IA e preencha os campos abaixo com o resultado.");
+$("#copiar-prompt-cuidados").onclick = copiarPrompt("/prompt-cuidados.txt", "#aviso-cuidado", "Prompt do Fique atento copiada. Cole na IA e cole o resultado inteiro no campo “Fique atento inteiro”.");
+$("#copiar-prompt-midia").onclick = copiarPrompt("/prompt-ta-na-midia.txt", "#aviso-midia", "Prompt do Tá na mídia copiada. Cole na IA e cole o resultado inteiro no campo “Tá na mídia inteiro”.");
 function falar(texto){
   speechSynthesis.cancel();
   const fala = new SpeechSynthesisUtterance(texto); fala.lang = "pt-BR"; fala.rate = 0.95;
@@ -669,7 +724,14 @@ function lerMidia(){
 }
 function fonteMidia(linha){
   const m=String(linha||"").match(/^(.*?)\s*(https?:\/\/\S+)$/);
-  return m ? { nome:m[1].replace(/[-–—:]+$/,"").trim() || m[2], url:m[2] } : null;
+  if (!m) return null;
+  let nome=m[1].replace(/[-–—:]+$/,"").trim();
+  if (!nome){ try{ nome=new URL(m[2]).hostname.replace(/^www\./,""); }catch(e){ nome=m[2]; } }
+  return { nome, url:m[2] };
+}
+function fotoDireta(url){
+  const m=String(url||"").trim().match(/^https?:\/\/commons\.wikimedia\.org\/wiki\/File:(.+)$/i);
+  return m ? "https://commons.wikimedia.org/wiki/Special:FilePath/" + m[1] : String(url||"").trim();
 }
 function problemasMidia(m){
   const p=[];
@@ -716,6 +778,109 @@ $("#publicar-midia").onclick=()=>{
   if(problemas.length) return;
   publicarDestino("midia", m.titulo, m.conversar || m.texto.split("\n")[0], htmlMidia(m),
     m.data, "#aviso-midia", "Publicar esta notícia no Tá na mídia, com foto e crédito?");
+};
+
+
+// ----- Colar tudo uma vez: a admin divide em Jornal, Tá na mídia, Fique atento e Edição -----
+function normalizarRotulo(t){
+  return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+}
+function separarDia(texto){
+  const secoes = { jornal:"", midia:"", cuidado:"", edicao:"" };
+  const marcadores = {
+    "jornal do dia":"jornal", "jornal":"jornal",
+    "ta na midia":"midia",
+    "fique atento":"cuidado",
+    "edicao do e mail":"edicao", "edicao do email":"edicao", "edicao":"edicao"
+  };
+  let atual = "";
+  for (const bruta of String(texto||"").split(/\r?\n/)){
+    const titulo = normalizarRotulo(bruta.replace(/^#+\s*/,""));
+    if (marcadores[titulo]){ atual = marcadores[titulo]; continue; }
+    if (atual) secoes[atual] += bruta + "\n";
+  }
+  if (Object.values(secoes).some(v=>v.trim())) return secoes;
+  // Uma parte só, sem título de seção: reconhece pelos rótulos.
+  const t = String(texto||"");
+  if (/^\s*(Foto|Legenda(?:\/crédito| e crédito da foto)?|Cuidado honesto|Fontes)\s*:/im.test(t)) secoes.midia = t;
+  else if (/^\s*(O que está acontecendo|Como se proteger)\s*:/im.test(t)) secoes.cuidado = t;
+  else if (/^\s*(Manchete do dia|Notícia \d+)\s*:?/im.test(t)) secoes.jornal = t;
+  else if (/^\s*(Assunto|Matéria \d+)\s*:?/im.test(t)) secoes.edicao = t;
+  return secoes;
+}
+function camposRotulados(texto, rotulos){
+  const mapa = {};
+  rotulos.forEach(r=>{ mapa[normalizarRotulo(r)] = r; });
+  const campos = {}; let atual = "";
+  for (const bruta of String(texto||"").split(/\r?\n/)){
+    const l = bruta.trim();
+    const m = l.match(/^([^:]{2,40}):\s*(.*)$/);
+    const rotulo = m ? mapa[normalizarRotulo(m[1])] : "";
+    if (rotulo){ atual = rotulo; campos[atual] = m[2].trim(); continue; }
+    if (atual && l) campos[atual] = (campos[atual] ? campos[atual] + "\n" : "") + l;
+  }
+  return campos;
+}
+function preencherMidia(texto){
+  const c = camposRotulados(texto, ["Data","Título","Texto","Foto","Foto oficial ou licenciada","Legenda/crédito","Legenda e crédito da foto","Legenda","Por que importa","Para conversar","Cuidado honesto","Fontes","Ideia para compartilhar"]);
+  const dataBr = String(c["Data"]||"").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(c["Data"]||"")) $("#midia-data").value = c["Data"];
+  else if (dataBr) $("#midia-data").value = dataBr[3] + "-" + dataBr[2] + "-" + dataBr[1];
+  $("#midia-titulo").value = c["Título"] || "";
+  $("#midia-texto").value = c["Texto"] || "";
+  $("#midia-foto").value = fotoDireta(c["Foto"] || c["Foto oficial ou licenciada"] || "");
+  $("#midia-legenda").value = c["Legenda e crédito da foto"] || c["Legenda/crédito"] || c["Legenda"] || "";
+  $("#midia-importa").value = c["Por que importa"] || "";
+  $("#midia-conversar").value = c["Para conversar"] || "";
+  $("#midia-cuidado").value = c["Cuidado honesto"] || "";
+  $("#midia-fontes").value = c["Fontes"] || "";
+  $("#midia-compartilhar").value = c["Ideia para compartilhar"] || "";
+  return conferirMidia();
+}
+function preencherCuidado(texto){
+  const c = camposRotulados(texto, ["Título","O que está acontecendo","Texto","Como se proteger","Fonte"]);
+  $("#cuid-titulo").value = c["Título"] || "";
+  $("#cuid-texto").value = c["O que está acontecendo"] || c["Texto"] || "";
+  $("#cuid-passos").value = String(c["Como se proteger"]||"").replace(/\s+(?=\d+[.)]\s)/g,"\n").split(/\r?\n/)
+    .map(x=>x.replace(/^\s*(?:[-•*]|\d+[.)])\s*/,"").trim()).filter(Boolean).join("\n");
+  $("#cuid-fonte").value = c["Fonte"] || "";
+  return conferirCuidado();
+}
+$("#preencher-midia").onclick = () => {
+  const r = preencherMidia($("#matriz-midia").value);
+  if (!r.problemas.length) $("#aviso-midia").textContent = "✅ Campos preenchidos: título, texto, foto, legenda, fontes e pergunta, cada um no seu lugar. Confira a prévia e publique quando quiser.";
+};
+$("#preencher-cuidado").onclick = () => {
+  const r = preencherCuidado($("#matriz-cuidado").value);
+  if (!r.problemas.length) $("#aviso-cuidado").textContent = "✅ Campos preenchidos: título, explicação, passos e fonte, cada um no seu lugar. Confira a prévia e publique quando quiser.";
+};
+$("#copiar-prompt-dia").onclick = copiarPrompt("/prompt-dia.txt", "#resumo-dia", "Prompt diária única copiada. Cole na IA e cole o resultado inteiro no campo azul.");
+$("#preencher-tudo").onclick = () => {
+  const secoes = separarDia($("#matriz-dia").value);
+  const linhas = [];
+  if (secoes.jornal.trim()){
+    $("#matriz-jornal").value = secoes.jornal.trim();
+    const problemas = conferirJornal();
+    linhas.push(`<li><strong>Jornal do dia:</strong> ${problemas.length ? "preenchido, mas falta conferir — " + esc(problemas[0]) : "preenchido e conferido, com fonte em cada notícia."} <a href="#destino-jornal">Conferir e publicar ↓</a></li>`);
+  }
+  if (secoes.midia.trim()){
+    $("#matriz-midia").value = secoes.midia.trim();
+    const r = preencherMidia(secoes.midia);
+    linhas.push(`<li><strong>Tá na mídia:</strong> ${r.problemas.length ? "preenchido, mas falta conferir — " + esc(r.problemas[0]) : "preenchido e conferido, com foto creditada e fontes nos campos certos."} <a href="#destino-midia">Conferir e publicar ↓</a></li>`);
+  }
+  if (secoes.cuidado.trim()){
+    $("#matriz-cuidado").value = secoes.cuidado.trim();
+    const r = preencherCuidado(secoes.cuidado);
+    linhas.push(`<li><strong>Fique atento:</strong> ${r.problemas.length ? "preenchido, mas falta conferir — " + esc(r.problemas[0]) : "preenchido e conferido, com passos e fonte."} <a href="#destino-cuidados">Conferir e publicar ↓</a></li>`);
+  }
+  if (secoes.edicao.trim()){
+    $("#matriz").value = secoes.edicao.trim();
+    $("#preencher").click();
+    linhas.push(`<li><strong>Edição do e-mail:</strong> ${edicao ? "preenchida e resumida abaixo, sem enviar nada." : "não reconheci Manchete e Matéria 1; confira os rótulos."} <a href="#destino-edicao">Conferir, publicar ou enviar ↓</a></li>`);
+  }
+  $("#resumo-dia").innerHTML = linhas.length
+    ? `<div class="card"><h2>Dividi e preenchi</h2><ul>${linhas.join("")}</ul><p>Nada foi publicado e nenhum e-mail foi enviado. Agora é uma parte por vez: confira, publique, diga feito.</p></div>`
+    : `<div class="card"><h2>Não reconheci as partes</h2><p>Cole o resultado da prompt diária única, começando com <strong># JORNAL DO DIA</strong>, <strong># TÁ NA MÍDIA</strong>, <strong># FIQUE ATENTO</strong> ou <strong># EDIÇÃO DO E-MAIL</strong>. Uma parte só também funciona.</p></div>`;
 };
 
 </script>
