@@ -11,12 +11,22 @@ button{background:#e86a17;color:#fff;border:0;border-radius:10px;padding:14px 20
 </main>
 <script>
 const slug=new URLSearchParams(location.search).get("e")||"";
+function linhaGatilho(titulo){
+  const t=String(titulo||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(/inss|beneficio|aposentadoria|prova de vida/.test(t))return "Da próxima vez que sua mãe falar do benefício, lembra desta notícia.";
+  if(/pix|golpe|mensagem|senha|codigo|link|ligacao|fraude/.test(t))return "Da próxima vez que chegar mensagem pedindo Pix ou código, lembra desta notícia.";
+  if(/vacina|saude|posto|remedio|exame/.test(t))return "Da próxima vez que sua mãe for ao posto de saúde, lembra desta notícia.";
+  if(/chuva|temporal|alerta|defesa civil|granizo|vento/.test(t))return "Da próxima vez que o céu fechar, lembra desta notícia.";
+  if(/preco|mercado|conta|dinheiro|bolso/.test(t))return "Da próxima vez que sua mãe for ao mercado, lembra desta notícia.";
+  return "Amanhã, no café da manhã, tem jornal novo no mesmo lugar.";
+}
 function blocoMandarMae(titulo,url){
   const d=document.createElement("div");d.className="mandar-mae";
   const p=document.createElement("p");p.innerHTML="<strong>Manda para sua mãe com carinho.</strong> Letra grande, com botão Ouvir. Sem gritaria.";
   const a=document.createElement("a");a.target="_blank";a.rel="noopener";a.textContent="Mandar para minha mãe no WhatsApp";
   a.href="https://wa.me/?text="+encodeURIComponent("Mãe, vi esta notícia no Voz da Manhã e lembrei de você.\n\n"+String(titulo||"Jornal do Voz da Manhã").trim()+"\n\nDá para ouvir apertando o play: "+url);
-  d.appendChild(p);d.appendChild(a);return d;
+  const g=document.createElement("p");g.className="gatilho";const gs=document.createElement("strong");gs.textContent=linhaGatilho(titulo);g.appendChild(gs);
+  d.appendChild(g);d.appendChild(p);d.appendChild(a);return d;
 }
 function acrescentarMandarMae(alvo,titulo,url){
   if(!alvo||alvo.querySelector(":scope > .mandar-mae"))return;

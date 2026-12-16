@@ -19,12 +19,22 @@
 <button onclick="ouvir(this)">▶ Ouvir a retrospectiva</button><button onclick="parar()">Parar</button></section><p style="text-align:center;max-width:42rem;margin:2rem auto 0;padding:0 1rem;overflow-wrap:break-word"><strong>Siga nas redes sociais:</strong> <a href="https://instagram.com/vozda_manha" target="_blank" rel="noopener">Instagram @vozda_manha</a></p>
 </main>
 <script>function ouvir(b){speechSynthesis.cancel();const t=b.closest('article,section').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}function parar(){speechSynthesis.cancel();}</script><script>
+function linhaGatilho(titulo){
+  const t=String(titulo||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(/inss|beneficio|aposentadoria|prova de vida/.test(t))return "Da próxima vez que sua mãe falar do benefício, lembra desta notícia.";
+  if(/pix|golpe|mensagem|senha|codigo|link|ligacao|fraude/.test(t))return "Da próxima vez que chegar mensagem pedindo Pix ou código, lembra desta notícia.";
+  if(/vacina|saude|posto|remedio|exame/.test(t))return "Da próxima vez que sua mãe for ao posto de saúde, lembra desta notícia.";
+  if(/chuva|temporal|alerta|defesa civil|granizo|vento/.test(t))return "Da próxima vez que o céu fechar, lembra desta notícia.";
+  if(/preco|mercado|conta|dinheiro|bolso/.test(t))return "Da próxima vez que sua mãe for ao mercado, lembra desta notícia.";
+  return "Amanhã, no café da manhã, tem jornal novo no mesmo lugar.";
+}
 function blocoMandarMae(titulo,url){
   const d=document.createElement("div");d.className="mandar-mae";
   const p=document.createElement("p");p.innerHTML="<strong>Manda para sua mãe com carinho.</strong> Letra grande, com botão Ouvir. Sem gritaria.";
   const a=document.createElement("a");a.target="_blank";a.rel="noopener";a.textContent="Mandar para minha mãe no WhatsApp";
   a.href="https://wa.me/?text="+encodeURIComponent("Mãe, vi esta notícia no Voz da Manhã e lembrei de você.\n\n"+String(titulo||"Jornal do Voz da Manhã").trim()+"\n\nDá para ouvir apertando o play: "+url);
-  d.appendChild(p);d.appendChild(a);return d;
+  const g=document.createElement("p");g.className="gatilho";const gs=document.createElement("strong");gs.textContent=linhaGatilho(titulo);g.appendChild(gs);
+  d.appendChild(g);d.appendChild(p);d.appendChild(a);return d;
 }
 function acrescentarMandarMae(alvo,titulo,url){
   if(!alvo||alvo.querySelector(":scope > .mandar-mae"))return;

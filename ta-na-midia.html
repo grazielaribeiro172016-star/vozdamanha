@@ -38,6 +38,7 @@ figure{margin:0 0 18px}figure img{width:100%;border-radius:14px;display:block}fi
 <p><strong>Cuidado honesto:</strong> circulou boato ligando esse mesmo carro a Passo Fundo e ao agro, mas não encontramos prova de desembarque de outra Ferrari F80 em Passo Fundo. O que está conferido é o flagra em Porto Alegre. Dono e preço fechado não foram confirmados oficialmente, então não afirmamos nenhum dos dois.</p>
 <p class="fonte">Fontes: <a href="https://www.exoticsbrazil.com.br/censo/" target="_blank" rel="noopener">Exotics Brazil, censo atualizado em 15/12/2026</a> · <a href="https://cdn.ferrari.com/cms/network/media/pdf/CS_F80_gbr.pdf" target="_blank" rel="noopener">Ferrari, apresentação oficial da F80</a></p>
 <button onclick="ouvirMidia(this)">▶ Ouvir esta notícia</button><button onclick="parar()">Parar</button>
+<p class="gatilho"><strong>Da próxima vez que só vir a manchete, lembra: aqui tem o fato inteiro.</strong></p>
 <a class="botao" href="https://wa.me/?text=A%20Ferrari%20mais%20rara%20do%20Brasil%20apareceu%20em%20Porto%20Alegre.%20Voc%C3%AA%20tiraria%20foto%20ou%20pensaria%20nos%20buracos%20da%20rua%3F%0A%0Ahttps%3A%2F%2Fvozdamanha.com.br%2Fta-na-midia.html" target="_blank" rel="noopener">Mandar para quem gosta de carro</a>
 </article>
 <p><a href="/noticias.html">Jornal do dia</a> · <a href="/historias.html">Quem se reinventou</a> · <a href="/">Página inicial</a></p>
@@ -46,11 +47,13 @@ figure{margin:0 0 18px}figure img{width:100%;border-radius:14px;display:block}fi
 function ouvirMidia(b){speechSynthesis.cancel();const t=b.closest('article,section,div').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
 function parar(){speechSynthesis.cancel();}
 function blocoMandarManchete(titulo){
+  const gatilho="Da próxima vez que só vir a manchete, lembra: aqui tem o fato inteiro.";
   const d=document.createElement("div");d.className="mandar-mae";
   const p=document.createElement("p");p.innerHTML="<strong>Manda para quem só viu a manchete.</strong> Aqui está o fato inteiro, sem gritaria e com fonte.";
   const a=document.createElement("a");a.target="_blank";a.rel="noopener";a.textContent="Mandar para quem só viu a manchete";
   a.href="https://wa.me/?text="+encodeURIComponent("Você só viu a manchete? Aqui está o fato inteiro, sem gritaria e com fonte:\n\n"+String(titulo||"Tá na mídia?").trim()+"\n\nhttps://www.vozdamanha.com.br/ta-na-midia.html");
-  d.appendChild(p);d.appendChild(a);return d;
+  const g=document.createElement("p");g.className="gatilho";const gs=document.createElement("strong");gs.textContent=gatilho;g.appendChild(gs);
+  d.appendChild(g);d.appendChild(p);d.appendChild(a);return d;
 }
 fetch("/api/edicoes?tipo=midia").then(r=>r.json()).then(d=>{
   const alvo=document.getElementById("midia-dinamica"); if(!alvo||!d.edicoes||!d.edicoes.length) return;
