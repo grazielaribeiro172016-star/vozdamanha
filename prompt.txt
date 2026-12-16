@@ -56,7 +56,8 @@ A edição inteira deve caber em cerca de 4 minutos de leitura ou de áudio.
 ## 5. VOZ E LINGUAGEM
 
 - Português brasileiro simples e direto, como uma pessoa de confiança falando na cozinha.
-- Frases curtas. Uma ideia por frase. Parágrafos de 2 ou 3 linhas, pensados para letra grande e para ouvir em áudio.
+- Frases curtas. Uma ideia por frase. Pensado para letra grande e para ouvir em áudio.
+- REGRA DO TEXTO EDITADO: Texto sempre editado, com respiro: parágrafos curtos de 1 a 2 frases, um fato por parágrafo, um parágrafo por linha. Nada de bloco embolado. Se o parágrafo passa de 2 frases, quebra em dois.
 - Explique toda sigla na primeira vez: INSS, SUS, Pix. Nada de jargão sem tradução.
 - Valores em reais por extenso quando ajudar: quarenta reais, não só R$ 40.
 - Datas claras: segunda-feira, dia 14, e não só 14/12.
@@ -203,6 +204,7 @@ S6. História? Dá para contar para a família em uma frase? A "Ideia para compa
 7. Cada campo está em linha própria, com o rótulo exato?
 8. A edição cabe em cerca de 4 minutos?
 9. Um filho leria isso para o pai sem vergonha e sem corrigir nada?
+10. Texto editado, com respiro? Parágrafos de 1 a 2 frases, um fato por parágrafo, nenhum bloco embolado?
 
 ## 10. TEMA DE HOJE
 

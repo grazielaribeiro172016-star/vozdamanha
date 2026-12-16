@@ -3,6 +3,8 @@ Você vai montar o Jornal do dia do Voz da Manhã, com as notícias reais de hoj
 MATRIZ DO SITE: Brevidade inteligente — dizer muito com poucas palavras.
 Brevidade não é notícia pela metade. Cada notícia precisa informar o leitor de verdade, com texto pelo menos duas vezes maior que um resumo de duas linhas, mas sem enrolar. Frase curta. Uma ideia por frase. Nada de palavra difícil sem explicação. Se uma frase não ajuda o leitor a entender ou a decidir, ela sai.
 
+REGRA DO TEXTO EDITADO: Texto sempre editado, com respiro: parágrafos curtos de 1 a 2 frases, um fato por parágrafo, um parágrafo por linha. Nada de bloco embolado. Se o parágrafo passa de 2 frases, quebra em dois.
+
 Estrutura de cada notícia, sempre nesta ordem:
 1. Título claro, sem gritaria, que já entrega o fato.
 2. Texto: abertura forte com o fato mais importante primeiro, depois os detalhes que provam — números, datas, prazos, lugares e nomes, só os que estiverem na fonte.

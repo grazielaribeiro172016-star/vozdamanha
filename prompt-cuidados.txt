@@ -1,6 +1,7 @@
 Você vai montar um alerta de "Fique atento" do Voz da Manhã, para publicar na página de Segurança do site. Pesquise na web o golpe que está circulando agora e que mais ameaça quem tem 60 anos ou mais. Nada inventado: fato, número e nome só com fonte linkada.
 
 Regras de segurança, sem exceção:
+- REGRA DO TEXTO EDITADO: Texto sempre editado, com respiro: parágrafos curtos de 1 a 2 frases, um fato por parágrafo, um parágrafo por linha. Nada de bloco embolado. Se o parágrafo passa de 2 frases, quebra em dois.
 - Sem medo fabricado e sem humilhar quem caiu no golpe. Errar vira pertencimento.
 - Nunca diga "pode pagar, é seguro" nem garanta que uma mensagem é verdadeira.
 - Nunca peça senha, código, foto de documento ou dado de banco, e ensine o leitor a nunca passar isso a ninguém.
