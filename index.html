@@ -292,6 +292,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 .fonte{font-size:.9rem;color:var(--muted);margin-top:.7rem}
 .fonte a{font-weight:700}
 .front-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}
+.mandar-mae{margin:18px 0;padding:18px;border:1px solid #e3dacb;border-radius:14px;background:#fff8ee;color:#1d1a16;max-width:100%;box-sizing:border-box}.mandar-mae p{margin:0 0 12px}.mandar-mae a{display:inline-flex;align-items:center;justify-content:center;background:#1fa855;color:#fff;border-radius:10px;padding:14px 20px;font-family:Arial,sans-serif;font-weight:700;font-size:17px;line-height:1.3;text-align:center;text-decoration:none;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}@media(max-width:520px){.mandar-mae{padding:16px}.mandar-mae a{width:100%}}
 .front-cta .btn{flex:1 1 12rem}
 .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.4rem}
 .proof a{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:.9rem;text-decoration:none;color:var(--ink)}
@@ -376,6 +377,10 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
         <div class="front-cta">
           <button type="button" class="btn" data-listen="manchete"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Ouvir a manchete</span></button>
           <a class="btn navy" href="/noticias.html">Abrir o jornal de hoje</a>
+        </div>
+        <div class="mandar-mae">
+          <p><strong>Manda para sua mãe com carinho.</strong> Letra grande, com botão Ouvir. Sem gritaria.</p>
+          <a id="manchete-mandar-mae" href="https://wa.me/?text=M%C3%A3e%2C%20vi%20esta%20not%C3%ADcia%20no%20Voz%20da%20Manh%C3%A3%20e%20lembrei%20de%20voc%C3%AA.%0A%0AConfira%20o%20final%20do%20benef%C3%ADcio%20da%20sua%20m%C3%A3e%20antes%20de%20prometer%20o%20Natal%0A%0AD%C3%A1%20para%20ouvir%20apertando%20o%20play%3A%20https%3A//www.vozdamanha.com.br/noticias.html" target="_blank" rel="noopener">Mandar para minha mãe no WhatsApp</a>
         </div>
       </article>
       <p class="promise"><b>Você acorda. A notícia já está resumida. Você só aperta o play.</b> Sem gritaria, sem anúncio piscando, sem letra miúda — e agora com o arquivo do mês inteiro para conferir.</p>
@@ -908,6 +913,8 @@ fetch("/api/edicoes?tipo=jornal").then(function(r){return r.json();}).then(funct
     var selo=art.querySelector(".kicker .live");if(selo)selo.textContent=ehHoje?"Jornal de hoje":"Jornal mais recente";
     var abrir=art.querySelector(".front-cta a.btn");if(abrir)abrir.textContent=ehHoje?"Abrir o jornal de hoje":"Abrir o jornal mais recente";
   }
+  var mandarMae=document.getElementById("manchete-mandar-mae");
+  if(mandarMae)mandarMae.href="https://wa.me/?text="+encodeURIComponent("Mãe, vi esta notícia no Voz da Manhã e lembrei de você.\n\n"+titulo+"\n\nDá para ouvir apertando o play: https://www.vozdamanha.com.br/noticias.html");
   if(l)l.querySelectorAll("[data-letreiro-manchete]").forEach(function(x){x.textContent=titulo;});
   /* Compartilhar e fonte vem do corpo do jornal, sem inventar */
   try{

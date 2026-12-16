@@ -17,7 +17,7 @@ button,.botao{display:inline-block;background:#e86a17;color:#fff;border:0;border
 figure{margin:0 0 18px}figure img{width:100%;border-radius:14px;display:block}figcaption{font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#4a5872;margin-top:8px}
 .fonte{font-family:Arial,sans-serif;font-size:17px}.nav{font-family:Arial,sans-serif;font-size:17px}
 @media(max-width:520px){main{padding:24px 16px 60px}.cartao{padding:18px}button,.botao{width:100%;text-align:center;margin-right:0}}
-</style></head><body><div class="topo">VOZ DA MANHÃ · TÁ NA MÍDIA?</div><main>
+.mandar-mae{margin:18px 0;padding:18px;border:1px solid #e3dacb;border-radius:14px;background:#fff8ee;color:#1d1a16;max-width:100%;box-sizing:border-box}.mandar-mae p{margin:0 0 12px}.mandar-mae a{display:inline-flex;align-items:center;justify-content:center;background:#1fa855;color:#fff;border-radius:10px;padding:14px 20px;font-family:Arial,sans-serif;font-weight:700;font-size:17px;line-height:1.3;text-align:center;text-decoration:none;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}@media(max-width:520px){.mandar-mae{padding:16px}.mandar-mae a{width:100%}}</style></head><body><div class="topo">VOZ DA MANHÃ · TÁ NA MÍDIA?</div><main>
 <p class="nav"><a href="/">Início</a> · <a href="/noticias.html">Jornal</a> · <a href="/historias.html">Histórias</a> · <a href="/seguranca.html">Fique atento</a></p>
 <h1>Tá na mídia?</h1>
 <p>A notícia que todo mundo está comentando, explicada sem gritaria: fato conferido, foto com crédito, fonte com link e uma pergunta para conversar em família.</p>
@@ -45,10 +45,20 @@ figure{margin:0 0 18px}figure img{width:100%;border-radius:14px;display:block}fi
 </main><script>
 function ouvirMidia(b){speechSynthesis.cancel();const t=b.closest('article,section,div').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
 function parar(){speechSynthesis.cancel();}
+function blocoMandarManchete(titulo){
+  const d=document.createElement("div");d.className="mandar-mae";
+  const p=document.createElement("p");p.innerHTML="<strong>Manda para quem só viu a manchete.</strong> Aqui está o fato inteiro, sem gritaria e com fonte.";
+  const a=document.createElement("a");a.target="_blank";a.rel="noopener";a.textContent="Mandar para quem só viu a manchete";
+  a.href="https://wa.me/?text="+encodeURIComponent("Você só viu a manchete? Aqui está o fato inteiro, sem gritaria e com fonte:\n\n"+String(titulo||"Tá na mídia?").trim()+"\n\nhttps://www.vozdamanha.com.br/ta-na-midia.html");
+  d.appendChild(p);d.appendChild(a);return d;
+}
 fetch("/api/edicoes?tipo=midia").then(r=>r.json()).then(d=>{
   const alvo=document.getElementById("midia-dinamica"); if(!alvo||!d.edicoes||!d.edicoes.length) return;
   const titulosEstaticos=new Set(["A Ferrari mais rara do Brasil apareceu em Porto Alegre e todo mundo quis opinar"]);
   const novas=d.edicoes.filter(e=>!titulosEstaticos.has(e.titulo));
   alvo.innerHTML=novas.map(e=>'<article class="cartao">'+(e.corpo||"")+'</article>').join("");
+  alvo.querySelectorAll("article.cartao").forEach(function(art,i){
+    if(!art.querySelector(":scope > .mandar-mae"))art.appendChild(blocoMandarManchete(novas[i]&&novas[i].titulo));
+  });
 }).catch(()=>{});
 </script></body></html>
