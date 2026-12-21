@@ -56,4 +56,15 @@ assert.equal(
   "Natal na Praça do Imigrante hoje: coro às 19h30"
 );
 
-console.log("capa.test: ok — 19/12 vence 14/12 e, fora do dia, a capa troca \"hoje\" pela data");
+
+// Regressão 21/12/2026: capa do Tá na mídia presa na Ferrari de 15/12.
+// A notícia de 21/12 vence mesmo se a antiga for republicada depois.
+const midia = capa.escolherMidiaMaisRecente([
+  { slug: "midia-2026-12-15-ferrari", titulo: "Ferrari", published_at: "2026-12-21T12:00:00Z" },
+  { slug: "midia-2026-12-21-dinheiro", titulo: "Dinheiro recebido à noite", published_at: "2026-12-21T11:00:00Z" },
+  { slug: "midia-2026-02-31-impossivel", titulo: "Data impossível" }
+]);
+assert.equal(midia.slug, "midia-2026-12-21-dinheiro");
+assert.equal(capa.dataDaMidia(midia), "2026-12-21");
+
+console.log("capa.test: ok — 19/12 vence 14/12, Tá na mídia 21/12 vence 15/12 e, fora do dia, a capa troca \"hoje\" pela data");

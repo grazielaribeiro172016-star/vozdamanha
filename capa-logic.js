@@ -4,8 +4,8 @@
 (function (global) {
   "use strict";
 
-  function dataDoJornal(edicao) {
-    var m = String((edicao && edicao.slug) || "").match(/^jornal-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
+  function dataDoSlug(edicao, prefixo) {
+    var m = String((edicao && edicao.slug) || "").match(new RegExp("^" + prefixo + "-(\\d{4})-(\\d{2})-(\\d{2})(?:$|-)"));
     if (!m) return null;
     var ano = +m[1], mes = +m[2], dia = +m[3];
     var d = new Date(Date.UTC(ano, mes - 1, dia, 12));
@@ -13,12 +13,27 @@
     return m[1] + "-" + m[2] + "-" + m[3];
   }
 
+  function dataDoJornal(edicao) { return dataDoSlug(edicao, "jornal"); }
+  function dataDaMidia(edicao) { return dataDoSlug(edicao, "midia"); }
+
   function escolherMaisRecente(lista) {
     var validas = (Array.isArray(lista) ? lista : []).filter(function (e) {
       return e && String(e.titulo || "").trim() && String(e.resumo || "").trim() && dataDoJornal(e);
     });
     validas.sort(function (a, b) {
       var da = dataDoJornal(a), db = dataDoJornal(b);
+      if (da !== db) return db < da ? -1 : 1;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    });
+    return validas[0] || null;
+  }
+
+  function escolherMidiaMaisRecente(lista) {
+    var validas = (Array.isArray(lista) ? lista : []).filter(function (e) {
+      return e && String(e.titulo || "").trim() && dataDaMidia(e);
+    });
+    validas.sort(function (a, b) {
+      var da = dataDaMidia(a), db = dataDaMidia(b);
       if (da !== db) return db < da ? -1 : 1;
       return String(b.published_at || "").localeCompare(String(a.published_at || ""));
     });
@@ -98,7 +113,9 @@
 
   var api = {
     dataDoJornal: dataDoJornal,
+    dataDaMidia: dataDaMidia,
     escolherMaisRecente: escolherMaisRecente,
+    escolherMidiaMaisRecente: escolherMidiaMaisRecente,
     hojeSaoPaulo: hojeSaoPaulo,
     rotuloData: rotuloData,
     rotuloCurto: rotuloCurto,

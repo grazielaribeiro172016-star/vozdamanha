@@ -55,10 +55,15 @@ function blocoMandarManchete(titulo){
   const g=document.createElement("p");g.className="gatilho";const gs=document.createElement("strong");gs.textContent=gatilho;g.appendChild(gs);
   d.appendChild(g);d.appendChild(p);d.appendChild(a);return d;
 }
-fetch("/api/edicoes?tipo=midia").then(r=>r.json()).then(d=>{
+fetch("/api/edicoes?tipo=midia",{cache:"no-store",headers:{"Accept":"application/json"}}).then(r=>{if(!r.ok)throw new Error("api");return r.json();}).then(d=>{
   const alvo=document.getElementById("midia-dinamica"); if(!alvo||!d.edicoes||!d.edicoes.length) return;
   const titulosEstaticos=new Set(["A Ferrari mais rara do Brasil apareceu em Porto Alegre e todo mundo quis opinar"]);
-  const novas=d.edicoes.filter(e=>!titulosEstaticos.has(e.titulo));
+  const dataMidia=e=>{const m=String((e&&e.slug)||"").match(/^midia-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";};
+  const novas=d.edicoes.filter(e=>!titulosEstaticos.has(e.titulo)).sort((a,b)=>{
+    const da=dataMidia(a),db=dataMidia(b);
+    if(da!==db)return db.localeCompare(da);
+    return String(b.published_at||"").localeCompare(String(a.published_at||""));
+  });
   alvo.innerHTML=novas.map(e=>'<article class="cartao">'+(e.corpo||"")+'</article>').join("");
   alvo.querySelectorAll("article.cartao").forEach(function(art,i){
     if(!art.querySelector(":scope > .mandar-mae"))art.appendChild(blocoMandarManchete(novas[i]&&novas[i].titulo));

@@ -1,6 +1,6 @@
 // Voz da Manhã — listar/ler edições publicadas
 function dataDoSlug(slug){
-  const m=String(slug||"").match(/^jornal-(\d{4})-(\d{2})-(\d{2})/);
+  const m=String(slug||"").match(/^(?:jornal|midia|cuidado)-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
   return m ? m[1]+"-"+m[2]+"-"+m[3] : "";
 }
 export default async function handler(req, res) {

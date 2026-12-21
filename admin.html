@@ -270,6 +270,7 @@ Ideia para compartilhar: ..."></textarea>
   <p class="aviso-destino" id="aviso-midia" role="status"></p>
 
 </main>
+<script src="/admin-validacao.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 let edicao = null;
@@ -681,7 +682,8 @@ function problemasCuidado(c){
   if (c.passos.length < 2) p.push("Escreva pelo menos 2 passos de como se proteger, um por linha.");
   if (!linkOk(c.fonte)) p.push("Falta a fonte com link completo. Alerta sem fonte não publica: cole o endereço da fonte oficial ou da notícia.");
   if (/pode pagar|é seguro|eh seguro|pode confiar e pagar/.test(tudo)) p.push("O texto diz que pode pagar ou que é seguro. Aqui nunca se garante isso: o caminho é parar e confirmar por outro caminho. Corrija o texto.");
-  if (/(informe|passe|digite|envie).{0,20}(senha|código|codigo)/.test(tudo)) p.push("O texto parece pedir senha ou código. Nunca peça isso ao leitor: ensine a nunca passar senha ou código a ninguém.");
+  if (!window.VozAdminValidacao) p.push("A conferência de segurança não carregou. Recarregue a admin e confira de novo antes de publicar.");
+  else if (VozAdminValidacao.pedeSenhaOuCodigo(tudo)) p.push("O texto parece pedir senha ou código. Nunca peça isso ao leitor: ensine a nunca passar senha ou código a ninguém.");
   return p;
 }
 function htmlCuidado(c){
