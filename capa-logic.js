@@ -15,6 +15,7 @@
 
   function dataDoJornal(edicao) { return dataDoSlug(edicao, "jornal"); }
   function dataDaMidia(edicao) { return dataDoSlug(edicao, "midia"); }
+  function dataDoCuidado(edicao) { return dataDoSlug(edicao, "cuidado"); }
 
   function escolherMaisRecente(lista) {
     var validas = (Array.isArray(lista) ? lista : []).filter(function (e) {
@@ -28,16 +29,24 @@
     return validas[0] || null;
   }
 
-  function escolherMidiaMaisRecente(lista) {
+  function escolherPorDataDoSlug(lista, dataFn) {
     var validas = (Array.isArray(lista) ? lista : []).filter(function (e) {
-      return e && String(e.titulo || "").trim() && dataDaMidia(e);
+      return e && String(e.titulo || "").trim() && dataFn(e);
     });
     validas.sort(function (a, b) {
-      var da = dataDaMidia(a), db = dataDaMidia(b);
+      var da = dataFn(a), db = dataFn(b);
       if (da !== db) return db < da ? -1 : 1;
       return String(b.published_at || "").localeCompare(String(a.published_at || ""));
     });
     return validas[0] || null;
+  }
+
+  function escolherMidiaMaisRecente(lista) {
+    return escolherPorDataDoSlug(lista, dataDaMidia);
+  }
+
+  function escolherCuidadoMaisRecente(lista) {
+    return escolherPorDataDoSlug(lista, dataDoCuidado);
   }
 
   function hojeSaoPaulo(agora) {
@@ -114,8 +123,10 @@
   var api = {
     dataDoJornal: dataDoJornal,
     dataDaMidia: dataDaMidia,
+    dataDoCuidado: dataDoCuidado,
     escolherMaisRecente: escolherMaisRecente,
     escolherMidiaMaisRecente: escolherMidiaMaisRecente,
+    escolherCuidadoMaisRecente: escolherCuidadoMaisRecente,
     hojeSaoPaulo: hojeSaoPaulo,
     rotuloData: rotuloData,
     rotuloCurto: rotuloCurto,

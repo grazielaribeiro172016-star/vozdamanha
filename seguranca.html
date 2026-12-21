@@ -38,8 +38,14 @@ function acrescentarMandarMae(alvo,titulo,url){
   if(!alvo||alvo.querySelector(":scope > .mandar-mae"))return;
   alvo.appendChild(blocoMandarMae(titulo,url));
 }
-fetch("/api/edicoes?tipo=cuidado").then(r=>r.json()).then(d=>{
+fetch("/api/edicoes?tipo=cuidado",{cache:"no-store",headers:{"Accept":"application/json"}}).then(r=>r.json()).then(d=>{
   const alvo=document.getElementById("cuidados-dinamicos"); if(!alvo||!d.edicoes) return;
+  const dataDoSlug=slug=>{const m=String(slug||"").match(/^cuidado-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";};
+  d.edicoes=d.edicoes.slice().sort((a,b)=>{
+    const da=dataDoSlug(a&&a.slug),db=dataDoSlug(b&&b.slug);
+    if(da!==db)return db<da?-1:1;
+    return String((b&&b.published_at)||"").localeCompare(String((a&&a.published_at)||""));
+  });
   alvo.innerHTML=d.edicoes.map(e=>'<article class="cartao">'+(e.corpo||"")+'</article>').join("");
   alvo.querySelectorAll("article.cartao").forEach(function(art,i){
     const h=art.querySelector("h2,h3");

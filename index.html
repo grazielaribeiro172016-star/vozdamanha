@@ -353,8 +353,8 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
   <span class="letreiro-rotulo" aria-hidden="true">Jornal</span>
   <div class="letreiro-janela">
     <div class="letreiro-trilho">
-      <a href="/noticias.html"><b>Manchete mais recente:</b> <span data-letreiro-manchete>Buscando o jornal mais recente…</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> <span data-letreiro-midia>buscando a notícia mais recente…</span></a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a>
-      <span class="letreiro-copia" aria-hidden="true" style="display:contents"><a href="/noticias.html"><b>Manchete mais recente:</b> <span data-letreiro-manchete>Buscando o jornal mais recente…</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> <span data-letreiro-midia>buscando a notícia mais recente…</span></a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a></span>
+      <a href="/noticias.html"><b>Manchete mais recente:</b> <span data-letreiro-manchete>Buscando o jornal mais recente…</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> <span data-letreiro-midia>buscando a notícia mais recente…</span></a><a href="/seguranca.html"><b>Fique atento:</b> <span data-letreiro-fique>buscando o alerta mais recente…</span></a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a>
+      <span class="letreiro-copia" aria-hidden="true" style="display:contents"><a href="/noticias.html"><b>Manchete mais recente:</b> <span data-letreiro-manchete>Buscando o jornal mais recente…</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> <span data-letreiro-midia>buscando a notícia mais recente…</span></a><a href="/seguranca.html"><b>Fique atento:</b> <span data-letreiro-fique>buscando o alerta mais recente…</span></a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a></span>
     </div>
   </div>
   <button type="button" class="letreiro-pausa" id="letreiro-pausa" aria-pressed="false" aria-label="Pausar o letreiro de manchetes">Pausar</button>
@@ -448,16 +448,16 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
             <div class="body" hidden><p>Só finais 1 e 2 do BPC recebem antes do Natal. Finais 3, 4 e 5 recebem entre 28 e 30 de dezembro; finais 6 a 0, só em janeiro. O valor segue mil seiscentos e vinte e um reais, sem parcela extra.</p><p>Por que importa: evita ilusão e ajuda a programar remédio e mercado. Fonte: Notícias Concursos.</p></div>
           </div>
         </article>
-        <article class="article" id="art-golpe-correios">
+        <article class="article" id="art-fique-atento">
           <div class="num" aria-hidden="true">3</div>
           <div>
-            <p class="meta"><span class="cat">Fique atento</span><span>07/12/2026</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
-            <h3>Mensagem falsa cobra taxa para liberar encomenda</h3>
-            <p class="dek">SMS, WhatsApp ou e-mail pede cerca de R$ 67,69 por link que imita os Correios. Correios e Receita não cobram taxa por link. Não clique: confira no site ou aplicativo oficial.</p>
-            <p class="fonte">Fonte: <a href="http://advogadossa.com.br/artigos/taxa-falsa-correios-pix/">Folha/ESET via Advogados SA</a></p>
-            <div class="actions"><button type="button" class="btn" data-listen="art-golpe-correios"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Ouvir este alerta</span></button>
+            <p class="meta"><span class="cat">Fique atento</span><span data-fique-data>Buscando…</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
+            <h3 data-fique-titulo>Buscando o alerta mais recente…</h3>
+            <p class="dek" data-fique-resumo>Um instante: estamos buscando o alerta mais recente do Fique atento.</p>
+            <p class="fonte" data-fique-fonte>Fonte no alerta completo, em <a href="/seguranca.html">Fique atento</a>.</p>
+            <div class="actions"><button type="button" class="btn" id="fique-ouvir" data-listen="art-fique-atento" disabled aria-disabled="true"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Ouvir este alerta</span></button>
             <a class="btn ghost" href="/seguranca.html">Mais no Fique atento</a></div>
-            <div class="body" hidden><p>Mensagem falsa cobra taxa para liberar encomenda. A mensagem pede cerca de sessenta e sete reais por link que imita os Correios. Correios e Receita não cobram taxa por link.</p><p>Não clique. Confira no site ou aplicativo oficial. Fonte: Folha e ESET.</p></div>
+            <div class="body" hidden><p data-fique-corpo>Buscando o alerta mais recente do Fique atento.</p></div>
           </div>
         </article>
       </div>
@@ -1020,6 +1020,61 @@ function buscarMidiaCapa(){
     });
 }
 buscarMidiaCapa();
+/* Cartão e letreiro do Fique atento: sempre o alerta mais recente pela
+   data do slug (cuidado-AAAA-MM-DD), sem alerta velho escrito de reserva. */
+var fiqueTentativas=0;
+function aplicarFiqueCapa(e){
+  var iso=window.VozCapa.dataDoCuidado(e);
+  var titulo=String(e.titulo||"").trim();
+  if(!iso||!titulo)return false;
+  var hojeIso=window.VozCapa.hojeSaoPaulo(new Date());
+  titulo=window.VozCapa.textoDaCapa(titulo,iso,hojeIso);
+  var resumo=window.VozCapa.textoDaCapa(String(e.resumo||"").trim(),iso,hojeIso);
+  var corpoTexto="";
+  try{
+    var doc=new DOMParser().parseFromString(e.corpo||"","text/html");
+    corpoTexto=(doc.body?doc.body.textContent:"").replace(/\s+/g," ").trim();
+    var fonteEl=document.querySelector("[data-fique-fonte]"),link=doc.querySelector(".fonte a")||doc.querySelector("a[href^='http']");
+    if(fonteEl&&link&&/^https?:\/\//.test(link.getAttribute("href")||"")){
+      fonteEl.textContent="Fonte: ";
+      var a=document.createElement("a");a.href=link.getAttribute("href");a.target="_blank";a.rel="noopener";
+      var rotulo=(link.textContent||"").trim();if(/^https?:\/\//.test(rotulo)){try{rotulo=new URL(link.getAttribute("href")).hostname.replace(/^www\./,"");}catch(err){rotulo="ver a fonte";}}a.textContent=rotulo||"ver a fonte";
+      fonteEl.appendChild(a);
+    }
+  }catch(err){}
+  if(!resumo)resumo=corpoTexto.slice(0,220);
+  var dataCurta=iso.split("-").reverse().join("/");
+  if(l)l.querySelectorAll("[data-letreiro-fique]").forEach(function(x){x.textContent=titulo;});
+  var dataEl=document.querySelector("[data-fique-data]");if(dataEl)dataEl.textContent=dataCurta;
+  var tituloEl=document.querySelector("[data-fique-titulo]");if(tituloEl)tituloEl.textContent=titulo;
+  var resumoEl=document.querySelector("[data-fique-resumo]");if(resumoEl)resumoEl.textContent=resumo;
+  var corpoEl=document.querySelector("[data-fique-corpo]");
+  if(corpoEl)corpoEl.textContent=(titulo+". "+(corpoTexto||resumo)).slice(0,1600);
+  var ouvir=document.getElementById("fique-ouvir");
+  if(ouvir){ouvir.disabled=false;ouvir.removeAttribute("aria-disabled");}
+  return true;
+}
+function fiqueCapaFalhou(){
+  if(l)l.querySelectorAll("[data-letreiro-fique]").forEach(function(x){x.textContent="abra para ver o alerta mais recente";});
+  var dataEl=document.querySelector("[data-fique-data]");if(dataEl)dataEl.textContent="Confira a data no alerta";
+  var tituloEl=document.querySelector("[data-fique-titulo]");if(tituloEl)tituloEl.textContent="Não consegui carregar o alerta agora";
+  var resumoEl=document.querySelector("[data-fique-resumo]");if(resumoEl)resumoEl.textContent="Toque em Mais no Fique atento para abrir o alerta mais recente.";
+}
+function buscarFiqueCapa(){
+  fiqueTentativas++;
+  fetch("/api/edicoes?tipo=cuidado",{cache:"no-store",headers:{"Accept":"application/json"}})
+    .then(function(r){if(!r.ok)throw new Error("api");return r.json();})
+    .then(function(d){
+      if(!d||d.ok!==true)throw new Error("api");
+      var e=window.VozCapa.escolherCuidadoMaisRecente(d.edicoes||[]);
+      if(!e||!aplicarFiqueCapa(e))throw new Error("vazia");
+    })
+    .catch(function(){
+      if(fiqueTentativas<3){setTimeout(buscarFiqueCapa,700*fiqueTentativas);}
+      else fiqueCapaFalhou();
+    });
+}
+buscarFiqueCapa();
 })();</script>
 </body>
 </html>
