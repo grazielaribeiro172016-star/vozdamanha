@@ -44,7 +44,7 @@ document.querySelectorAll("article.noticia").forEach(function(art){
   const h=art.querySelector("h3,h2");const sec=art.closest("section[id]");
   acrescentarMandarMae(art,h?h.textContent:"Jornal do Voz da Manhã","https://www.vozdamanha.com.br/noticias.html"+(sec?"#"+sec.id:""));
 });
-fetch("/api/edicoes?tipo=jornal").then(r=>r.json()).then(d=>{
+fetch("/api/edicoes?tipo=jornal",{cache:"no-store",headers:{"Accept":"application/json"}}).then(r=>r.json()).then(d=>{
   const alvo=document.getElementById("jornal-dinamico"); if(!alvo||!d.edicoes) return;
   alvo.innerHTML=d.edicoes.map(e=>{
     const m=e.slug.match(/jornal-(\d{4})-(\d{2})-(\d{2})/);

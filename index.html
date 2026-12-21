@@ -350,11 +350,11 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 <body>
 
 <div class="letreiro" id="letreiro" aria-label="Manchetes de hoje">
-  <span class="letreiro-rotulo" aria-hidden="true">Hoje</span>
+  <span class="letreiro-rotulo" aria-hidden="true">Jornal</span>
   <div class="letreiro-janela">
     <div class="letreiro-trilho">
-      <a href="/noticias.html"><b>Manchete de hoje:</b> <span data-letreiro-manchete>Confira o final do benefício da sua mãe antes de prometer o Natal</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> a Ferrari mais rara do Brasil apareceu em Porto Alegre</a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a>
-      <span class="letreiro-copia" aria-hidden="true" style="display:contents"><a href="/noticias.html"><b>Manchete de hoje:</b> <span data-letreiro-manchete>Confira o final do benefício da sua mãe antes de prometer o Natal</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> a Ferrari mais rara do Brasil apareceu em Porto Alegre</a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a></span>
+      <a href="/noticias.html"><b>Manchete mais recente:</b> <span data-letreiro-manchete>Buscando o jornal mais recente…</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> a Ferrari mais rara do Brasil apareceu em Porto Alegre</a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a>
+      <span class="letreiro-copia" aria-hidden="true" style="display:contents"><a href="/noticias.html"><b>Manchete mais recente:</b> <span data-letreiro-manchete>Buscando o jornal mais recente…</span></a><a href="/ta-na-midia.html"><b>Tá na mídia?</b> a Ferrari mais rara do Brasil apareceu em Porto Alegre</a><a href="/seguranca.html"><b>Fique atento:</b> mensagem falsa cobra taxa para liberar encomenda — não clique no link</a><a href="/noticias.html"><b>Jornal:</b> arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia</a><a href="/historias.html"><b>Quem se reinventou:</b> Moacir e Cladis, com nome e foto real</a></span>
     </div>
   </div>
   <button type="button" class="letreiro-pausa" id="letreiro-pausa" aria-pressed="false" aria-label="Pausar o letreiro de manchetes">Pausar</button>
@@ -379,28 +379,29 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 <main>
   <div class="front">
     <div class="wrap">
-      <p class="boas-vindas"><b>Chegou agora? Sem pressa.</b> Ouça a manchete de hoje. Depois, se gostar, abra o jornal.</p>
+      <p class="boas-vindas"><b>Chegou agora? Sem pressa.</b> Ouça a manchete mais recente. Depois, se gostar, abra o jornal.</p>
       <article id="manchete">
-        <p class="kicker"><span class="live">Jornal de hoje</span><span id="data-hoje">Segunda-feira, 14 de dezembro de 2026</span><span>Novo Hamburgo, Vale do Sinos e região</span></p>
-        <h3 hidden>Confira o final do benefício da sua mãe antes de prometer o Natal</h3>
-        <h1>Confira o final do benefício da sua mãe antes de prometer o Natal</h1>
-        <p class="lead">O INSS de dezembro começa dia 22, e só quem recebe até um salário mínimo com final 1, dia 22, ou final 2, dia 23, recebe antes do Natal. Finais 3 a 5 recebem de 28 a 30 de dezembro; os demais, de 4 a 8 de janeiro.</p>
-        <div class="body" hidden><p>Confira o final do benefício da sua mãe antes de prometer o Natal. Só finais 1 e 2, até um salário mínimo, recebem antes do Natal, dias 22 e 23. Por que importa: saber o dia certo evita esperar um dinheiro que só cai em janeiro.</p></div>
-        <p class="fonte" id="manchete-compartilhar"><strong>Para compartilhar com a família:</strong> manda para sua mãe conferir o final do benefício antes de prometer o Natal.</p>
-        <p class="fonte" id="manchete-fonte">Fonte: <a href="https://maringafm.com.br/noticia/inss-divulga-calendario-de-dezembro-de-2026-saiba-quem-recebe-antes-do-natal">Maringá FM / GMC Online</a> · Arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia.</p>
+        <p class="kicker"><span class="live">Jornal mais recente</span><span id="data-hoje">Buscando a data…</span><span>Novo Hamburgo, Vale do Sinos e região</span></p>
+        <h3 hidden>Buscando o jornal mais recente</h3>
+        <h1>Buscando o jornal mais recente…</h1>
+        <p class="lead">Um instante: estamos trazendo a manchete publicada mais recente.</p>
+        <div class="body" hidden><p>Buscando o jornal mais recente.</p></div>
+        <p class="fonte" id="manchete-compartilhar" hidden></p>
+        <p class="fonte" id="manchete-fonte" hidden></p>
         <div class="front-cta">
-          <button type="button" class="btn" data-listen="manchete"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Ouvir a manchete</span></button>
-          <a class="btn navy" href="/noticias.html">Abrir o jornal de hoje</a>
+          <button type="button" class="btn" id="manchete-ouvir" data-listen="manchete" disabled aria-disabled="true"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Ouvir a manchete</span></button>
+          <a class="btn navy" href="/noticias.html">Abrir o jornal mais recente</a>
+          <button type="button" class="btn ghost" id="capa-tentar" hidden>Tentar de novo</button>
         </div>
         <ol class="passos-chegada" aria-label="Como começar">
           <li><b>1</b> Ouça a manchete</li>
-          <li><b>2</b> Abra o jornal de hoje</li>
+          <li><b>2</b> <span id="passo-abrir">Abra o jornal mais recente</span></li>
           <li><b>3</b> Gostou? Receba grátis</li>
         </ol>
         <div class="mandar-mae">
           <p class="gatilho"><strong>Amanhã, no café da manhã, tem jornal novo no mesmo lugar.</strong></p>
           <p><strong>Manda para sua mãe com carinho.</strong> Letra grande, com botão Ouvir. Sem gritaria.</p>
-          <a id="manchete-mandar-mae" href="https://wa.me/?text=M%C3%A3e%2C%20vi%20esta%20not%C3%ADcia%20no%20Voz%20da%20Manh%C3%A3%20e%20lembrei%20de%20voc%C3%AA.%0A%0AConfira%20o%20final%20do%20benef%C3%ADcio%20da%20sua%20m%C3%A3e%20antes%20de%20prometer%20o%20Natal%0A%0AD%C3%A1%20para%20ouvir%20apertando%20o%20play%3A%20https%3A//www.vozdamanha.com.br/noticias.html" target="_blank" rel="noopener">Mandar para minha mãe no WhatsApp</a>
+          <a id="manchete-mandar-mae" href="https://wa.me/?text=M%C3%A3e%2C%20vi%20o%20jornal%20do%20Voz%20da%20Manh%C3%A3%20e%20lembrei%20de%20voc%C3%AA.%0A%0AD%C3%A1%20para%20ouvir%20apertando%20o%20play%3A%20https%3A//www.vozdamanha.com.br/noticias.html" target="_blank" rel="noopener">Mandar para minha mãe no WhatsApp</a>
         </div>
       </article>
       <p class="promise"><b>Você acorda. A notícia já está resumida. Você só aperta o play.</b> Sem gritaria, sem anúncio piscando, sem letra miúda — e agora com o arquivo do mês inteiro para conferir.</p>
@@ -656,8 +657,8 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 
   /* ---------- data de hoje ---------- */
   try {
-    var today = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
-    $("#today-label").textContent = "Jornal de hoje · " + today;
+    var today = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo" });
+    $("#today-label").textContent = "Hoje · " + today;
     var dl=$("#dateline"); if(dl) dl.textContent = today;
   } catch (e) {}
 
@@ -892,6 +893,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
   });
 })();
 </script>
+<script src="/capa-logic.js"></script>
 <nav style="text-align:center;padding:18px;font-family:Arial,sans-serif;font-size:15px"><a href="/noticias.html">Jornal</a> · <a href="/portal.html">Editorias</a> · <a href="/arquivo.html">Arquivo de edições</a> · <a href="/historias.html">Quem se reinventou</a> · <a href="/conte-sua-historia.html">Conte sua história</a> · <a href="/escreva-com-a-gente.html">Escreva com a gente</a> · <a href="/termos.html">Termos de uso</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/cancelamento.html">Cancelamento</a></nav>
 <script>(function(){
 /* Letreiro: pausa */
@@ -906,49 +908,55 @@ if(l){
     b.setAttribute("aria-label",p?"Continuar o letreiro de manchetes":"Pausar o letreiro de manchetes");
   });
 }
-/* Home sempre com o jornal mais recente publicado na admin.
-   Se a API falhar ou vier vazia, fica o conteudo ja na pagina (reserva). */
-function dataDoJornal(e){
-  var m=String(e.slug||"").match(/jornal-(\d{4})-(\d{2})-(\d{2})/);
-  if(m)return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12));
-  var d=new Date(e.published_at||"");return isNaN(d)?null:d;
-}
-fetch("/api/edicoes?tipo=jornal").then(function(r){return r.json();}).then(function(d){
-  var lista=(d&&d.edicoes||[]).filter(function(e){return e&&e.titulo&&e.resumo;});
-  if(!lista.length)return;
-  lista.sort(function(a,b){return (dataDoJornal(b)||0)-(dataDoJornal(a)||0);});
-  var e=lista[0], titulo=String(e.titulo).trim(), resumo=String(e.resumo).trim();
-  if(!/[.!?]$/.test(resumo))resumo+=".";
+/* Home sempre com o jornal publicado mais recente.
+   A pagina nasce em estado de busca: nenhuma manchete antiga e mostrada
+   como se fosse de hoje. Se a API falhar, a capa diz isso e tenta de novo. */
+var capaTentativas=0;
+function capaFalhou(){
   var art=document.getElementById("manchete");if(!art)return;
+  var h1=art.querySelector("h1"),h3=art.querySelector("h3"),lead=art.querySelector(".lead");
+  if(h1)h1.textContent="Não consegui carregar a manchete agora";
+  if(h3)h3.textContent="Não consegui carregar a manchete agora";
+  if(lead)lead.textContent="O jornal continua aberto no botão abaixo. Toque em Tentar de novo ou abra o jornal mais recente.";
+  var dataEl=document.getElementById("data-hoje");if(dataEl)dataEl.textContent="Confira a data no jornal";
+  var selo=art.querySelector(".kicker .live");if(selo)selo.textContent="Jornal mais recente";
+  var tentar=document.getElementById("capa-tentar");if(tentar)tentar.hidden=false;
+}
+function aplicarCapa(e){
+  var titulo=String(e.titulo).trim(),resumo=String(e.resumo).trim();
+  if(!/[.!?]$/.test(resumo))resumo+=".";
+  var art=document.getElementById("manchete");if(!art)return false;
   var h1=art.querySelector("h1"),h3=art.querySelector("h3"),lead=art.querySelector(".lead"),body=art.querySelector(".body p");
   if(h1)h1.textContent=titulo;
   if(h3)h3.textContent=titulo;
   if(lead)lead.textContent=resumo;
   if(body)body.textContent=titulo+". "+resumo;
-  var data=dataDoJornal(e);
-  if(data){
-    var el=document.getElementById("data-hoje");
-    if(el){var t=new Intl.DateTimeFormat("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(data);el.textContent=t.charAt(0).toUpperCase()+t.slice(1);}
-    var hoje=new Date(),ehHoje=data.getUTCFullYear()===hoje.getFullYear()&&data.getUTCMonth()===hoje.getMonth()&&data.getUTCDate()===hoje.getDate();
-    var selo=art.querySelector(".kicker .live");if(selo)selo.textContent=ehHoje?"Jornal de hoje":"Jornal mais recente";
-    var abrir=art.querySelector(".front-cta a.btn");if(abrir)abrir.textContent=ehHoje?"Abrir o jornal de hoje":"Abrir o jornal mais recente";
-  }
+  var iso=window.VozCapa.dataDoJornal(e);
+  var ehHoje=iso===window.VozCapa.hojeSaoPaulo(new Date());
+  var el=document.getElementById("data-hoje");
+  if(el)el.textContent=window.VozCapa.rotuloData(iso);
+  var selo=art.querySelector(".kicker .live");if(selo)selo.textContent=ehHoje?"Jornal de hoje":"Jornal mais recente";
+  var abrir=art.querySelector(".front-cta a.btn");if(abrir)abrir.textContent=ehHoje?"Abrir o jornal de hoje":"Abrir o jornal mais recente";
+  var passo=document.getElementById("passo-abrir");if(passo)passo.textContent=ehHoje?"Abra o jornal de hoje":"Abra o jornal mais recente";
+  var ouvir=document.getElementById("manchete-ouvir");
+  if(ouvir){ouvir.disabled=false;ouvir.removeAttribute("aria-disabled");}
+  var tentar=document.getElementById("capa-tentar");if(tentar)tentar.hidden=true;
   var mandarMae=document.getElementById("manchete-mandar-mae");
   if(mandarMae)mandarMae.href="https://wa.me/?text="+encodeURIComponent("Mãe, vi esta notícia no Voz da Manhã e lembrei de você.\n\n"+titulo+"\n\nDá para ouvir apertando o play: https://www.vozdamanha.com.br/noticias.html");
   if(l)l.querySelectorAll("[data-letreiro-manchete]").forEach(function(x){x.textContent=titulo;});
-  /* Compartilhar e fonte vem do corpo do jornal, sem inventar */
   try{
     var doc=new DOMParser().parseFromString(e.corpo||"","text/html");
     var comp=null,ps=doc.querySelectorAll("p");
     for(var i=0;i<ps.length;i++){if(/Para compartilhar/i.test(ps[i].textContent)){comp=ps[i];break;}}
     var compEl=document.getElementById("manchete-compartilhar");
-    if(compEl){if(comp)compEl.textContent=comp.textContent.trim();else compEl.hidden=true;}
+    if(compEl){if(comp){compEl.textContent=comp.textContent.trim();compEl.hidden=false;}else compEl.hidden=true;}
     var fonteEl=document.getElementById("manchete-fonte"),link=doc.querySelector(".fonte a");
     if(fonteEl){
+      fonteEl.hidden=false;
       if(link&&/^https?:\/\//.test(link.getAttribute("href")||"")){
         fonteEl.textContent="Fonte: ";
         var a=document.createElement("a");a.href=link.getAttribute("href");a.target="_blank";a.rel="noopener";
-        var rotulo=(link.textContent||"").trim();if(/^https?:\/\//.test(rotulo)){try{rotulo=new URL(link.getAttribute("href")).hostname.replace(/^www\./,"");}catch(e){rotulo="ver a fonte";}}a.textContent=rotulo||"ver a fonte";
+        var rotulo=(link.textContent||"").trim();if(/^https?:\/\//.test(rotulo)){try{rotulo=new URL(link.getAttribute("href")).hostname.replace(/^www\./,"");}catch(err){rotulo="ver a fonte";}}a.textContent=rotulo||"ver a fonte";
         fonteEl.appendChild(a);
         fonteEl.appendChild(document.createTextNode(" · Arquivo dia a dia desde 1\u00ba de dezembro, com fonte em cada not\u00edcia."));
       }else{
@@ -956,7 +964,25 @@ fetch("/api/edicoes?tipo=jornal").then(function(r){return r.json();}).then(funct
       }
     }
   }catch(err){}
-}).catch(function(){});
+  return true;
+}
+function buscarCapa(){
+  capaTentativas++;
+  fetch("/api/edicoes?tipo=jornal",{cache:"no-store",headers:{"Accept":"application/json"}})
+    .then(function(r){if(!r.ok)throw new Error("api");return r.json();})
+    .then(function(d){
+      if(!d||d.ok!==true)throw new Error("api");
+      var e=window.VozCapa.escolherMaisRecente(d.edicoes||[]);
+      if(!e||!aplicarCapa(e))throw new Error("vazia");
+    })
+    .catch(function(){
+      if(capaTentativas<3){setTimeout(buscarCapa,700*capaTentativas);}
+      else capaFalhou();
+    });
+}
+var botaoTentar=document.getElementById("capa-tentar");
+if(botaoTentar)botaoTentar.addEventListener("click",function(){capaTentativas=0;botaoTentar.hidden=true;buscarCapa();});
+buscarCapa();
 })();</script>
 </body>
 </html>
