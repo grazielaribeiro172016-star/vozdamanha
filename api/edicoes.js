@@ -1,7 +1,10 @@
 // Voz da Manhã — listar/ler edições publicadas
 function dataDoSlug(slug){
-  const m=String(slug||"").match(/^(?:jornal|midia|cuidado)-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
-  return m ? m[1]+"-"+m[2]+"-"+m[3] : "";
+  const m=String(slug||"").match(/^(?:jornal|midia|cuidado|historia)-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
+  if(!m) return "";
+  const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12));
+  const valida=d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3];
+  return valida ? m[1]+"-"+m[2]+"-"+m[3] : "";
 }
 export default async function handler(req, res) {
   res.setHeader("Cache-Control","no-store, max-age=0");
@@ -10,10 +13,10 @@ export default async function handler(req, res) {
   if (!url || !chave) return res.status(503).json({ ok:false, erro:"Faltam variáveis do Supabase na Vercel" });
   const slug = (req.query && req.query.e) || "";
   const tipo = (req.query && req.query.tipo) || "";
-  const prefixos = { jornal:"jornal-", historia:"historia-", cuidado:"cuidado-", midia:"midia-" };
+  const prefixos = { jornal:"jornal-", historia:"historia-", cuidado:"cuidado-", fique:"cuidado-", alerta:"cuidado-", midia:"midia-" };
   const q = slug ? "?slug=eq."+encodeURIComponent(slug)+"&select=slug,titulo,resumo,corpo,published_at"
-        : prefixos[tipo] ? "?slug=like."+encodeURIComponent(prefixos[tipo]+"*")+"&select=slug,titulo,resumo,corpo,published_at&order=published_at.desc&limit=60"
-                 : "?select=slug,titulo,resumo,published_at&order=published_at.desc&limit=50";
+        : prefixos[tipo] ? "?slug=like."+encodeURIComponent(prefixos[tipo]+"*")+"&select=slug,titulo,resumo,corpo,published_at&order=published_at.desc&limit=200"
+                 : "?select=slug,titulo,resumo,published_at&order=published_at.desc&limit=200";
   try {
     const r = await fetch(url.replace(/\/$/,"") + "/rest/v1/editions" + q,
       { headers:{ apikey:chave, Authorization:"Bearer "+chave } });

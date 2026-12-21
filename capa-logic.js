@@ -16,6 +16,42 @@
   function dataDoJornal(edicao) { return dataDoSlug(edicao, "jornal"); }
   function dataDaMidia(edicao) { return dataDoSlug(edicao, "midia"); }
   function dataDoCuidado(edicao) { return dataDoSlug(edicao, "cuidado"); }
+  function dataDaHistoria(edicao) { return dataDoSlug(edicao, "historia"); }
+
+  /* Data do item, seja qual for o tipo: jornal, midia, cuidado ou historia. */
+  function dataDoItem(edicao) {
+    return dataDoJornal(edicao) || dataDaMidia(edicao) ||
+      dataDoCuidado(edicao) || dataDaHistoria(edicao);
+  }
+
+  /* Ordena pela data do item (slug), nunca pela hora de publicar:
+     republicar item antigo nao rouba o lugar do mais recente.
+     Data impossivel ou item sem titulo nao entra. */
+  function ordenarPorData(lista, dataFn) {
+    var validas = (Array.isArray(lista) ? lista : []).filter(function (e) {
+      return e && String(e.titulo || "").trim() && dataFn(e);
+    });
+    validas.sort(function (a, b) {
+      var da = dataFn(a), db = dataFn(b);
+      if (da !== db) return db < da ? -1 : 1;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    });
+    return validas;
+  }
+
+  /* Arquivo mistura tipos: ordena todos pela data do item;
+     item sem data no slug vai para o fim, pela hora de publicar. */
+  function ordenarArquivo(lista) {
+    var itens = (Array.isArray(lista) ? lista : []).filter(function (e) {
+      return e && e.slug && String(e.titulo || "").trim();
+    });
+    itens.sort(function (a, b) {
+      var da = dataDoItem(a) || "", db = dataDoItem(b) || "";
+      if (da !== db) return db < da ? -1 : 1;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    });
+    return itens;
+  }
 
   function escolherMaisRecente(lista) {
     var validas = (Array.isArray(lista) ? lista : []).filter(function (e) {
@@ -30,15 +66,12 @@
   }
 
   function escolherPorDataDoSlug(lista, dataFn) {
-    var validas = (Array.isArray(lista) ? lista : []).filter(function (e) {
-      return e && String(e.titulo || "").trim() && dataFn(e);
-    });
-    validas.sort(function (a, b) {
-      var da = dataFn(a), db = dataFn(b);
-      if (da !== db) return db < da ? -1 : 1;
-      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
-    });
-    return validas[0] || null;
+    return ordenarPorData(lista, dataFn)[0] || null;
+  }
+
+  /* Jornais recentes depois do mais recente (cartoes da capa). */
+  function jornaisRecentes(lista, quantidade) {
+    return ordenarPorData(lista, dataDoJornal).slice(1, 1 + (quantidade || 2));
   }
 
   function escolherMidiaMaisRecente(lista) {
@@ -124,6 +157,11 @@
     dataDoJornal: dataDoJornal,
     dataDaMidia: dataDaMidia,
     dataDoCuidado: dataDoCuidado,
+    dataDaHistoria: dataDaHistoria,
+    dataDoItem: dataDoItem,
+    ordenarPorData: ordenarPorData,
+    ordenarArquivo: ordenarArquivo,
+    jornaisRecentes: jornaisRecentes,
     escolherMaisRecente: escolherMaisRecente,
     escolherMidiaMaisRecente: escolherMidiaMaisRecente,
     escolherCuidadoMaisRecente: escolherCuidadoMaisRecente,

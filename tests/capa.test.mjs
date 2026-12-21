@@ -95,3 +95,80 @@ assert.ok(arquivoHtml.includes("/api/edicoes?tipo=cuidado"));
 assert.ok(arquivoHtml.includes("Fique atento"));
 
 console.log("capa.test: Fique atento 21/12 vence 07/12, sem alerta velho na capa e arquivo inclui cuidado-");
+
+// Regra única para TODOS os campos (21/12/2026): jornal, Tá na mídia,
+// Fique atento e arquivo escolhem pela data do item; republicar antigo
+// depois não rouba o lugar; data impossível não entra.
+for (const [prefixo, escolher, dataFn] of [
+  ["jornal", capa.escolherMaisRecente, capa.dataDoJornal],
+  ["midia", capa.escolherMidiaMaisRecente, capa.dataDaMidia],
+  ["cuidado", capa.escolherCuidadoMaisRecente, capa.dataDoCuidado]
+]) {
+  const lista = [
+    { slug: `${prefixo}-2026-12-07-velho`, titulo: "Velho republicado", resumo: "x", published_at: "2026-12-21T15:00:00Z" },
+    { slug: `${prefixo}-2026-12-21-novo`, titulo: "Novo de 21/12", resumo: "x", published_at: "2026-12-21T11:00:00Z" },
+    { slug: `${prefixo}-2026-02-31-impossivel`, titulo: "Data impossível", resumo: "x", published_at: "2026-12-21T16:00:00Z" }
+  ];
+  assert.equal(escolher(lista).slug, `${prefixo}-2026-12-21-novo`, prefixo);
+  assert.equal(dataFn(escolher(lista)), "2026-12-21", prefixo);
+  assert.deepEqual(
+    capa.ordenarPorData(lista, dataFn).map(e => e.slug),
+    [`${prefixo}-2026-12-21-novo`, `${prefixo}-2026-12-07-velho`],
+    prefixo
+  );
+}
+
+// Cartões recentes da capa: 2º e 3º jornais, sem repetir a manchete.
+assert.deepEqual(
+  capa.jornaisRecentes([
+    { slug: "jornal-2026-12-18", titulo: "Sexta", resumo: "x" },
+    { slug: "jornal-2026-12-21", titulo: "Segunda", resumo: "x" },
+    { slug: "jornal-2026-12-19", titulo: "Sábado", resumo: "x", published_at: "2026-12-21T15:00:00Z" }
+  ], 2).map(e => e.slug),
+  ["jornal-2026-12-19", "jornal-2026-12-18"]
+);
+
+// Arquivo mistura tipos e ordena pela data do item; sem data vai ao fim.
+assert.deepEqual(
+  capa.ordenarArquivo([
+    { slug: "edicao-teste", titulo: "Teste", published_at: "2026-12-21T15:00:00Z" },
+    { slug: "midia-2026-12-15-ferrari", titulo: "Ferrari" },
+    { slug: "cuidado-2026-12-21-inss", titulo: "INSS", published_at: "2026-12-21T12:00:00Z" },
+    { slug: "midia-2026-12-21-dinheiro", titulo: "Dinheiro", published_at: "2026-12-21T10:00:00Z" },
+    { slug: "cuidado-2026-12-07-encomenda", titulo: "Encomenda", published_at: "2026-12-21T16:00:00Z" }
+  ]).map(e => e.slug),
+  ["cuidado-2026-12-21-inss", "midia-2026-12-21-dinheiro", "midia-2026-12-15-ferrari", "cuidado-2026-12-07-encomenda", "edicao-teste"]
+);
+
+// Superfícies sem item velho escrito de reserva e ligadas à regra única.
+const ler = nome => readFileSync(new URL("../" + nome, import.meta.url), "utf8");
+const index2 = ler("index.html");
+for (const velho of ["13/12/2026", "12/12/2026", "Jangada de botijões", "Só finais 1 e 2 do BPC", "resumo de hoje"]) {
+  assert.ok(!index2.includes(velho), "index sem " + velho);
+}
+for (const gancho of ["data-recente-titulo", "data-capa-fique", "data-letreiro-fique", "jornaisRecentes"]) {
+  assert.ok(index2.includes(gancho), "index com " + gancho);
+}
+const midiaHtml = ler("ta-na-midia.html");
+assert.ok(!midiaHtml.includes("Havan vai tirar"), "OG do Tá na mídia sem Havan velha");
+assert.ok(midiaHtml.includes("Arquivo do Tá na mídia"));
+assert.ok(midiaHtml.includes("ordenarPorData"));
+const noticiasHtml = ler("noticias.html");
+assert.ok(noticiasHtml.includes("ordenarPorData"));
+assert.ok(noticiasHtml.includes("Não consegui carregar o jornal mais recente"));
+const segurancaHtml = ler("seguranca.html");
+assert.ok(segurancaHtml.includes("ordenarPorData"));
+assert.ok(segurancaHtml.includes("Não consegui carregar o alerta mais recente"));
+for (const pagina of ["bolso.html", "saude.html", "direitos.html", "brasil-mundo.html", "casa-familia.html"]) {
+  const html = ler(pagina);
+  assert.ok(html.includes("data-jornal-recente"), pagina + " com jornal recente");
+  assert.ok(!html.includes("entram aqui toda semana"), pagina + " sem promessa velha");
+}
+const portalHtml = ler("portal.html");
+for (const gancho of ["data-recente-jornal", "data-recente-midia", "data-recente-fique"]) {
+  assert.ok(portalHtml.includes(gancho), "portal com " + gancho);
+}
+const apiJs = ler("api/edicoes.js");
+assert.ok(apiJs.includes('fique:"cuidado-"') && apiJs.includes('alerta:"cuidado-"'));
+
+console.log("capa.test: regra única em jornal, Tá na mídia, Fique atento, recentes, arquivo, editorias e portal");

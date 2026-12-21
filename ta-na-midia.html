@@ -1,12 +1,10 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tá na mídia? — Voz da Manhã</title><meta name="description" content="A notícia que todo mundo está comentando, explicada sem gritaria, com foto, fonte e botão Ouvir.">
-<meta property="og:title" content="Tá na mídia? A Havan vai tirar a loja de São Luís por causa da estátua?">
-<meta property="og:description" content="Na sua cidade, uma estátua gigante em frente a uma loja é ponto de referência ou poluição visual? Foto ilustrativa: Josue Marinho, CC BY, via Wikimedia Commons.">
-<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Barra_Velha_SC_Brasil_-_Havan_BR_101_-_panoramio_(1).jpg?width=1200">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tá na mídia? A Havan vai tirar a loja de São Luís por causa da estátua?">
-<meta name="twitter:description" content="Na sua cidade, uma estátua gigante em frente a uma loja é ponto de referência ou poluição visual?">
-<meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Barra_Velha_SC_Brasil_-_Havan_BR_101_-_panoramio_(1).jpg?width=1200">
+<meta property="og:title" content="Tá na mídia? — Voz da Manhã">
+<meta property="og:description" content="A notícia que todo mundo está comentando, explicada sem gritaria, com foto, fonte e botão Ouvir.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tá na mídia? — Voz da Manhã">
+<meta name="twitter:description" content="A notícia que todo mundo está comentando, explicada sem gritaria, com foto, fonte e botão Ouvir.">
 <style>/* Nada cortado nas bordas em nenhum celular */*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}img,video,iframe{max-width:100%;height:auto}input,select,textarea,button{max-width:100%}a,p,li,h1,h2,h3{overflow-wrap:break-word}
 body{margin:0;background:#fdf3e7;font-family:Georgia,serif;color:#1d1a16;font-size:21px;line-height:1.65}
 .topo{background:#12264a;color:#f5b26b;font-family:Arial,sans-serif;letter-spacing:3px;font-size:13px;padding:22px}
@@ -21,7 +19,8 @@ figure{margin:0 0 18px}figure img{width:100%;border-radius:14px;display:block}fi
 <p class="nav"><a href="/">Início</a> · <a href="/noticias.html">Jornal</a> · <a href="/historias.html">Histórias</a> · <a href="/seguranca.html">Fique atento</a></p>
 <h1>Tá na mídia?</h1>
 <p>A notícia que todo mundo está comentando, explicada sem gritaria: fato conferido, foto com crédito, fonte com link e uma pergunta para conversar em família.</p>
-<div id="midia-dinamica"></div>
+<div id="midia-dinamica"><p>Buscando a notícia mais recente…</p></div>
+<h2>Arquivo do Tá na mídia</h2>
 <article class="cartao" id="ferrari-f80">
 <p class="dia">TÁ NA MÍDIA? · 15/12/2026</p>
 <h2>A Ferrari mais rara do Brasil apareceu em Porto Alegre e todo mundo quis opinar</h2>
@@ -41,9 +40,11 @@ figure{margin:0 0 18px}figure img{width:100%;border-radius:14px;display:block}fi
 <p class="gatilho"><strong>Da próxima vez que só vir a manchete, lembra: aqui tem o fato inteiro.</strong></p>
 <a class="botao" href="https://wa.me/?text=A%20Ferrari%20mais%20rara%20do%20Brasil%20apareceu%20em%20Porto%20Alegre.%20Voc%C3%AA%20tiraria%20foto%20ou%20pensaria%20nos%20buracos%20da%20rua%3F%0A%0Ahttps%3A%2F%2Fvozdamanha.com.br%2Fta-na-midia.html" target="_blank" rel="noopener">Mandar para quem gosta de carro</a>
 </article>
+<div id="midia-antiga"></div>
 <p><a href="/noticias.html">Jornal do dia</a> · <a href="/historias.html">Quem se reinventou</a> · <a href="/">Página inicial</a></p>
 <p style="text-align:center;max-width:42rem;margin:2rem auto 0;padding:0 1rem;overflow-wrap:break-word"><strong>Siga nas redes sociais:</strong> <a href="https://instagram.com/vozda_manha" target="_blank" rel="noopener">Instagram @vozda_manha</a></p>
-</main><script>
+</main><script src="/capa-logic.js"></script>
+<script>
 function ouvirMidia(b){speechSynthesis.cancel();const t=b.closest('article,section,div').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
 function parar(){speechSynthesis.cancel();}
 function blocoMandarManchete(titulo){
@@ -55,18 +56,34 @@ function blocoMandarManchete(titulo){
   const g=document.createElement("p");g.className="gatilho";const gs=document.createElement("strong");gs.textContent=gatilho;g.appendChild(gs);
   d.appendChild(g);d.appendChild(p);d.appendChild(a);return d;
 }
-fetch("/api/edicoes?tipo=midia",{cache:"no-store",headers:{"Accept":"application/json"}}).then(r=>{if(!r.ok)throw new Error("api");return r.json();}).then(d=>{
-  const alvo=document.getElementById("midia-dinamica"); if(!alvo||!d.edicoes||!d.edicoes.length) return;
-  const titulosEstaticos=new Set(["A Ferrari mais rara do Brasil apareceu em Porto Alegre e todo mundo quis opinar"]);
-  const dataMidia=e=>{const m=String((e&&e.slug)||"").match(/^midia-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);return m?m[1]+"-"+m[2]+"-"+m[3]:"";};
-  const novas=d.edicoes.filter(e=>!titulosEstaticos.has(e.titulo)).sort((a,b)=>{
-    const da=dataMidia(a),db=dataMidia(b);
-    if(da!==db)return db.localeCompare(da);
-    return String(b.published_at||"").localeCompare(String(a.published_at||""));
+var midiaTentativas=0;
+function buscarMidia(){
+  midiaTentativas++;
+  fetch("/api/edicoes?tipo=midia",{cache:"no-store",headers:{"Accept":"application/json"}})
+  .then(function(r){if(!r.ok)throw new Error("api");return r.json();})
+  .then(function(d){
+    if(!d||d.ok!==true)throw new Error("api");
+    var alvo=document.getElementById("midia-dinamica");
+    var antiga=document.getElementById("midia-antiga");
+    if(!alvo) return;
+    var titulosEstaticos=new Set(["A Ferrari mais rara do Brasil apareceu em Porto Alegre e todo mundo quis opinar"]);
+    var ordenadas=window.VozCapa.ordenarPorData((d.edicoes||[]).filter(function(e){return !titulosEstaticos.has(e.titulo);}),window.VozCapa.dataDaMidia);
+    var novas=ordenadas.filter(function(e){return window.VozCapa.dataDaMidia(e)>"2026-12-15";});
+    var velhas=ordenadas.filter(function(e){return window.VozCapa.dataDaMidia(e)<="2026-12-15";});
+    function montar(lista,destino){
+      if(!destino)return;
+      destino.innerHTML=lista.map(function(e){return '<article class="cartao">'+(e.corpo||"")+'</article>';}).join("");
+      destino.querySelectorAll("article.cartao").forEach(function(art,i){
+        if(!art.querySelector(":scope > .mandar-mae"))art.appendChild(blocoMandarManchete(lista[i]&&lista[i].titulo));
+      });
+    }
+    montar(novas,alvo); montar(velhas,antiga);
+  })
+  .catch(function(){
+    if(midiaTentativas<3){setTimeout(buscarMidia,700*midiaTentativas);return;}
+    var alvo=document.getElementById("midia-dinamica");
+    if(alvo)alvo.innerHTML='<article class="cartao"><h2>Não consegui carregar a notícia mais recente agora</h2><p>Atualize a página para tentar de novo. Abaixo fica o arquivo, com a data em cada notícia.</p></article>';
   });
-  alvo.innerHTML=novas.map(e=>'<article class="cartao">'+(e.corpo||"")+'</article>').join("");
-  alvo.querySelectorAll("article.cartao").forEach(function(art,i){
-    if(!art.querySelector(":scope > .mandar-mae"))art.appendChild(blocoMandarManchete(novas[i]&&novas[i].titulo));
-  });
-}).catch(()=>{});
+}
+buscarMidia();
 </script></body></html>

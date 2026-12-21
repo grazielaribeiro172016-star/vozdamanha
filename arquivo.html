@@ -4,11 +4,9 @@ main{max-width:760px;margin:0 auto;padding:34px 22px 70px}h1{color:#12264a;font-
 .cartao{background:#fff;border:1px solid #e3dacb;border-radius:14px;padding:20px;margin:16px 0}.cartao h2{margin:4px 0 8px;font-size:24px;line-height:1.3}.cartao p{margin:0 0 8px}.topo{background:#12264a;color:#f5b26b;font-family:Arial,sans-serif;letter-spacing:3px;font-size:13px;padding:22px;border-radius:0 0 16px 16px}</style></head>
 <body><div class="topo">VOZ DA MANHÃ</div><main><h1>Arquivo de edições</h1><p>As edições publicadas ficam guardadas aqui, para ouvir ou ler com letra grande quando quiser. Tá na mídia e Fique atento, do mais recente para o mais antigo. O jornal de cada dia fica no arquivo do jornal.</p><p><a href="/">Voltar para a página inicial</a></p><div id="lista"><p>Carregando edições publicadas…</p></div><p style="text-align:center;max-width:42rem;margin:2rem auto 0;padding:0 1rem;overflow-wrap:break-word"><strong>Siga nas redes sociais:</strong> <a href="https://instagram.com/vozda_manha" target="_blank" rel="noopener">Instagram @vozda_manha</a></p>
 </main>
+<script src="/capa-logic.js"></script>
 <script>
-function dataDoSlug(slug){
-  var m=String(slug||"").match(/^(?:jornal|midia|cuidado|historia)-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
-  return m?m[1]+"-"+m[2]+"-"+m[3]:"";
-}
+function dataDoSlug(slug){return window.VozCapa.dataDoItem({slug:slug})||"";}
 function rotuloTipo(slug){
   if(/^cuidado-/.test(slug))return "Fique atento";
   if(/^midia-/.test(slug))return "Tá na mídia";
@@ -16,10 +14,15 @@ function rotuloTipo(slug){
   if(/^historia-/.test(slug))return "História";
   return "Edição";
 }
-function buscar(url){
+function buscar(url,tentativa){
+  tentativa=tentativa||1;
   return fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}})
     .then(function(r){if(!r.ok)throw new Error("api");return r.json();})
-    .then(function(d){return (d&&d.edicoes)||[];});
+    .then(function(d){if(!d||d.ok!==true)throw new Error("api");return d.edicoes||[];})
+    .catch(function(err){
+      if(tentativa<3)return new Promise(function(res){setTimeout(res,700*tentativa);}).then(function(){return buscar(url,tentativa+1);});
+      throw err;
+    });
 }
 /* A lista geral tem limite; buscar o Fique atento à parte garante que
    nenhum alerta fique fora do arquivo por causa desse limite. */
@@ -28,11 +31,7 @@ Promise.all([buscar("/api/edicoes"),buscar("/api/edicoes?tipo=cuidado")]).then(f
   listas.forEach(function(lista){lista.forEach(function(e){if(e&&e.slug)porSlug[e.slug]=e;});});
   var edicoes=Object.keys(porSlug).map(function(k){return porSlug[k];})
     .filter(function(e){return !/^(jornal|historia)-/.test(e.slug);});
-  edicoes.sort(function(a,b){
-    var da=dataDoSlug(a.slug),db=dataDoSlug(b.slug);
-    if(da!==db)return db<da?-1:1;
-    return String(b.published_at||"").localeCompare(String(a.published_at||""));
-  });
+  edicoes=window.VozCapa.ordenarArquivo(edicoes);
   var l=document.getElementById("lista");
   if(!edicoes.length){l.innerHTML="<p>Nenhuma edição publicada ainda.</p>";return;}
   l.innerHTML="";

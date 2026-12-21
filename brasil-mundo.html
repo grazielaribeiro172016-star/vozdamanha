@@ -8,12 +8,53 @@ button{background:#e86a17;color:#fff;border:0;border-radius:10px;padding:14px 20
 .dia{font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;color:#c75b0a;font-weight:700}
 </style></head><body><div class="topo">VOZ DA MANHÃ</div><main><p class="dia">SEXTA-FEIRA</p><h1>Brasil e mundo sem gritaria</h1><p>O fato do dia e o que muda para você.</p>
 <button onclick="ouvir()">▶ Ouvir esta página</button><button onclick="parar()">Parar</button>
+<div class="cartao" data-jornal-recente><p class="dia">JORNAL MAIS RECENTE</p><h2 data-recente-titulo>Buscando o jornal mais recente…</h2><p data-recente-resumo>Um instante.</p><p data-recente-acoes><a href="/noticias.html">Abrir o jornal</a></p></div>
 <div class="cartao"><h2>Notícia boa é a que responde: o que muda na minha vida?</h2><p>Toda sexta, a gente resume o fato mais importante da semana em linguagem simples: o que aconteceu, por que importa e o que muda para quem é aposentado, usa o SUS e faz mercado.</p><p>Sem torcida partidária, sem apelido e sem medo fabricado. Fato com fonte, para você formar sua opinião com calma.</p><p>Se nada mudar na sua vida, a gente diz isso também. Respeitar seu tempo faz parte da notícia.</p>
 <p>Fonte: <a href="https://www.gov.br">https://www.gov.br</a></p></div>
-<p>As matérias novas desta editoria entram aqui toda semana, e as antigas ficam no arquivo para ouvir quando quiser.</p>
+<p>O jornal mais recente fica no cartão acima. As edições antigas ficam no arquivo, com a data em cada dia.</p>
 <p><a href="/portal.html">Todas as editorias</a> · <a href="/">Página inicial</a> · <a href="/arquivo.html">Arquivo de edições</a></p>
 <p style="text-align:center;max-width:42rem;margin:2rem auto 0;padding:0 1rem;overflow-wrap:break-word"><strong>Siga nas redes sociais:</strong> <a href="https://instagram.com/vozda_manha" target="_blank" rel="noopener">Instagram @vozda_manha</a></p>
 </main><script>
 function ouvir(){speechSynthesis.cancel();const t=document.querySelector('main').innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
 function parar(){speechSynthesis.cancel();}
-</script></body></html>
+</script><script src="/capa-logic.js"></script>
+<script>
+(function(){
+  var tentativas=0;
+  function falhou(){
+    var t=document.querySelector("[data-recente-titulo]"),r=document.querySelector("[data-recente-resumo]");
+    if(t)t.textContent="Não consegui carregar o jornal mais recente agora";
+    if(r)r.textContent="Toque em Abrir o jornal para ver as edições publicadas, com a data em cada dia.";
+  }
+  function buscar(){
+    tentativas++;
+    fetch("/api/edicoes?tipo=jornal",{cache:"no-store",headers:{"Accept":"application/json"}})
+    .then(function(r){if(!r.ok)throw new Error("api");return r.json();})
+    .then(function(d){
+      if(!d||d.ok!==true)throw new Error("api");
+      var e=window.VozCapa.escolherMaisRecente(d.edicoes||[]);
+      if(!e)throw new Error("vazia");
+      var iso=window.VozCapa.dataDoJornal(e);
+      var hojeIso=window.VozCapa.hojeSaoPaulo(new Date());
+      var titulo=window.VozCapa.textoDaCapa(String(e.titulo||"").trim(),iso,hojeIso);
+      var resumo=window.VozCapa.textoDaCapa(String(e.resumo||"").trim(),iso,hojeIso);
+      var dia=document.querySelector("[data-jornal-recente] .dia");
+      if(dia)dia.textContent=(iso===hojeIso?"JORNAL DE HOJE":"JORNAL MAIS RECENTE")+" · "+iso.split("-").reverse().join("/");
+      document.querySelector("[data-recente-titulo]").textContent=titulo;
+      document.querySelector("[data-recente-resumo]").textContent=resumo;
+      var acoes=document.querySelector("[data-recente-acoes]");
+      acoes.innerHTML="";
+      var ouvir=document.createElement("button");ouvir.type="button";ouvir.textContent="▶ Ouvir a manchete";
+      ouvir.addEventListener("click",function(){speechSynthesis.cancel();var f=new SpeechSynthesisUtterance(titulo+". "+resumo);f.lang="pt-BR";f.rate=.95;speechSynthesis.speak(f);});
+      var abrir=document.createElement("a");abrir.href="/noticias.html#jornal-"+iso;abrir.textContent="Abrir o jornal";
+      var mandar=document.createElement("a");mandar.target="_blank";mandar.rel="noopener";mandar.textContent="Mandar no WhatsApp";
+      mandar.href="https://wa.me/?text="+encodeURIComponent("Mãe, vi esta notícia no Voz da Manhã e lembrei de você.\n\n"+titulo+"\n\nDá para ouvir apertando o play: https://www.vozdamanha.com.br/noticias.html#jornal-"+iso);
+      acoes.appendChild(ouvir);acoes.appendChild(document.createTextNode(" "));
+      acoes.appendChild(abrir);acoes.appendChild(document.createTextNode(" · "));acoes.appendChild(mandar);
+    })
+    .catch(function(){if(tentativas<3)setTimeout(buscar,700*tentativas);else falhou();});
+  }
+  buscar();
+})();
+</script>
+</body></html>
