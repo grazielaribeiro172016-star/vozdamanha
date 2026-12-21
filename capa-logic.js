@@ -44,11 +44,65 @@
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
+  function rotuloCurto(iso) {
+    var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return "na data do jornal";
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+    var semana = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" }).format(d);
+    var mes = new Intl.DateTimeFormat("pt-BR", { month: "long", timeZone: "UTC" }).format(d);
+    return semana + ", " + (+m[3]) + " de " + mes;
+  }
+
+  function isoSomandoDias(iso, dias) {
+    var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return iso;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + dias, 12));
+    return d.toISOString().slice(0, 10);
+  }
+
+  function comMaiuscula(texto, original) {
+    return /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(original)
+      ? texto.charAt(0).toUpperCase() + texto.slice(1)
+      : texto;
+  }
+
+  /* Na capa, "hoje" so vale se a edicao for mesmo de hoje em Sao Paulo.
+     Jornal publicado nao muda; so a vitrine troca o relativo pela data. */
+  function textoDaCapa(texto, isoEdicao, hojeIso) {
+    var t = String(texto || "");
+    if (!isoEdicao || isoEdicao === hojeIso) return t;
+    var rotulo = rotuloCurto(isoEdicao);
+    var artigo = /^(sábado|domingo)/.test(rotulo) ? "no " : "na ";
+    var semana = "(?:segunda|terça|quarta|quinta|sexta|sábado|domingo)(?:-feira)?";
+    t = t.replace(new RegExp("\\bhoje\\s*,\\s*" + semana + "\\b", "gi"), function (m) {
+      return comMaiuscula(rotulo, m);
+    });
+    t = t.replace(new RegExp("\\b" + semana + "\\s*,\\s*hoje\\b", "gi"), function (m) {
+      return comMaiuscula(rotulo, m);
+    });
+    t = t.replace(new RegExp("\\bnest[ea]\\s+(" + semana + ")\\b", "gi"), function (m) {
+      return comMaiuscula(artigo + rotulo, m);
+    });
+    t = t.replace(/\bhoje(?=\s*(?:[.!?:;,]|$))/gi, function (m) {
+      return comMaiuscula(artigo + rotulo, m);
+    });
+    t = t.replace(/\bhoje\b/gi, function (m) { return comMaiuscula(rotulo, m); });
+    t = t.replace(/\bamanhã\b/gi, function (m) {
+      return comMaiuscula(rotuloCurto(isoSomandoDias(isoEdicao, 1)), m);
+    });
+    t = t.replace(/\bontem\b/gi, function (m) {
+      return comMaiuscula(rotuloCurto(isoSomandoDias(isoEdicao, -1)), m);
+    });
+    return t;
+  }
+
   var api = {
     dataDoJornal: dataDoJornal,
     escolherMaisRecente: escolherMaisRecente,
     hojeSaoPaulo: hojeSaoPaulo,
-    rotuloData: rotuloData
+    rotuloData: rotuloData,
+    rotuloCurto: rotuloCurto,
+    textoDaCapa: textoDaCapa
   };
   global.VozCapa = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

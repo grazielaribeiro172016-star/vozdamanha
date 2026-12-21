@@ -33,4 +33,27 @@ assert.equal(capa.escolherMaisRecente([
 assert.equal(capa.hojeSaoPaulo(new Date("2026-12-21T01:30:00Z")), "2026-12-20");
 assert.equal(capa.hojeSaoPaulo(new Date("2026-12-21T03:30:00Z")), "2026-12-21");
 
-console.log("capa.test: ok — 19/12 vence a reserva de 14/12, data e manchete juntas");
+// Regressão 20/12/2026: edição de sábado na capa de domingo não diz "hoje".
+assert.equal(
+  capa.textoDaCapa("Natal na Praça do Imigrante hoje: coro, cortejo e Um Sonho de Natal", "2026-12-19", "2026-12-20"),
+  "Natal na Praça do Imigrante no sábado, 19 de dezembro: coro, cortejo e Um Sonho de Natal"
+);
+assert.equal(
+  capa.textoDaCapa("Para compartilhar com a família: Manda para sua mãe: hoje, sábado, tem Natal na Praça do Imigrante.", "2026-12-19", "2026-12-20"),
+  "Para compartilhar com a família: Manda para sua mãe: sábado, 19 de dezembro, tem Natal na Praça do Imigrante."
+);
+assert.equal(
+  capa.textoDaCapa("Tem consulta hoje? Ligue antes de sair de casa", "2026-12-18", "2026-12-20"),
+  "Tem consulta na sexta-feira, 18 de dezembro? Ligue antes de sair de casa"
+);
+assert.equal(
+  capa.textoDaCapa("Greve de médicos nesta sexta: urgência aberta", "2026-12-18", "2026-12-20"),
+  "Greve de médicos na sexta-feira, 18 de dezembro: urgência aberta"
+);
+// No próprio dia, o texto da edição fica como foi publicado.
+assert.equal(
+  capa.textoDaCapa("Natal na Praça do Imigrante hoje: coro às 19h30", "2026-12-19", "2026-12-19"),
+  "Natal na Praça do Imigrante hoje: coro às 19h30"
+);
+
+console.log("capa.test: ok — 19/12 vence 14/12 e, fora do dia, a capa troca \"hoje\" pela data");

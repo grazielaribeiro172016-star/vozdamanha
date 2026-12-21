@@ -349,7 +349,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 </head>
 <body>
 
-<div class="letreiro" id="letreiro" aria-label="Manchetes de hoje">
+<div class="letreiro" id="letreiro" aria-label="Manchetes do jornal mais recente">
   <span class="letreiro-rotulo" aria-hidden="true">Jornal</span>
   <div class="letreiro-janela">
     <div class="letreiro-trilho">
@@ -923,7 +923,11 @@ function capaFalhou(){
   var tentar=document.getElementById("capa-tentar");if(tentar)tentar.hidden=false;
 }
 function aplicarCapa(e){
-  var titulo=String(e.titulo).trim(),resumo=String(e.resumo).trim();
+  var iso=window.VozCapa.dataDoJornal(e);
+  var hojeIso=window.VozCapa.hojeSaoPaulo(new Date());
+  var ehHoje=iso===hojeIso;
+  var titulo=window.VozCapa.textoDaCapa(String(e.titulo).trim(),iso,hojeIso);
+  var resumo=window.VozCapa.textoDaCapa(String(e.resumo).trim(),iso,hojeIso);
   if(!/[.!?]$/.test(resumo))resumo+=".";
   var art=document.getElementById("manchete");if(!art)return false;
   var h1=art.querySelector("h1"),h3=art.querySelector("h3"),lead=art.querySelector(".lead"),body=art.querySelector(".body p");
@@ -931,8 +935,6 @@ function aplicarCapa(e){
   if(h3)h3.textContent=titulo;
   if(lead)lead.textContent=resumo;
   if(body)body.textContent=titulo+". "+resumo;
-  var iso=window.VozCapa.dataDoJornal(e);
-  var ehHoje=iso===window.VozCapa.hojeSaoPaulo(new Date());
   var el=document.getElementById("data-hoje");
   if(el)el.textContent=window.VozCapa.rotuloData(iso);
   var selo=art.querySelector(".kicker .live");if(selo)selo.textContent=ehHoje?"Jornal de hoje":"Jornal mais recente";
@@ -949,7 +951,7 @@ function aplicarCapa(e){
     var comp=null,ps=doc.querySelectorAll("p");
     for(var i=0;i<ps.length;i++){if(/Para compartilhar/i.test(ps[i].textContent)){comp=ps[i];break;}}
     var compEl=document.getElementById("manchete-compartilhar");
-    if(compEl){if(comp){compEl.textContent=comp.textContent.trim();compEl.hidden=false;}else compEl.hidden=true;}
+    if(compEl){if(comp){compEl.textContent=window.VozCapa.textoDaCapa(comp.textContent.trim(),iso,hojeIso);compEl.hidden=false;}else compEl.hidden=true;}
     var fonteEl=document.getElementById("manchete-fonte"),link=doc.querySelector(".fonte a");
     if(fonteEl){
       fonteEl.hidden=false;
