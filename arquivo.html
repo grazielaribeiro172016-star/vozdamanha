@@ -24,14 +24,16 @@ function buscar(url,tentativa){
       throw err;
     });
 }
-/* A lista geral tem limite; buscar o Fique atento à parte garante que
-   nenhum alerta fique fora do arquivo por causa desse limite. */
-Promise.all([buscar("/api/edicoes"),buscar("/api/edicoes?tipo=cuidado")]).then(function(listas){
+/* A lista geral tem limite; buscar Tá na mídia e Fique atento à parte
+   garante que nenhum item fique fora do arquivo por causa desse limite.
+   A Ferrari de 15/12 é página estática (não está no banco), então entra
+   como item fixo do arquivo, na data dela. Edição do e-mail não entra:
+   duplica o jornal do dia com título variante. */
+var ESTATICOS=[{slug:"midia-2026-12-15-ferrari-f80",titulo:"A Ferrari mais rara do Brasil apareceu em Porto Alegre e todo mundo quis opinar",resumo:"Ferrari F80 azul flagrada em Porto Alegre, primeira do Brasil segundo o Exotics Brazil.",href:"/ta-na-midia.html#ferrari-f80"}];
+Promise.all([buscar("/api/edicoes"),buscar("/api/edicoes?tipo=midia"),buscar("/api/edicoes?tipo=cuidado")]).then(function(listas){
   var porSlug={};
   listas.forEach(function(lista){lista.forEach(function(e){if(e&&e.slug)porSlug[e.slug]=e;});});
-  var edicoes=Object.keys(porSlug).map(function(k){return porSlug[k];})
-    .filter(function(e){return !/^(jornal|historia)-/.test(e.slug);});
-  edicoes=window.VozCapa.ordenarArquivo(edicoes);
+  var edicoes=window.VozCapa.arquivoItens(Object.keys(porSlug).map(function(k){return porSlug[k];}),ESTATICOS);
   var l=document.getElementById("lista");
   if(!edicoes.length){l.innerHTML="<p>Nenhuma edição publicada ainda.</p>";return;}
   l.innerHTML="";
@@ -42,7 +44,7 @@ Promise.all([buscar("/api/edicoes"),buscar("/api/edicoes?tipo=cuidado")]).then(f
     meta.textContent=rotuloTipo(e.slug)+(iso?" · "+iso.split("-").reverse().join("/"):"");
     var h=document.createElement("h2");
     var a=document.createElement("a");
-    a.href="/edicao.html?e="+encodeURIComponent(e.slug);
+    a.href=e.href||("/edicao.html?e="+encodeURIComponent(e.slug));
     a.textContent=e.titulo||"Sem título";
     h.appendChild(a);
     var resumo=document.createElement("p");resumo.textContent=e.resumo||"";

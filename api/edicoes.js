@@ -1,6 +1,6 @@
 // Voz da Manhã — listar/ler edições publicadas
 function dataDoSlug(slug){
-  const m=String(slug||"").match(/^(?:jornal|midia|cuidado|historia)-(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
+  const m=String(slug||"").match(/^(?:(?:jornal|midia|cuidado|historia)-)?(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
   if(!m) return "";
   const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12));
   const valida=d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3];

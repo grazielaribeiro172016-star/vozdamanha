@@ -17,11 +17,19 @@
   function dataDaMidia(edicao) { return dataDoSlug(edicao, "midia"); }
   function dataDoCuidado(edicao) { return dataDoSlug(edicao, "cuidado"); }
   function dataDaHistoria(edicao) { return dataDoSlug(edicao, "historia"); }
+  /* Edicao do e-mail nasce com slug AAAA-MM-DD-titulo (sem prefixo). */
+  function dataDaEdicao(edicao) {
+    var m = String((edicao && edicao.slug) || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:$|-)/);
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+    return m[1] + "-" + m[2] + "-" + m[3];
+  }
 
   /* Data do item, seja qual for o tipo: jornal, midia, cuidado ou historia. */
   function dataDoItem(edicao) {
     return dataDoJornal(edicao) || dataDaMidia(edicao) ||
-      dataDoCuidado(edicao) || dataDaHistoria(edicao);
+      dataDoCuidado(edicao) || dataDaHistoria(edicao) || dataDaEdicao(edicao);
   }
 
   /* Ordena pela data do item (slug), nunca pela hora de publicar:
@@ -80,6 +88,44 @@
 
   function escolherCuidadoMaisRecente(lista) {
     return escolherPorDataDoSlug(lista, dataDoCuidado);
+  }
+
+  /* Noticias recentes da capa: o mais recente de cada campo (jornal,
+     Ta na midia, Fique atento), em ordem de data. Na mesma data, jornal
+     primeiro, depois Ta na midia, depois Fique atento. Sem inventar
+     jornal de dia nao publicado: entra so o que existe. */
+  function recentesCapa(jornais, midias, cuidados) {
+    var campos = [
+      { tipo: "jornal", rotulo: "Jornal", item: escolherMaisRecente(jornais), data: null },
+      { tipo: "midia", rotulo: "Tá na mídia?", item: escolherMidiaMaisRecente(midias), data: null },
+      { tipo: "cuidado", rotulo: "Fique atento", item: escolherCuidadoMaisRecente(cuidados), data: null }
+    ];
+    campos.forEach(function (c, i) {
+      c.prioridade = i;
+      c.data = c.item ? dataDoItem(c.item) : null;
+    });
+    return campos.filter(function (c) { return c.item && c.data; })
+      .sort(function (a, b) {
+        if (a.data !== b.data) return b.data < a.data ? -1 : 1;
+        return a.prioridade - b.prioridade;
+      });
+  }
+
+  /* Arquivo: Ta na midia e Fique atento em ordem de data, incluindo
+     item estatico que nao esta no banco (Ferrari 15/12). Jornal e
+     historia ficam nos arquivos proprios; edicao do e-mail (slug
+     AAAA-MM-DD-...) nao entra, porque duplica o jornal do dia com
+     titulo variante. */
+  function arquivoItens(lista, estaticos) {
+    var vistos = {}, itens = [];
+    (Array.isArray(lista) ? lista : []).concat(Array.isArray(estaticos) ? estaticos : [])
+      .forEach(function (e) {
+        if (!e || !e.slug || !String(e.titulo || "").trim()) return;
+        if (/^(jornal|historia)-/.test(e.slug) || dataDaEdicao(e)) return;
+        if (!dataDoItem(e) || vistos[e.slug]) return;
+        vistos[e.slug] = true; itens.push(e);
+      });
+    return ordenarArquivo(itens);
   }
 
   function hojeSaoPaulo(agora) {
@@ -158,6 +204,7 @@
     dataDaMidia: dataDaMidia,
     dataDoCuidado: dataDoCuidado,
     dataDaHistoria: dataDaHistoria,
+    dataDaEdicao: dataDaEdicao,
     dataDoItem: dataDoItem,
     ordenarPorData: ordenarPorData,
     ordenarArquivo: ordenarArquivo,
@@ -165,6 +212,8 @@
     escolherMaisRecente: escolherMaisRecente,
     escolherMidiaMaisRecente: escolherMidiaMaisRecente,
     escolherCuidadoMaisRecente: escolherCuidadoMaisRecente,
+    recentesCapa: recentesCapa,
+    arquivoItens: arquivoItens,
     hojeSaoPaulo: hojeSaoPaulo,
     rotuloData: rotuloData,
     rotuloCurto: rotuloCurto,

@@ -146,7 +146,7 @@ const index2 = ler("index.html");
 for (const velho of ["13/12/2026", "12/12/2026", "Jangada de botijões", "Só finais 1 e 2 do BPC", "resumo de hoje"]) {
   assert.ok(!index2.includes(velho), "index sem " + velho);
 }
-for (const gancho of ["data-recente-titulo", "data-capa-fique", "data-letreiro-fique", "jornaisRecentes"]) {
+for (const gancho of ["data-recente-titulo", "data-capa-fique", "data-letreiro-fique", "recentesCapa"]) {
   assert.ok(index2.includes(gancho), "index com " + gancho);
 }
 const midiaHtml = ler("ta-na-midia.html");
@@ -172,3 +172,71 @@ const apiJs = ler("api/edicoes.js");
 assert.ok(apiJs.includes('fique:"cuidado-"') && apiJs.includes('alerta:"cuidado-"'));
 
 console.log("capa.test: regra única em jornal, Tá na mídia, Fique atento, recentes, arquivo, editorias e portal");
+
+// Divergencias da conferencia de 21/12/2026 (segunda):
+// 1) Recentes da capa fora de ordem (19, 18, alerta 21) e sem a manchete
+//    nem o Ta na midia de hoje. Agora: mais recente de cada campo, em
+//    ordem de data; 20/12 nao publicado nao e inventado.
+const recentes = capa.recentesCapa(
+  [
+    { slug: "jornal-2026-12-19", titulo: "Sábado de Natal", resumo: "Sábado" },
+    { slug: "jornal-2026-12-21", titulo: "Antes de prometer o Natal, confira o final do benefício", resumo: "INSS" },
+    { slug: "jornal-2026-12-18", titulo: "Tem consulta", resumo: "Sexta" }
+  ],
+  [
+    { slug: "midia-2026-12-17-deltan", titulo: "Deltan" },
+    { slug: "midia-2026-12-21-dinheiro", titulo: "Dinheiro recebido à noite" }
+  ],
+  [{ slug: "cuidado-2026-12-21-inss", titulo: "Mensagem promete parcela extra do 13º do INSS" }]
+);
+assert.deepEqual(recentes.map(c => c.tipo), ["jornal", "midia", "cuidado"]);
+assert.deepEqual(recentes.map(c => c.data), ["2026-12-21", "2026-12-21", "2026-12-21"]);
+assert.equal(recentes[0].item.titulo, "Antes de prometer o Natal, confira o final do benefício");
+// Campo mais antigo nao passa na frente de campo mais novo.
+assert.deepEqual(
+  capa.recentesCapa(
+    [{ slug: "jornal-2026-12-19", titulo: "Sábado", resumo: "x" }],
+    [{ slug: "midia-2026-12-21-a", titulo: "Hoje" }],
+    [{ slug: "cuidado-2026-12-07-a", titulo: "Velho" }]
+  ).map(c => c.tipo),
+  ["midia", "jornal", "cuidado"]
+);
+
+// 2) Arquivo: edicao do e-mail de 21/12 (slug comeca pela data, titulo
+//    variante) caia no fim sem data e duplicava o jornal; Ferrari de
+//    15/12 (estatica) nao aparecia. Agora o e-mail fica fora, a Ferrari
+//    entra na data dela e tudo sai em ordem.
+assert.equal(capa.dataDoItem({ slug: "2026-12-21-confira-o-final" }), "2026-12-21");
+const arquivo = capa.arquivoItens(
+  [
+    { slug: "2026-12-21-confira-o-final-antes-de-prometer-o-natal", titulo: "Confira o final antes de prometer o Natal" },
+    { slug: "cuidado-2026-12-21-inss", titulo: "INSS" },
+    { slug: "midia-2026-12-21-dinheiro", titulo: "Dinheiro" },
+    { slug: "midia-2026-12-16-havan", titulo: "Havan" },
+    { slug: "jornal-2026-12-21", titulo: "Jornal" }
+  ],
+  [{ slug: "midia-2026-12-15-ferrari-f80", titulo: "A Ferrari mais rara do Brasil", href: "/ta-na-midia.html#ferrari-f80" }]
+);
+assert.deepEqual(arquivo.map(e => e.slug), [
+  "cuidado-2026-12-21-inss",
+  "midia-2026-12-21-dinheiro",
+  "midia-2026-12-16-havan",
+  "midia-2026-12-15-ferrari-f80"
+]);
+
+// 3) Seguranca numa segunda nao anuncia QUARTA-FEIRA solto, e o rotulo
+//    FIQUE ATENTO nao duplica (corpo ja traz o rotulo).
+const segHtml = ler("seguranca.html");
+assert.ok(!segHtml.includes('<p class="dia">QUARTA-FEIRA</p>'));
+assert.ok(segHtml.includes("PARA NÃO CAIR EM GOLPE"));
+assert.ok(segHtml.includes('replace(/^\\s*<p class="dia">FIQUE ATENTO'));
+const edicaoHtml = ler("edicao.html");
+assert.ok(edicaoHtml.includes('replace(/^\\s*<p class="dia">'));
+const arqHtml = ler("arquivo.html");
+assert.ok(arqHtml.includes("arquivoItens"));
+assert.ok(arqHtml.includes("ferrari-f80"));
+assert.ok(arqHtml.includes("/api/edicoes?tipo=midia"));
+assert.ok(index2.includes("recentesCapa"));
+assert.ok(index2.includes("data-recente-cat"));
+
+console.log("capa.test: recentes em ordem com manchete e Ta de hoje, arquivo sem duplicar e-mail e com Ferrari, seguranca sem quarta solta nem rotulo duplicado");

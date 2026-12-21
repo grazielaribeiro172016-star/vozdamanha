@@ -44,7 +44,8 @@ function buscarEdicao(){
     var iso=window.VozCapa.dataDoItem(e);
     var tipo=/^cuidado-/.test(e.slug)?"Fique atento":/^midia-/.test(e.slug)?"Tá na mídia":/^jornal-/.test(e.slug)?"Jornal":"Edição";
     var meta=iso?'<p class="dia">'+tipo+" · "+iso.split("-").reverse().join("/")+"</p>":"";
-    document.getElementById("conteudo").innerHTML=meta+(e.corpo||"");
+    var corpo=String(e.corpo||"").replace(/^\s*<p class="dia">[^<]*<\/p>/i,"");
+    document.getElementById("conteudo").innerHTML=meta+corpo;
     document.title=e.titulo+" — Voz da Manhã";
     acrescentarMandarMae(document.getElementById("conteudo"),e.titulo,"https://www.vozdamanha.com.br/edicao.html?e="+encodeURIComponent(slug));
   })
