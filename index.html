@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Voz da Manhã</title>
+<title>Voz da Manhã — saiba antes de todo mundo, sem gritaria</title>
+<meta name="description" content="Brasil e mundo resumidos cedo, com o que ninguém te contou direito. Em 3 minutos, letra grande e botão Ouvir.">
+<link rel="canonical" href="https://www.vozdamanha.com.br/">
+<meta property="og:title" content="Voz da Manhã — saiba antes de todo mundo, sem gritaria">
+<meta property="og:description" content="Brasil em 5, Mundo em 3, fonte em cada nota, letra grande e botão Ouvir.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.vozdamanha.com.br/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@600;700;800&display=swap" rel="stylesheet">
@@ -345,6 +352,29 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
   .passos-chegada li{flex:1 1 100%;text-align:center}
   .proof{grid-template-columns:1fr}
 }
+/* Reconstrução 22/12/2026: promessa nova, engenharia preservada */
+.nova-capa{background:linear-gradient(180deg,var(--soft2),var(--bg));border-bottom:3px solid var(--navy);padding:2.2rem 0 1.6rem}
+.nova-capa .kicker-novo{font-family:var(--sans);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);font-size:.82rem;margin-bottom:.7rem}
+.nova-capa h1{max-width:12ch}
+.nova-capa .promessa{font-size:1.18rem;line-height:1.55;max-width:38rem;margin:1rem 0 1.2rem}
+.nova-acoes{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.nova-acoes .btn{min-height:3.2rem}
+.formato-dia{padding:2rem 0 .5rem}
+.frase-dia{background:var(--navy);color:var(--navy-ink);border-radius:1.2rem;padding:1.4rem;margin:1rem 0 1.4rem}
+.frase-dia h3{font-size:clamp(1.5rem,4vw,2.3rem);margin:.35rem 0 .6rem}
+.frase-dia a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.notas-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin:1rem 0 2rem}
+.nota-dia{background:var(--bg);border:2px solid var(--line);border-top:6px solid var(--amber-bg);border-radius:1rem;padding:1.15rem;box-shadow:0 .35rem 1.2rem rgba(18,38,74,.08)}
+.nota-dia h3{margin:.25rem 0 .65rem}
+.nota-dia .body p{margin:.55rem 0}
+.nota-dia .porque{background:var(--soft);border-radius:.7rem;padding:.75rem}
+.nota-dia .fonte{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+.nota-dia .btn{margin-top:.65rem;min-height:3rem}
+.ninguem-contou{background:var(--soft2);border:2px solid var(--amber-bg);border-radius:1.2rem;padding:1.4rem;margin:1.5rem 0}
+.pergunta-volta{border-left:8px solid var(--teal);background:var(--soft);border-radius:.8rem;padding:1.2rem;margin:1.5rem 0}
+.amanha-cedo{font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:1.2rem 0 2rem}
+@media(min-width:760px){.notas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nota-dia:last-child:nth-child(odd){grid-column:span 2}}
+@media(max-width:430px){.nova-capa{padding-top:1.4rem}.nova-acoes .btn{width:100%;justify-content:center}.frase-dia,.ninguem-contou{padding:1.05rem}}
 </style>
 </head>
 <body>
@@ -370,6 +400,8 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
     </div>
     <nav aria-label="Ir para">
       <a href="/noticias.html">Jornal</a>
+      <a href="/como-funciona.html">Como funciona</a>
+      <a href="/arquivo.html">Arquivo</a>
       <a href="/historias.html">Histórias</a>
       <a href="/trabalhe-com-a-gente.html">Trabalhe com a gente</a>
       <a class="cta" href="#assinar">Assinar grátis</a>
@@ -378,13 +410,27 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 </div>
 
 <main>
+<section class="nova-capa" aria-labelledby="promessa-voz"><div class="wrap">
+<p class="kicker-novo">Voz da Manhã · Terça, 22 de dezembro de 2026</p>
+<h1 id="promessa-voz">Saiba antes de todo mundo, sem gritaria.</h1>
+<p class="promessa">Brasil e mundo resumidos cedo, com o que ninguém te contou direito. Em 3 minutos, letra grande e botão Ouvir.</p>
+<div class="nova-acoes"><button type="button" class="btn" data-listen="resumo-dia"><span>Ouvir o resumo de hoje</span></button><a class="btn navy" href="#brasil-em-5">Ler Brasil em 5</a><a class="btn ghost" href="#assinar">Receber grátis</a></div>
+<article class="frase-dia" id="resumo-dia"><p class="eyebrow">A frase do dia</p><h3>Antes da festa, confira a data, a caderneta e a mensagem.</h3><p>Hoje, o cuidado é simples: saber quando o dinheiro cai, conferir a vacina e desconfiar de mensagem usando seus dados.</p><div class="body" hidden><p>Brasil em cinco.</p><p>INSS de dezembro começa hoje. O pagamento dos benefícios de dezembro começa nesta terça, 22, para quem recebe até um salário mínimo e tem benefício com final 1. Final 2 recebe na quarta, 23. Os demais pagamentos seguem até 8 de janeiro de 2027; acima de um salário mínimo, só entre 4 e 8 de janeiro. Por que importa: Só os finais 1 e 2, até um salário mínimo, recebem antes do Natal. Conferir o final evita espera e ida desnecessária ao banco. Fonte: INSS, 21/12/2026.</p><p>Reforma tributária começa em março, não em janeiro. O ministro Dias Toffoli, do STF, homologou o acordo que adia para 1º de março de 2027 o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo. Na noite de segunda, o ministro Flávio Dino levou o julgamento ao plenário físico, ainda sem data, mas o adiamento continua valendo. Por que importa: Em janeiro e fevereiro de 2027, continuam os impostos atuais. Não é promessa de preço menor no mercado: é a troca do sistema começando dois meses depois. Fonte: Reuters, 21/12/2026.</p><p>Chuva forte no Sul; pouca no Centro-Oeste. Entre 21 e 28 de dezembro, o INMET prevê de 100 a 200 milímetros no centro-sul do Rio Grande do Sul, podendo chegar a 300 milímetros em pontos isolados do sudeste gaúcho. No Centro-Oeste, a maior parte terá pouca chuva. Por que importa: Quem viaja para ver a família no Sul precisa acompanhar a previsão da cidade e da estrada. No Centro-Oeste, não vale esperar a mesma chuva para todos. Fonte: Agrolink, com dados do INMET, 21/12/2026.</p><p>Antes da festa, confira a caderneta. O Ministério da Saúde informou que, entre os idosos hospitalizados por covid-19 nas oito semanas analisadas, mais de 90% tinham recebido a última dose havia mais de um ano. Para quem tem 60 anos ou mais, a recomendação é uma dose a cada seis meses, gratuita no SUS. Por que importa: É uma conferência simples antes de reunir a família: prevenção, sem susto. Fonte: Ministério da Saúde, 18/12/2026.</p><p>ClickBus confirma exposição de dados. A ClickBus comunicou um ataque com acesso não autorizado a parte da base de clientes no Brasil, com exposição de nome, CPF, e-mail e dados parciais do cartão. Segundo a empresa, número completo do cartão, validade e código de segurança não foram afetados, e as passagens continuam válidas. Por que importa: Quem comprou passagem pode receber mensagem falsa usando nome ou CPF. Desconfie de pedidos de dados, pagamento ou código e use só o aplicativo ou o site oficial, digitado por você. Fonte: TudoCelular, relatando comunicado da empresa, 21/12/2026.</p><p>Mundo em três.</p><p>Europa envia quase 10 bilhões de euros à Ucrânia. A União Europeia anunciou nesta terça a transferência de quase 10 bilhões de euros à Ucrânia: 8,37 bilhões para defesa e 1,45 bilhão para apoio financeiro e funcionamento de serviços públicos. Por que importa: A guerra continua recebendo dinheiro europeu, mesmo na semana do Natal. É apoio anunciado, sem fim da guerra informado nesta nota. Fonte: Reuters, 22/12/2026.</p><p>Moscou confirma cessar-fogo de Natal. O porta-voz do Kremlin, Dmitry Peskov, afirmou nesta terça que Moscou confirma o cessar-fogo de Natal e Ano Novo com a Ucrânia. Ele disse que ataques recentes à ponte da Crimeia não mudam o acordo. Por que importa: É uma pausa anunciada para as festas, confirmada pelo lado russo nesta nota, sem datas nem condições detalhadas. Não é paz definitiva. Fonte: Reuters, 22/12/2026.</p><p>ONU pode ter chefe interina em janeiro. O Conselho de Segurança da ONU recomendou Catherine Pollard para comandar a organização de forma interina até o fim de fevereiro de 2027. O mandato de António Guterres termina em 31 de dezembro, e a Assembleia Geral ainda deve votar a indicação. Por que importa: A ONU entra em 2027 sem secretário-geral definitivo escolhido. A sucessão ainda depende de votação. Fonte: Reuters, 21/12/2026.</p></div></article>
+</div></section>
+<section class="formato-dia" id="brasil-em-5"><div class="wrap"><div class="sec-head"><p class="eyebrow">Terça, 22 de dezembro de 2026</p><h2>Brasil em 5</h2><p>Uma ideia por bloco. Fato, por que importa e fonte.</p></div><div class="notas-grid"><article class="nota-dia" id="nota-brasil-1"><p class="eyebrow">1 de 5</p><h3>INSS de dezembro começa hoje</h3><div class="body"><p>O pagamento dos benefícios de dezembro começa nesta terça, 22, para quem recebe até um salário mínimo e tem benefício com final 1. Final 2 recebe na quarta, 23. Os demais pagamentos seguem até 8 de janeiro de 2027; acima de um salário mínimo, só entre 4 e 8 de janeiro.</p><p class="porque"><strong>Por que importa:</strong> Só os finais 1 e 2, até um salário mínimo, recebem antes do Natal. Conferir o final evita espera e ida desnecessária ao banco.</p><p class="fonte">Fonte: <a href="https://www.gov.br/inss/pt-br/noticias/comeca-nesta-terca-22-o-pagamento-de-beneficios-referentes-ao-mes-de-dezembro" target="_blank" rel="noopener">INSS, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-1"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-2"><p class="eyebrow">2 de 5</p><h3>Reforma tributária começa em março, não em janeiro</h3><div class="body"><p>O ministro Dias Toffoli, do STF, homologou o acordo que adia para 1º de março de 2027 o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo. Na noite de segunda, o ministro Flávio Dino levou o julgamento ao plenário físico, ainda sem data, mas o adiamento continua valendo.</p><p class="porque"><strong>Por que importa:</strong> Em janeiro e fevereiro de 2027, continuam os impostos atuais. Não é promessa de preço menor no mercado: é a troca do sistema começando dois meses depois.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/pt/brasil/PANMAJQFRVMV5AND4TC3VDPD4A-2026-12-21/" target="_blank" rel="noopener">Reuters, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-2"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-3"><p class="eyebrow">3 de 5</p><h3>Chuva forte no Sul; pouca no Centro-Oeste</h3><div class="body"><p>Entre 21 e 28 de dezembro, o INMET prevê de 100 a 200 milímetros no centro-sul do Rio Grande do Sul, podendo chegar a 300 milímetros em pontos isolados do sudeste gaúcho. No Centro-Oeste, a maior parte terá pouca chuva.</p><p class="porque"><strong>Por que importa:</strong> Quem viaja para ver a família no Sul precisa acompanhar a previsão da cidade e da estrada. No Centro-Oeste, não vale esperar a mesma chuva para todos.</p><p class="fonte">Fonte: <a href="https://www.agrolink.com.br/noticias/inmet-divulga-previsao-para-semana-de-21-a-28-de-dezembro-de-2026_522672.html" target="_blank" rel="noopener">Agrolink, com dados do INMET, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-3"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-4"><p class="eyebrow">4 de 5</p><h3>Antes da festa, confira a caderneta</h3><div class="body"><p>O Ministério da Saúde informou que, entre os idosos hospitalizados por covid-19 nas oito semanas analisadas, mais de 90% tinham recebido a última dose havia mais de um ano. Para quem tem 60 anos ou mais, a recomendação é uma dose a cada seis meses, gratuita no SUS.</p><p class="porque"><strong>Por que importa:</strong> É uma conferência simples antes de reunir a família: prevenção, sem susto.</p><p class="fonte">Fonte: <a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/covid-19-ministerio-da-saude-reforca-importancia-da-vacinacao-de-criancas-e-idosos" target="_blank" rel="noopener">Ministério da Saúde, 18/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-4"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-5"><p class="eyebrow">5 de 5</p><h3>ClickBus confirma exposição de dados</h3><div class="body"><p>A ClickBus comunicou um ataque com acesso não autorizado a parte da base de clientes no Brasil, com exposição de nome, CPF, e-mail e dados parciais do cartão. Segundo a empresa, número completo do cartão, validade e código de segurança não foram afetados, e as passagens continuam válidas.</p><p class="porque"><strong>Por que importa:</strong> Quem comprou passagem pode receber mensagem falsa usando nome ou CPF. Desconfie de pedidos de dados, pagamento ou código e use só o aplicativo ou o site oficial, digitado por você.</p><p class="fonte">Fonte: <a href="https://www.tudocelular.com/seguranca/noticias/n270116/clickbus-confirma-ataque-cibernetico-dados-vazados.html" target="_blank" rel="noopener">TudoCelular, relatando comunicado da empresa, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-5"><span>Ouvir esta nota</span></button></article></div>
+<div class="sec-head"><p class="eyebrow">Enquanto você dormia</p><h2>Mundo em 3</h2><p>O que mudou, sem torcida e sem gritaria.</p></div><div class="notas-grid"><article class="nota-dia" id="nota-mundo-1"><p class="eyebrow">1 de 3</p><h3>Europa envia quase 10 bilhões de euros à Ucrânia</h3><div class="body"><p>A União Europeia anunciou nesta terça a transferência de quase 10 bilhões de euros à Ucrânia: 8,37 bilhões para defesa e 1,45 bilhão para apoio financeiro e funcionamento de serviços públicos.</p><p class="porque"><strong>Por que importa:</strong> A guerra continua recebendo dinheiro europeu, mesmo na semana do Natal. É apoio anunciado, sem fim da guerra informado nesta nota.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/world/eu-transfers-nearly-10-billion-ukraine-2026-12-22/" target="_blank" rel="noopener">Reuters, 22/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-mundo-1"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-mundo-2"><p class="eyebrow">2 de 3</p><h3>Moscou confirma cessar-fogo de Natal</h3><div class="body"><p>O porta-voz do Kremlin, Dmitry Peskov, afirmou nesta terça que Moscou confirma o cessar-fogo de Natal e Ano Novo com a Ucrânia. Ele disse que ataques recentes à ponte da Crimeia não mudam o acordo.</p><p class="porque"><strong>Por que importa:</strong> É uma pausa anunciada para as festas, confirmada pelo lado russo nesta nota, sem datas nem condições detalhadas. Não é paz definitiva.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/pt/mundo/KHPGBHB4BJKUJNKPKRT4X2CVIE-2026-12-22/" target="_blank" rel="noopener">Reuters, 22/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-mundo-2"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-mundo-3"><p class="eyebrow">3 de 3</p><h3>ONU pode ter chefe interina em janeiro</h3><div class="body"><p>O Conselho de Segurança da ONU recomendou Catherine Pollard para comandar a organização de forma interina até o fim de fevereiro de 2027. O mandato de António Guterres termina em 31 de dezembro, e a Assembleia Geral ainda deve votar a indicação.</p><p class="porque"><strong>Por que importa:</strong> A ONU entra em 2027 sem secretário-geral definitivo escolhido. A sucessão ainda depende de votação.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/world/china/un-security-council-recommends-insider-caretaker-leader-after-deadlock-2026-12-21/" target="_blank" rel="noopener">Reuters, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-mundo-3"><span>Ouvir esta nota</span></button></article></div>
+<article class="ninguem-contou" id="ninguem-contou"><p class="eyebrow">O que ninguém te contou</p><h2>O porém, sem esconder.</h2><div class="body"><p>O adiamento da reforma tributária não encerrou a discussão no STF: o caso foi ao plenário físico, sem data, embora março continue valendo por enquanto.</p><p>No INSS, “começa hoje” não quer dizer “todo mundo recebe antes do Natal”: antes da festa, só finais 1 e 2 até um salário mínimo.</p><p>E a chuva da semana não é igual no Sul e no Centro-Oeste: o Sul concentra os maiores volumes.</p></div><button type="button" class="btn" data-listen="ninguem-contou"><span>Ouvir o que ninguém te contou</span></button></article>
+<div class="pergunta-volta"><p class="eyebrow">Pergunta que volta</p><h2>Qual notícia de hoje você mandaria para sua mãe, seu pai ou quem você ama?</h2><p>Conte para a família do seu jeito. Amanhã a gente volta ao assunto que mais ajuda quem lê.</p></div>
+<p class="amanha-cedo">Amanhã cedo tem Voz da Manhã de novo: Brasil em 5, Mundo em 3 e o porém que ninguém te contou.</p>
+</div></section>
+
   <div class="front">
     <div class="wrap">
       <p class="boas-vindas"><b>Chegou agora? Sem pressa.</b> Ouça a manchete mais recente. Depois, se gostar, abra o jornal.</p>
       <article id="manchete">
         <p class="kicker"><span class="live">Jornal mais recente</span><span id="data-hoje">Buscando a data…</span><span>Novo Hamburgo, Vale do Sinos e região</span></p>
         <h3 hidden>Buscando o jornal mais recente</h3>
-        <h1>Buscando o jornal mais recente…</h1>
+        <h2 class="manchete-titulo">Buscando o jornal mais recente…</h2>
         <p class="lead">Um instante: estamos trazendo a manchete publicada mais recente.</p>
         <div class="body" hidden><p>Buscando o jornal mais recente.</p></div>
         <p class="fonte" id="manchete-compartilhar" hidden></p>
@@ -623,7 +669,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
     <p style="max-width:42rem;overflow-wrap:break-word">Gosta de uma pergunta que faz pensar? Conheça o <a href="https://www.ptcego.com.br/?origem=voz-da-manha-rodape">Ponto Cego</a>, a psicologia por trás das notícias, em 6 minutos. Cadastro separado, só se você quiser.</p>
     <nav aria-label="Rodapé">
       <a href="#hoje">Hoje</a>
-      <a href="#como">Como funciona</a>
+      <a href="/como-funciona.html">Como funciona</a>
       <a href="#assinar">Assinar grátis</a>
       <a href="#ajuda">Falar com uma pessoa</a>
       <a href="/trabalhe-com-a-gente.html">Trabalhe com a gente</a>
@@ -916,7 +962,7 @@ if(l){
 var capaTentativas=0;
 function capaFalhou(){
   var art=document.getElementById("manchete");if(!art)return;
-  var h1=art.querySelector("h1"),h3=art.querySelector("h3"),lead=art.querySelector(".lead");
+  var h1=art.querySelector("h1,h2.manchete-titulo"),h3=art.querySelector("h3"),lead=art.querySelector(".lead");
   if(h1)h1.textContent="Não consegui carregar a manchete agora";
   if(h3)h3.textContent="Não consegui carregar a manchete agora";
   if(lead)lead.textContent="O jornal continua aberto no botão abaixo. Toque em Tentar de novo ou abra o jornal mais recente.";
@@ -932,7 +978,7 @@ function aplicarCapa(e){
   var resumo=window.VozCapa.textoDaCapa(String(e.resumo).trim(),iso,hojeIso);
   if(!/[.!?]$/.test(resumo))resumo+=".";
   var art=document.getElementById("manchete");if(!art)return false;
-  var h1=art.querySelector("h1"),h3=art.querySelector("h3"),lead=art.querySelector(".lead"),body=art.querySelector(".body p");
+  var h1=art.querySelector("h1,h2.manchete-titulo"),h3=art.querySelector("h3"),lead=art.querySelector(".lead"),body=art.querySelector(".body p");
   if(h1)h1.textContent=titulo;
   if(h3)h3.textContent=titulo;
   if(lead)lead.textContent=resumo;
