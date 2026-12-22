@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const index=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const arquivo=readFileSync(new URL("../arquivo.html",import.meta.url),"utf8");
+const como=readFileSync(new URL("../como-funciona.html",import.meta.url),"utf8");
+assert.match(index,/Saiba antes de todo mundo, sem gritaria\./);
+assert.equal((index.match(/id="nota-brasil-/g)||[]).length,5);
+assert.equal((index.match(/id="nota-mundo-/g)||[]).length,3);
+for(const id of ["signup-form","f-name","f-email","player","manchete","manchete-ouvir","art-recente-1"]) assert.ok(index.includes(`id="${id}"`),id);
+for(const api of ["/api/subscribe","/api/edicoes?tipo=jornal","/api/edicoes?tipo=midia","/api/edicoes?tipo=cuidado"]) assert.ok(index.includes(api),api);
+assert.ok(index.includes("/capa-logic.js"));
+assert.ok(arquivo.includes('id="lista"')&&arquivo.includes("/api/edicoes"));
+assert.match(como,/Brasil em 5/); assert.match(como,/Mundo em 3/);
+console.log("reconstrucao ok");
