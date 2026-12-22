@@ -31,9 +31,32 @@ footer{border-top:3px solid #1d1a16;padding:28px 20px 42px;text-align:center;fon
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
 @media(min-width:760px){.grade{grid-template-columns:1fr 1fr}}
 @media(max-width:430px){body{font-size:20px}h1{font-size:36px}.cartao,.porta{padding:18px 16px}main{padding-inline:16px}}
+
+/* RECONSTRUCAO 22/12/2026 — saiba antes de todo mundo, sem gritaria */
+:root{--voz-navy:#102a43;--voz-cream:#fff8e7;--voz-amber:#ffb703;--voz-orange:#d95d00;--voz-ink:#17202a}
+body{background:var(--voz-cream)!important;color:var(--voz-ink)!important;font-size:21px;line-height:1.6}
+.wrap{max-width:980px!important}
+.bar{background:var(--voz-navy)!important;color:#fff!important;border-bottom:6px solid var(--voz-amber)!important}
+.bar a,.brand{color:#fff!important}.brand{font-size:2rem!important;letter-spacing:-.02em}
+.dateline{color:var(--voz-amber)!important;font-weight:700}
+nav a.cta,.btn{background:var(--voz-amber)!important;color:var(--voz-navy)!important;border:2px solid var(--voz-navy)!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 4px 0 var(--voz-navy)}
+.btn.navy{background:var(--voz-navy)!important;color:#fff!important}.btn.ghost{background:#fff!important}
+.front{background:linear-gradient(180deg,#fff3cf,var(--voz-cream))!important;padding:3rem 0!important}
+h1{font-size:clamp(2.6rem,7vw,4.8rem)!important;line-height:1.02!important;letter-spacing:-.03em;color:var(--voz-navy)}
+h2{font-size:clamp(2rem,5vw,3rem)!important;line-height:1.1;color:var(--voz-navy)}
+.kicker,.eyebrow{color:var(--voz-orange)!important;font-weight:900!important;letter-spacing:.08em;text-transform:uppercase}
+article,.article,.card,.proof a{background:#fff!important;border:2px solid var(--voz-navy)!important;border-radius:24px!important;padding:1.6rem!important;box-shadow:0 6px 0 rgba(16,42,67,.18)}
+section{padding:2.6rem 0!important}.letreiro{background:var(--voz-navy)!important;color:#fff!important}.letreiro a{color:#fff!important}
+.voz-promessa{background:var(--voz-navy);color:#fff;text-align:center;padding:1rem;font-family:Arial,sans-serif;font-weight:800;font-size:1.15rem}
+.voz-promessa span{color:var(--voz-amber)}
+.voz-formato{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.voz-formato div{background:#fff;border:2px solid var(--voz-navy);border-radius:20px;padding:1.2rem}
+input,select,textarea{font-size:1.1rem!important;padding:1rem!important;border:2px solid var(--voz-navy)!important;border-radius:14px!important;background:#fff!important}
+footer{background:var(--voz-navy)!important;color:#fff!important}footer a{color:var(--voz-amber)!important}
+@media(max-width:640px){body{font-size:20px}.front{padding:2rem 0!important}article,.article{padding:1.2rem!important}}
 </style>
 </head>
-<body>
+<body><div class="voz-promessa">Saiba antes de todo mundo, <span>sem gritaria.</span> Brasil e mundo resumidos cedo, em 3 minutos.</div>
 <header class="topo"><b>Voz da Manhã</b><div>Notícia para ler ou ouvir, sem gritaria.</div>
 <nav aria-label="Principal"><a href="/noticias.html">Jornal</a><a href="/historias.html">Histórias</a><a href="/seguranca.html">Fique atento</a><a href="/trabalhe-com-a-gente.html" aria-current="page">Trabalhe com a gente</a></nav></header>
 <main>
