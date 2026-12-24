@@ -55,7 +55,26 @@ input,select,textarea{font-size:1.1rem!important;padding:1rem!important;border:2
 footer{background:var(--voz-navy)!important;color:#fff!important}footer a{color:var(--voz-amber)!important}
 @media(max-width:640px){body{font-size:20px}.front{padding:2rem 0!important}article,.article{padding:1.2rem!important}}
 </style>
-</head>
+<style id="regra-beiradas">
+/* REGRA BEIRADAS — 24/12/2026 (pedido do Paulo: nunca mais texto encostando na borda)
+   Causa do defeito: a regra geral section{padding:2.6rem 0!important} da reconstrucao
+   zerava o respiro lateral dos cards que sao <section> (jornal .dia/.retro, .cartao, .card).
+   Regra duravel: todo card tem respiro interno igual dos dois lados (minimo 20px),
+   box-sizing border-box, largura maxima 100%, sem margem negativa e sem overflow horizontal.
+   Antes de publicar qualquer pagina: conferir renderizado em 320, 360, 390, 430px e desktop. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+main{padding-inline:clamp(16px,5vw,22px)}
+.wrap{padding-inline:clamp(16px,5vw,20px)}
+section.dia,section.retro,section.cartao,section.card,.cartao,.card,article,.article,.noticia,.mandar-mae,.porta,.family-card,.form-card,.help-card,.plan,.nota-dia,.benefit,.how-note,.proof a,.voz-formato>div,details{padding-inline:clamp(20px,6vw,28px)!important;margin-inline:0;max-width:100%;overflow-wrap:break-word}
+section.dia,section.retro,section.cartao,section.card{padding-block:clamp(20px,5vw,28px)!important}
+article.noticia{margin-block:16px}
+.article.on{margin-inline:0!important}
+h1,h2,h3,p,li,a,button{max-width:100%;overflow-wrap:break-word}
+img,video,iframe{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%}
+@media(max-width:430px){section.dia,section.retro,section.cartao,section.card,.cartao,.card,article,.article,.noticia,.mandar-mae,.porta,.family-card,.form-card,.help-card,.plan,.nota-dia{padding-inline:20px!important}}
+</style></head>
 <body><div class="voz-promessa">Saiba antes de todo mundo, <span>sem gritaria.</span> Brasil e mundo resumidos cedo, em 3 minutos.</div>
 <header class="topo"><b>Voz da Manhã</b><div>Notícia para ler ou ouvir, sem gritaria.</div>
 <nav aria-label="Principal"><a href="/noticias.html">Jornal</a><a href="/historias.html">Histórias</a><a href="/seguranca.html">Fique atento</a><a href="/trabalhe-com-a-gente.html" aria-current="page">Trabalhe com a gente</a></nav></header>
