@@ -11,4 +11,11 @@ for(const api of ["/api/subscribe","/api/edicoes?tipo=jornal","/api/edicoes?tipo
 assert.ok(index.includes("/capa-logic.js"));
 assert.ok(arquivo.includes('id="lista"')&&arquivo.includes("/api/edicoes"));
 assert.match(como,/Brasil em 5/); assert.match(como,/Mundo em 3/);
+assert.ok(index.includes("Edição de terça, 22 de dezembro de 2026"));
+assert.ok(index.includes("Ouvir o resumo da edição"));
+assert.ok(index.includes("A frase da edição"));
+assert.ok(!index.includes("resumo de hoje"));
+assert.ok(index.includes('<input type="hidden" id="f-plan" value="Teste gratuito, sem cobrança">'));
+assert.ok(!index.includes('<label for="f-plan">Nesta fase</label>'));
+assert.ok(index.indexOf('id="f-name"')<index.indexOf('id="f-email"'));
 console.log("reconstrucao ok");
