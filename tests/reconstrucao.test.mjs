@@ -18,4 +18,7 @@ assert.ok(!index.includes("resumo de hoje"));
 assert.ok(index.includes('<input type="hidden" id="f-plan" value="Teste gratuito, sem cobrança">'));
 assert.ok(!index.includes('<label for="f-plan">Nesta fase</label>'));
 assert.ok(index.indexOf('id="f-name"')<index.indexOf('id="f-email"'));
+assert.ok(index.includes(".frase-dia{background:var(--voz-navy)!important;color:#fff!important}"),"frase da edicao nunca invisivel: caixa escura, texto claro");
+assert.ok(index.includes(".frase-dia h3,.frase-dia p{color:#fff!important}"));
+assert.match(index,/A frase da edição<\/p><h3>[^<]+<\/h3>/);
 console.log("reconstrucao ok");
