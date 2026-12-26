@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Voz da Manhã — saiba antes de todo mundo, sem gritaria</title>
-<meta name="description" content="Brasil e mundo resumidos cedo, com o que ninguém te contou direito. Em 3 minutos, letra grande e botão Ouvir.">
+<title>Voz da Manhã — companhia de manhã, sem gritaria</title>
+<meta name="description" content="Companhia de manhã, sem gritaria: entenda o dia em 3 minutos e saia com uma pergunta para viver melhor. Letra grande e botão Ouvir.">
 <link rel="canonical" href="https://www.vozdamanha.com.br/">
-<meta property="og:title" content="Voz da Manhã — saiba antes de todo mundo, sem gritaria">
-<meta property="og:description" content="Brasil em 5, Mundo em 3, fonte em cada nota, letra grande e botão Ouvir.">
+<meta property="og:title" content="Voz da Manhã — companhia de manhã, sem gritaria">
+<meta property="og:description" content="Uma história do dia, o que você perdeu, conselho e uma pergunta. Fonte em cada nota, letra grande e botão Ouvir.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.vozdamanha.com.br/">
 <meta name="twitter:card" content="summary">
@@ -375,6 +375,13 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 .amanha-cedo{font-family:var(--serif);font-size:1.25rem;font-weight:700;margin:1.2rem 0 2rem}
 @media(min-width:760px){.notas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nota-dia:last-child:nth-child(odd){grid-column:span 2}}
 @media(max-width:430px){.nova-capa{padding-top:1.4rem}.nova-acoes .btn{width:100%;justify-content:center}.frase-dia,.ninguem-contou{padding:1.05rem}}
+
+/* Remodelação companhia 26/12/2026: encontro diário, não portal */
+.companhia-abertura{font-size:1.22rem;line-height:1.55;max-width:38rem;margin:.4rem 0 1rem}
+.historia-dia h3{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15}
+.breve-dia .porque{background:var(--soft);border-radius:.7rem;padding:.75rem}
+.conselho-dia{background:var(--soft2)}
+.pergunta-volta h2{margin:.35rem 0 .6rem}
 /* RECONSTRUCAO 22/12/2026 — saiba antes de todo mundo, sem gritaria */
 :root{--voz-navy:#102a43;--voz-cream:#fff8e7;--voz-amber:#ffb703;--voz-orange:#d95d00;--voz-ink:#17202a}
 body{background:var(--voz-cream)!important;color:var(--voz-ink)!important;font-size:21px;line-height:1.6}
@@ -414,7 +421,7 @@ footer{background:var(--voz-navy)!important;color:#fff!important}footer a{color:
 html,body{max-width:100%;overflow-x:hidden}
 main{padding-inline:clamp(16px,5vw,22px)}
 .wrap{padding-inline:clamp(16px,5vw,20px)}
-section.dia,section.retro,section.cartao,section.card,.cartao,.card,article,.article,.noticia,.mandar-mae,.porta,.family-card,.form-card,.help-card,.plan,.nota-dia,.benefit,.how-note,.proof a,.voz-formato>div,details{padding-inline:clamp(20px,6vw,28px)!important;margin-inline:0;max-width:100%;overflow-wrap:break-word}
+section.dia,section.retro,section.cartao,section.card,.cartao,.card,article,.article,.noticia,.mandar-mae,.porta,.family-card,.form-card,.help-card,.plan,.nota-dia,.benefit,.how-note,.proof a,.voz-formato>div,.frase-dia,.pergunta-volta,.conselho-dia,.ninguem-contou,details{padding-inline:clamp(20px,6vw,28px)!important;margin-inline:0;max-width:100%;overflow-wrap:break-word}
 section.dia,section.retro,section.cartao,section.card{padding-block:clamp(20px,5vw,28px)!important}
 article.noticia{margin-block:16px}
 .article.on{margin-inline:0!important}
@@ -438,7 +445,7 @@ input,select,textarea,button{max-width:100%}
 
 <div class="bar">
   <div class="wrap bar-in">
-    <div class="brandline"><a class="brand" href="/">Voz da Manhã</a><span class="dateline" id="dateline">Saiba antes de todo mundo, sem gritaria</span></div>
+    <div class="brandline"><a class="brand" href="/">Voz da Manhã</a><span class="dateline" id="dateline">Companhia de manhã, sem gritaria</span></div>
     <div class="acc" role="group" aria-label="Ajustar a leitura">
       <button type="button" id="fs-down" aria-label="Diminuir a letra">A−</button>
       <button type="button" id="fs-up" aria-label="Aumentar a letra">A+</button>
@@ -457,55 +464,40 @@ input,select,textarea,button{max-width:100%}
 
 <main>
 <section class="nova-capa" aria-labelledby="promessa-voz"><div class="wrap">
-<p class="kicker-novo">Voz da Manhã · Edição de terça, 22 de dezembro de 2026</p>
-<h1 id="promessa-voz">Saiba antes de todo mundo, sem gritaria.</h1>
-<p class="promessa">Brasil e mundo resumidos cedo, com o que ninguém te contou direito. Em 3 minutos, letra grande e botão Ouvir.</p>
-<div class="nova-acoes"><button type="button" class="btn" data-listen="resumo-dia"><span>Ouvir o resumo da edição</span></button><a class="btn navy" href="#brasil-em-5">Ler Brasil em 5</a><a class="btn ghost" href="#assinar">Receber grátis</a></div>
-<article class="frase-dia" id="resumo-dia"><p class="eyebrow">A frase da edição</p><h3>Antes da festa, confira a data, a caderneta e a mensagem.</h3><p>Nesta edição, o cuidado é simples: saber quando o dinheiro cai, conferir a vacina e desconfiar de mensagem usando seus dados.</p><div class="body" hidden><p>Brasil em cinco.</p><p>INSS de dezembro começa nesta terça, 22. O pagamento dos benefícios de dezembro começa nesta terça, 22, para quem recebe até um salário mínimo e tem benefício com final 1. Final 2 recebe na quarta, 23. Os demais pagamentos seguem até 8 de janeiro de 2027; acima de um salário mínimo, só entre 4 e 8 de janeiro. Por que importa: Só os finais 1 e 2, até um salário mínimo, recebem antes do Natal. Conferir o final evita espera e ida desnecessária ao banco. Fonte: INSS, 21/12/2026.</p><p>Reforma tributária começa em março, não em janeiro. O ministro Dias Toffoli, do STF, homologou o acordo que adia para 1º de março de 2027 o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo. Na noite de segunda, o ministro Flávio Dino levou o julgamento ao plenário físico, ainda sem data, mas o adiamento continua valendo. Por que importa: Em janeiro e fevereiro de 2027, continuam os impostos atuais. Não é promessa de preço menor no mercado: é a troca do sistema começando dois meses depois. Fonte: Reuters, 21/12/2026.</p><p>Chuva forte no Sul; pouca no Centro-Oeste. Entre 21 e 28 de dezembro, o INMET prevê de 100 a 200 milímetros no centro-sul do Rio Grande do Sul, podendo chegar a 300 milímetros em pontos isolados do sudeste gaúcho. No Centro-Oeste, a maior parte terá pouca chuva. Por que importa: Quem viaja para ver a família no Sul precisa acompanhar a previsão da cidade e da estrada. No Centro-Oeste, não vale esperar a mesma chuva para todos. Fonte: Agrolink, com dados do INMET, 21/12/2026.</p><p>Antes da festa, confira a caderneta. O Ministério da Saúde informou que, entre os idosos hospitalizados por covid-19 nas oito semanas analisadas, mais de 90% tinham recebido a última dose havia mais de um ano. Para quem tem 60 anos ou mais, a recomendação é uma dose a cada seis meses, gratuita no SUS. Por que importa: É uma conferência simples antes de reunir a família: prevenção, sem susto. Fonte: Ministério da Saúde, 18/12/2026.</p><p>ClickBus confirma exposição de dados. A ClickBus comunicou um ataque com acesso não autorizado a parte da base de clientes no Brasil, com exposição de nome, CPF, e-mail e dados parciais do cartão. Segundo a empresa, número completo do cartão, validade e código de segurança não foram afetados, e as passagens continuam válidas. Por que importa: Quem comprou passagem pode receber mensagem falsa usando nome ou CPF. Desconfie de pedidos de dados, pagamento ou código e use só o aplicativo ou o site oficial, digitado por você. Fonte: TudoCelular, relatando comunicado da empresa, 21/12/2026.</p><p>Mundo em três.</p><p>Europa envia quase 10 bilhões de euros à Ucrânia. A União Europeia anunciou nesta terça a transferência de quase 10 bilhões de euros à Ucrânia: 8,37 bilhões para defesa e 1,45 bilhão para apoio financeiro e funcionamento de serviços públicos. Por que importa: A guerra continua recebendo dinheiro europeu, mesmo na semana do Natal. É apoio anunciado, sem fim da guerra informado nesta nota. Fonte: Reuters, 22/12/2026.</p><p>Moscou confirma cessar-fogo de Natal. O porta-voz do Kremlin, Dmitry Peskov, afirmou nesta terça que Moscou confirma o cessar-fogo de Natal e Ano Novo com a Ucrânia. Ele disse que ataques recentes à ponte da Crimeia não mudam o acordo. Por que importa: É uma pausa anunciada para as festas, confirmada pelo lado russo nesta nota, sem datas nem condições detalhadas. Não é paz definitiva. Fonte: Reuters, 22/12/2026.</p><p>ONU pode ter chefe interina em janeiro. O Conselho de Segurança da ONU recomendou Catherine Pollard para comandar a organização de forma interina até o fim de fevereiro de 2027. O mandato de António Guterres termina em 31 de dezembro, e a Assembleia Geral ainda deve votar a indicação. Por que importa: A ONU entra em 2027 sem secretário-geral definitivo escolhido. A sucessão ainda depende de votação. Fonte: Reuters, 21/12/2026.</p></div></article>
+<p class="kicker-novo">Voz da Manhã · <span id="companhia-data">Buscando a edição mais recente…</span></p>
+<h1 id="promessa-voz">Bom dia. Você não acorda sozinho.</h1>
+<p class="promessa">Companhia de manhã, sem gritaria: entenda o dia em 3 minutos e saia com uma pergunta para viver melhor. Letra grande e botão Ouvir.</p>
+<p class="companhia-abertura" id="companhia-abertura">Um instante: estamos trazendo a edição mais recente para começar o dia com você.</p>
+<div class="nova-acoes"><button type="button" class="btn" id="resumo-ouvir" data-listen="resumo-dia" data-ouvir-rotulo="Ouvir o resumo da edição"><span>Ouvir o resumo da edição</span></button><a class="btn navy" href="#historia-dia">Ler a história do dia</a><a class="btn ghost" href="#assinar">Receber grátis</a><button type="button" class="btn ghost" id="capa-tentar" hidden>Tentar de novo</button></div>
+<article class="frase-dia" id="resumo-dia"><p class="eyebrow">A frase da edição</p><h3 id="frase-edicao">Buscando a edição mais recente…</h3><div class="body"><p id="frase-edicao-texto">A frase chega junto com o jornal mais recente, com a data certa.</p></div></article>
 </div></section>
-<section class="formato-dia" id="brasil-em-5"><div class="wrap"><div class="sec-head"><p class="eyebrow">Terça, 22 de dezembro de 2026</p><h2>Brasil em 5</h2><p>Uma ideia por bloco. Fato, por que importa e fonte.</p></div><div class="notas-grid"><article class="nota-dia" id="nota-brasil-1"><p class="eyebrow">1 de 5</p><h3>INSS de dezembro começa hoje</h3><div class="body"><p>O pagamento dos benefícios de dezembro começa nesta terça, 22, para quem recebe até um salário mínimo e tem benefício com final 1. Final 2 recebe na quarta, 23. Os demais pagamentos seguem até 8 de janeiro de 2027; acima de um salário mínimo, só entre 4 e 8 de janeiro.</p><p class="porque"><strong>Por que importa:</strong> Só os finais 1 e 2, até um salário mínimo, recebem antes do Natal. Conferir o final evita espera e ida desnecessária ao banco.</p><p class="fonte">Fonte: <a href="https://www.gov.br/inss/pt-br/noticias/comeca-nesta-terca-22-o-pagamento-de-beneficios-referentes-ao-mes-de-dezembro" target="_blank" rel="noopener">INSS, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-1"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-2"><p class="eyebrow">2 de 5</p><h3>Reforma tributária começa em março, não em janeiro</h3><div class="body"><p>O ministro Dias Toffoli, do STF, homologou o acordo que adia para 1º de março de 2027 o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo. Na noite de segunda, o ministro Flávio Dino levou o julgamento ao plenário físico, ainda sem data, mas o adiamento continua valendo.</p><p class="porque"><strong>Por que importa:</strong> Em janeiro e fevereiro de 2027, continuam os impostos atuais. Não é promessa de preço menor no mercado: é a troca do sistema começando dois meses depois.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/pt/brasil/PANMAJQFRVMV5AND4TC3VDPD4A-2026-12-21/" target="_blank" rel="noopener">Reuters, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-2"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-3"><p class="eyebrow">3 de 5</p><h3>Chuva forte no Sul; pouca no Centro-Oeste</h3><div class="body"><p>Entre 21 e 28 de dezembro, o INMET prevê de 100 a 200 milímetros no centro-sul do Rio Grande do Sul, podendo chegar a 300 milímetros em pontos isolados do sudeste gaúcho. No Centro-Oeste, a maior parte terá pouca chuva.</p><p class="porque"><strong>Por que importa:</strong> Quem viaja para ver a família no Sul precisa acompanhar a previsão da cidade e da estrada. No Centro-Oeste, não vale esperar a mesma chuva para todos.</p><p class="fonte">Fonte: <a href="https://www.agrolink.com.br/noticias/inmet-divulga-previsao-para-semana-de-21-a-28-de-dezembro-de-2026_522672.html" target="_blank" rel="noopener">Agrolink, com dados do INMET, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-3"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-4"><p class="eyebrow">4 de 5</p><h3>Antes da festa, confira a caderneta</h3><div class="body"><p>O Ministério da Saúde informou que, entre os idosos hospitalizados por covid-19 nas oito semanas analisadas, mais de 90% tinham recebido a última dose havia mais de um ano. Para quem tem 60 anos ou mais, a recomendação é uma dose a cada seis meses, gratuita no SUS.</p><p class="porque"><strong>Por que importa:</strong> É uma conferência simples antes de reunir a família: prevenção, sem susto.</p><p class="fonte">Fonte: <a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/covid-19-ministerio-da-saude-reforca-importancia-da-vacinacao-de-criancas-e-idosos" target="_blank" rel="noopener">Ministério da Saúde, 18/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-4"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-brasil-5"><p class="eyebrow">5 de 5</p><h3>ClickBus confirma exposição de dados</h3><div class="body"><p>A ClickBus comunicou um ataque com acesso não autorizado a parte da base de clientes no Brasil, com exposição de nome, CPF, e-mail e dados parciais do cartão. Segundo a empresa, número completo do cartão, validade e código de segurança não foram afetados, e as passagens continuam válidas.</p><p class="porque"><strong>Por que importa:</strong> Quem comprou passagem pode receber mensagem falsa usando nome ou CPF. Desconfie de pedidos de dados, pagamento ou código e use só o aplicativo ou o site oficial, digitado por você.</p><p class="fonte">Fonte: <a href="https://www.tudocelular.com/seguranca/noticias/n270116/clickbus-confirma-ataque-cibernetico-dados-vazados.html" target="_blank" rel="noopener">TudoCelular, relatando comunicado da empresa, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-brasil-5"><span>Ouvir esta nota</span></button></article></div>
-<div class="sec-head"><p class="eyebrow">Enquanto você dormia</p><h2>Mundo em 3</h2><p>O que mudou, sem torcida e sem gritaria.</p></div><div class="notas-grid"><article class="nota-dia" id="nota-mundo-1"><p class="eyebrow">1 de 3</p><h3>Europa envia quase 10 bilhões de euros à Ucrânia</h3><div class="body"><p>A União Europeia anunciou nesta terça a transferência de quase 10 bilhões de euros à Ucrânia: 8,37 bilhões para defesa e 1,45 bilhão para apoio financeiro e funcionamento de serviços públicos.</p><p class="porque"><strong>Por que importa:</strong> A guerra continua recebendo dinheiro europeu, mesmo na semana do Natal. É apoio anunciado, sem fim da guerra informado nesta nota.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/world/eu-transfers-nearly-10-billion-ukraine-2026-12-22/" target="_blank" rel="noopener">Reuters, 22/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-mundo-1"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-mundo-2"><p class="eyebrow">2 de 3</p><h3>Moscou confirma cessar-fogo de Natal</h3><div class="body"><p>O porta-voz do Kremlin, Dmitry Peskov, afirmou nesta terça que Moscou confirma o cessar-fogo de Natal e Ano Novo com a Ucrânia. Ele disse que ataques recentes à ponte da Crimeia não mudam o acordo.</p><p class="porque"><strong>Por que importa:</strong> É uma pausa anunciada para as festas, confirmada pelo lado russo nesta nota, sem datas nem condições detalhadas. Não é paz definitiva.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/pt/mundo/KHPGBHB4BJKUJNKPKRT4X2CVIE-2026-12-22/" target="_blank" rel="noopener">Reuters, 22/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-mundo-2"><span>Ouvir esta nota</span></button></article><article class="nota-dia" id="nota-mundo-3"><p class="eyebrow">3 de 3</p><h3>ONU pode ter chefe interina em janeiro</h3><div class="body"><p>O Conselho de Segurança da ONU recomendou Catherine Pollard para comandar a organização de forma interina até o fim de fevereiro de 2027. O mandato de António Guterres termina em 31 de dezembro, e a Assembleia Geral ainda deve votar a indicação.</p><p class="porque"><strong>Por que importa:</strong> A ONU entra em 2027 sem secretário-geral definitivo escolhido. A sucessão ainda depende de votação.</p><p class="fonte">Fonte: <a href="https://www.reuters.com/world/china/un-security-council-recommends-insider-caretaker-leader-after-deadlock-2026-12-21/" target="_blank" rel="noopener">Reuters, 21/12/2026</a></p></div><button type="button" class="btn" data-listen="nota-mundo-3"><span>Ouvir esta nota</span></button></article></div>
-<article class="ninguem-contou" id="ninguem-contou"><p class="eyebrow">O que ninguém te contou</p><h2>O porém, sem esconder.</h2><div class="body"><p>O adiamento da reforma tributária não encerrou a discussão no STF: o caso foi ao plenário físico, sem data, embora março continue valendo por enquanto.</p><p>No INSS, “começa hoje” não quer dizer “todo mundo recebe antes do Natal”: antes da festa, só finais 1 e 2 até um salário mínimo.</p><p>E a chuva da semana não é igual no Sul e no Centro-Oeste: o Sul concentra os maiores volumes.</p></div><button type="button" class="btn" data-listen="ninguem-contou"><span>Ouvir o que ninguém te contou</span></button></article>
-<div class="pergunta-volta"><p class="eyebrow">Pergunta que volta</p><h2>Qual notícia de hoje você mandaria para sua mãe, seu pai ou quem você ama?</h2><p>Conte para a família do seu jeito. Amanhã a gente volta ao assunto que mais ajuda quem lê.</p></div>
-<p class="amanha-cedo">Amanhã cedo tem Voz da Manhã de novo: Brasil em 5, Mundo em 3 e o porém que ninguém te contou.</p>
+<section class="formato-dia" id="encontro-dia"><div class="wrap">
+<div class="sec-head"><p class="eyebrow" id="historia-data">Encontro de hoje</p><h2>A história do dia</h2><p>Uma só, contada como gente: o que aconteceu e por que importa para você.</p></div>
+<article class="nota-dia historia-dia" id="manchete"><p class="eyebrow"><span class="live" id="historia-selo">Jornal mais recente</span> · <span id="data-hoje">Buscando a data…</span></p><h3 id="historia-titulo">Buscando o jornal mais recente…</h3><p class="lead" id="historia-resumo">Um instante: estamos trazendo a história publicada mais recente.</p><div class="body" id="historia-corpo"><p>Buscando a história do dia.</p></div><p class="fonte" id="manchete-compartilhar" hidden></p><p class="fonte" id="manchete-fonte" hidden></p><div class="front-cta"><button type="button" class="btn" id="manchete-ouvir" data-listen="manchete" data-ouvir-rotulo="Ouvir a história do dia" disabled aria-disabled="true"><span>Ouvir a história do dia</span></button><a class="btn navy" href="/noticias.html" id="historia-abrir">Abrir o jornal mais recente</a></div></article>
+<div class="sec-head" style="margin-top:2.2rem"><p class="eyebrow">Curadoria curta</p><h2 id="cinco-titulo">O que você perdeu</h2><p id="cinco-texto">Breves humanas das edições recentes, uma ideia por bloco, com fonte.</p></div>
+<div class="notas-grid" id="cinco-perdeu">
+<article class="nota-dia breve-dia" id="breve-1" hidden><p class="eyebrow" data-breve-meta="1">Breve</p><h3 data-breve-titulo="1">Buscando…</h3><div class="body"><p data-breve-texto="1"></p><p class="porque" data-breve-porque="1" hidden></p><p class="fonte" data-breve-fonte="1"></p></div><button type="button" class="btn" data-listen="breve-1" data-ouvir-rotulo="Ouvir esta breve"><span>Ouvir esta breve</span></button></article>
+<article class="nota-dia breve-dia" id="breve-2" hidden><p class="eyebrow" data-breve-meta="2">Breve</p><h3 data-breve-titulo="2">Buscando…</h3><div class="body"><p data-breve-texto="2"></p><p class="porque" data-breve-porque="2" hidden></p><p class="fonte" data-breve-fonte="2"></p></div><button type="button" class="btn" data-listen="breve-2" data-ouvir-rotulo="Ouvir esta breve"><span>Ouvir esta breve</span></button></article>
+<article class="nota-dia breve-dia" id="breve-3" hidden><p class="eyebrow" data-breve-meta="3">Breve</p><h3 data-breve-titulo="3">Buscando…</h3><div class="body"><p data-breve-texto="3"></p><p class="porque" data-breve-porque="3" hidden></p><p class="fonte" data-breve-fonte="3"></p></div><button type="button" class="btn" data-listen="breve-3" data-ouvir-rotulo="Ouvir esta breve"><span>Ouvir esta breve</span></button></article>
+<article class="nota-dia breve-dia" id="breve-4" hidden><p class="eyebrow" data-breve-meta="4">Breve</p><h3 data-breve-titulo="4">Buscando…</h3><div class="body"><p data-breve-texto="4"></p><p class="porque" data-breve-porque="4" hidden></p><p class="fonte" data-breve-fonte="4"></p></div><button type="button" class="btn" data-listen="breve-4" data-ouvir-rotulo="Ouvir esta breve"><span>Ouvir esta breve</span></button></article>
+<article class="nota-dia breve-dia" id="breve-5" hidden><p class="eyebrow" data-breve-meta="5">Breve</p><h3 data-breve-titulo="5">Buscando…</h3><div class="body"><p data-breve-texto="5"></p><p class="porque" data-breve-porque="5" hidden></p><p class="fonte" data-breve-fonte="5"></p></div><button type="button" class="btn" data-listen="breve-5" data-ouvir-rotulo="Ouvir esta breve"><span>Ouvir esta breve</span></button></article>
+</div>
+<article class="nota-dia conselho-dia" id="conselho-dia" hidden><p class="eyebrow">Conselho do dia · da equipe</p><h3 id="conselho-titulo">Conselho do dia</h3><div class="body" id="conselho-corpo"></div><button type="button" class="btn" data-listen="conselho-dia" data-ouvir-rotulo="Ouvir o conselho do dia"><span>Ouvir o conselho do dia</span></button></article>
+<div class="pergunta-volta" id="pergunta-dia"><p class="eyebrow">Pergunta do dia</p><h2 id="pergunta-texto">Qual assunto você quer entender melhor amanhã?</h2><p>Responda do seu jeito, para a família ou para você mesmo. Amanhã a gente volta ao assunto que mais ajuda quem lê.</p></div>
+<p class="amanha-cedo" id="fechamento-dia">Até amanhã. O Voz da Manhã volta com companhia, uma história e uma pergunta.</p>
+<div class="mandar-mae">
+<p class="gatilho"><strong>Amanhã, no café da manhã, tem jornal novo no mesmo lugar.</strong></p>
+<p><strong>Manda para sua mãe com carinho.</strong> Letra grande, com botão Ouvir. Sem gritaria.</p>
+<a id="manchete-mandar-mae" href="https://wa.me/?text=M%C3%A3e%2C%20vi%20o%20jornal%20do%20Voz%20da%20Manh%C3%A3%20e%20lembrei%20de%20voc%C3%AA.%0A%0AD%C3%A1%20para%20ouvir%20apertando%20o%20play%3A%20https%3A//www.vozdamanha.com.br/noticias.html" target="_blank" rel="noopener">Mandar para minha mãe no WhatsApp</a>
+</div>
+<p class="promise"><b>Você acorda acompanhado. A notícia já está resumida. Você só aperta o play.</b> Sem gritaria, sem anúncio piscando, sem letra miúda.</p>
+<div class="proof">
+<a href="/noticias.html"><b>Arquivo desde 01/12</b><span>Dia a dia: região, Rio Grande do Sul, Brasil e mundo, com retrospectiva de dezembro.</span></a>
+<a href="/historias.html"><b>Quem se reinventou</b><span>Histórias com nome e foto real, só com autorização.</span></a>
+<a href="/seguranca.html"><b>Fique atento</b><span data-capa-fique>Buscando o alerta mais recente…</span></a>
+<a href="/ta-na-midia.html"><b>Tá na mídia?</b><span data-capa-midia>Buscando a notícia mais recente…</span></a>
+</div>
 </div></section>
-
-  <div class="front">
-    <div class="wrap">
-      <p class="boas-vindas"><b>Chegou agora?</b> Ouça o resumo da edição. Depois, se gostar, abra o jornal.</p>
-      <article id="manchete">
-        <p class="kicker"><span class="live">Jornal mais recente</span><span id="data-hoje">Buscando a data…</span><span>Novo Hamburgo, Vale do Sinos e região</span></p>
-        <h3 hidden>Buscando o jornal mais recente</h3>
-        <h2 class="manchete-titulo">Buscando o jornal mais recente…</h2>
-        <p class="lead">Um instante: estamos trazendo a manchete publicada mais recente.</p>
-        <div class="body" hidden><p>Buscando o jornal mais recente.</p></div>
-        <p class="fonte" id="manchete-compartilhar" hidden></p>
-        <p class="fonte" id="manchete-fonte" hidden></p>
-        <div class="front-cta">
-          <button type="button" class="btn" id="manchete-ouvir" data-listen="manchete" disabled aria-disabled="true"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Ouvir a manchete</span></button>
-          <a class="btn navy" href="/noticias.html">Abrir o jornal mais recente</a>
-          <button type="button" class="btn ghost" id="capa-tentar" hidden>Tentar de novo</button>
-        </div>
-        <ol class="passos-chegada" aria-label="Como começar">
-          <li><b>1</b> Ouça a manchete</li>
-          <li><b>2</b> <span id="passo-abrir">Abra o jornal mais recente</span></li>
-          <li><b>3</b> Gostou? Receba grátis</li>
-        </ol>
-        <div class="mandar-mae">
-          <p class="gatilho"><strong>Amanhã, no café da manhã, tem jornal novo no mesmo lugar.</strong></p>
-          <p><strong>Manda para sua mãe com carinho.</strong> Letra grande, com botão Ouvir. Sem gritaria.</p>
-          <a id="manchete-mandar-mae" href="https://wa.me/?text=M%C3%A3e%2C%20vi%20o%20jornal%20do%20Voz%20da%20Manh%C3%A3%20e%20lembrei%20de%20voc%C3%AA.%0A%0AD%C3%A1%20para%20ouvir%20apertando%20o%20play%3A%20https%3A//www.vozdamanha.com.br/noticias.html" target="_blank" rel="noopener">Mandar para minha mãe no WhatsApp</a>
-        </div>
-      </article>
-      <p class="promise"><b>Você acorda. A notícia já está resumida. Você só aperta o play.</b> Sem gritaria, sem anúncio piscando, sem letra miúda — e agora com o arquivo do mês inteiro para conferir.</p>
-      <div class="proof">
-        <a href="/noticias.html"><b>Arquivo desde 01/12</b><span>Dia a dia: região, Rio Grande do Sul, Brasil e mundo, com retrospectiva de dezembro.</span></a>
-        <a href="/historias.html"><b>Quem se reinventou</b><span>Moacir e Cladis Waschileski, com nome e foto real. A gente traz em destaque.</span></a>
-        <a href="/seguranca.html"><b>Fique atento</b><span data-capa-fique>Buscando o alerta mais recente…</span></a>
-        <a href="/ta-na-midia.html"><b>Tá na mídia?</b><span data-capa-midia>Buscando a notícia mais recente…</span></a>
-      </div>
-    </div>
-  </div>
 
   <!-- Jornal de hoje -->
   <section id="hoje">
@@ -852,7 +844,7 @@ input,select,textarea,button{max-width:100%}
       var label = $("span", btn);
       if (!label) return;
       if (playing && id === currentId) label.textContent = paused ? "Continuar a leitura" : "Pausar a leitura";
-      else label.textContent = id === "resumo" ? "Ouvir o resumo mais recente" : "Ouvir esta matéria";
+      else label.textContent = btn.getAttribute("data-ouvir-rotulo") || (id === "resumo" ? "Ouvir o resumo mais recente" : "Ouvir esta matéria");
     });
   }
 
@@ -1005,16 +997,181 @@ if(l){
    como se fosse de hoje. Se a API falhar, a capa diz isso e tenta de novo. */
 var capaTentativas=0;
 function capaFalhou(){
-  var art=document.getElementById("manchete");if(!art)return;
-  var h1=art.querySelector("h1,h2.manchete-titulo"),h3=art.querySelector("h3"),lead=art.querySelector(".lead");
-  if(h1)h1.textContent="Não consegui carregar a manchete agora";
-  if(h3)h3.textContent="Não consegui carregar a manchete agora";
-  if(lead)lead.textContent="O jornal continua aberto no botão abaixo. Toque em Tentar de novo ou abra o jornal mais recente.";
+  var tituloEl=document.getElementById("historia-titulo");
+  if(tituloEl)tituloEl.textContent="Não consegui carregar a história do dia agora";
+  var resumoEl=document.getElementById("historia-resumo");
+  if(resumoEl)resumoEl.textContent="O jornal continua aberto no botão abaixo. Toque em Tentar de novo ou abra o jornal mais recente.";
   var dataEl=document.getElementById("data-hoje");if(dataEl)dataEl.textContent="Confira a data no jornal";
-  var selo=art.querySelector(".kicker .live");if(selo)selo.textContent="Jornal mais recente";
+  var compData=document.getElementById("companhia-data");if(compData)compData.textContent="Confira a data no jornal";
+  var selo=document.getElementById("historia-selo");if(selo)selo.textContent="Jornal mais recente";
   var tentar=document.getElementById("capa-tentar");if(tentar)tentar.hidden=false;
 }
-function aplicarCapa(e){
+/* Remodelação companhia 26/12/2026: a home é encontro diário montado
+   da edição real mais recente — abertura, história do dia, breves do
+   que você perdeu, conselho da utilidade publicada, pergunta e até
+   amanhã. Nada inventado: breve, conselho e pergunta só entram se
+   existirem no corpo publicado; sem cinco reais, o título não promete
+   cinco. */
+function textoLimpo(el){return el?el.textContent.replace(/\s+/g," ").trim():"";}
+function paragrafosDaNoticia(noticia,iso,hojeIso){
+  var out=[];
+  if(!noticia)return out;
+  noticia.querySelectorAll("p").forEach(function(p){
+    if(p.classList.contains("camada")||p.classList.contains("fonte"))return;
+    var t=window.VozCapa.textoDaCapa(textoLimpo(p),iso,hojeIso);
+    if(t)out.push({texto:t,porque:/^Por que importa:/i.test(t)});
+  });
+  return out;
+}
+function fonteDaNoticia(noticia){
+  var link=noticia?noticia.querySelector(".fonte a"):null;
+  if(!link||!/^https?:\/\//.test(link.getAttribute("href")||""))return null;
+  var rotulo=textoLimpo(link);
+  if(/^https?:\/\//.test(rotulo)){try{rotulo=new URL(link.getAttribute("href")).hostname.replace(/^www\./,"");}catch(err){rotulo="ver a fonte";}}
+  return {href:link.getAttribute("href"),rotulo:rotulo||"ver a fonte"};
+}
+function preencherFonte(el,fonte,extra){
+  if(!el)return;
+  el.textContent="";
+  if(fonte){
+    el.appendChild(document.createTextNode("Fonte: "));
+    var a=document.createElement("a");a.href=fonte.href;a.target="_blank";a.rel="noopener";a.textContent=fonte.rotulo;
+    el.appendChild(a);
+  }else{
+    el.textContent="Fonte no jornal completo";
+  }
+  if(extra)el.appendChild(document.createTextNode(extra));
+  el.hidden=false;
+}
+function aplicarCompanhia(e,lista,iso,hojeIso,titulo,resumo){
+  var ehHoje=iso===hojeIso;
+  var rotulo=window.VozCapa.rotuloData(iso);
+  var compData=document.getElementById("companhia-data");
+  if(compData)compData.textContent=(ehHoje?"Edição de hoje · ":"Edição mais recente · ")+rotulo;
+  var abertura=document.getElementById("companhia-abertura");
+  if(abertura)abertura.textContent=ehHoje
+    ? "Bom dia. "+resumo+" Senta comigo: em 3 minutos você entende o dia."
+    : "Bom dia. Na edição mais recente, de "+window.VozCapa.rotuloCurto(iso)+": "+resumo+" Senta comigo: em 3 minutos você entende o dia.";
+  var frase=document.getElementById("frase-edicao");if(frase)frase.textContent=titulo;
+  var fraseTexto=document.getElementById("frase-edicao-texto");if(fraseTexto)fraseTexto.textContent=resumo;
+  var historiaData=document.getElementById("historia-data");
+  if(historiaData)historiaData.textContent=ehHoje?"Encontro de hoje":"Encontro da edição mais recente";
+  var doc=new DOMParser().parseFromString(e.corpo||"","text/html");
+  var noticias=Array.prototype.slice.call(doc.querySelectorAll("article.noticia"));
+  var historia=noticias[0]||null;
+  var corpoEl=document.getElementById("historia-corpo");
+  if(corpoEl){
+    corpoEl.textContent="";
+    var paras=paragrafosDaNoticia(historia,iso,hojeIso);
+    if(!paras.length)paras=[{texto:resumo,porque:false}];
+    paras.forEach(function(item){
+      var p=document.createElement("p");
+      if(item.porque)p.className="porque";
+      p.textContent=item.texto;
+      corpoEl.appendChild(p);
+    });
+  }
+  preencherFonte(document.getElementById("manchete-fonte"),fonteDaNoticia(historia),
+    " · Arquivo dia a dia desde 1º de dezembro, com fonte em cada notícia.");
+  /* Breves: resto da edição mais recente e, para completar, notícias
+     reais das edições anteriores, sem repetir título nem a história. */
+  var vistos={},breves=[];
+  function chave(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
+  vistos[chave(titulo)]=true;
+  if(historia)vistos[chave(textoLimpo(historia.querySelector("h3")))]=true;
+  var ordenadas=window.VozCapa.ordenarPorData(lista||[e],window.VozCapa.dataDoJornal);
+  ordenadas.forEach(function(ed){
+    if(breves.length>=5)return;
+    var isoEd=window.VozCapa.dataDoJornal(ed);
+    var docEd=ed===e?doc:new DOMParser().parseFromString(ed.corpo||"","text/html");
+    Array.prototype.slice.call(docEd.querySelectorAll("article.noticia")).forEach(function(noticia,idx){
+      if(breves.length>=5)return;
+      if(ed===e&&idx===0)return;
+      var t=window.VozCapa.textoDaCapa(textoLimpo(noticia.querySelector("h3")),isoEd,hojeIso);
+      if(!t||vistos[chave(t)])return;
+      vistos[chave(t)]=true;
+      var paras=paragrafosDaNoticia(noticia,isoEd,hojeIso);
+      var primeiro=paras.filter(function(x){return !x.porque;})[0];
+      var porque=paras.filter(function(x){return x.porque;})[0];
+      breves.push({
+        titulo:t,
+        camada:textoLimpo(noticia.querySelector(".camada"))||"Jornal",
+        data:isoEd,
+        texto:primeiro?primeiro.texto:"",
+        porque:porque?porque.texto:"",
+        fonte:fonteDaNoticia(noticia)
+      });
+    });
+  });
+  var cincoTitulo=document.getElementById("cinco-titulo");
+  if(cincoTitulo)cincoTitulo.textContent=breves.length>=5?"Cinco que você perdeu":"O que você perdeu";
+  var cincoTexto=document.getElementById("cinco-texto");
+  if(cincoTexto)cincoTexto.textContent=breves.length>=5
+    ? "Cinco breves humanas das edições recentes, uma ideia por bloco, com fonte."
+    : "Breves humanas das edições recentes, uma ideia por bloco, com fonte.";
+  [1,2,3,4,5].forEach(function(n){
+    var cartao=document.getElementById("breve-"+n),breve=breves[n-1];
+    if(!cartao)return;
+    if(!breve){cartao.hidden=true;return;}
+    cartao.hidden=false;
+    var meta=cartao.querySelector('[data-breve-meta="'+n+'"]');
+    if(meta)meta.textContent=breve.camada+" · "+breve.data.split("-").reverse().join("/");
+    var tit=cartao.querySelector('[data-breve-titulo="'+n+'"]');if(tit)tit.textContent=breve.titulo;
+    var txt=cartao.querySelector('[data-breve-texto="'+n+'"]');if(txt)txt.textContent=breve.texto;
+    var pq=cartao.querySelector('[data-breve-porque="'+n+'"]');
+    if(pq){pq.textContent=breve.porque;pq.hidden=!breve.porque;}
+    preencherFonte(cartao.querySelector('[data-breve-fonte="'+n+'"]'),breve.fonte,"");
+  });
+  /* Conselho: só a utilidade já publicada na edição, da equipe. */
+  var conselho=document.getElementById("conselho-dia");
+  var utilidade=null;
+  doc.querySelectorAll("h3").forEach(function(h){
+    if(!utilidade&&/Utilidade do dia/i.test(h.textContent))utilidade=h;
+  });
+  if(conselho&&utilidade){
+    var conselhoTitulo=document.getElementById("conselho-titulo");
+    if(conselhoTitulo)conselhoTitulo.textContent=window.VozCapa.textoDaCapa(
+      textoLimpo(utilidade).replace(/^Utilidade do dia:\s*/i,""),iso,hojeIso)||"Conselho do dia";
+    var conselhoCorpo=document.getElementById("conselho-corpo");
+    if(conselhoCorpo){
+      conselhoCorpo.textContent="";
+      var irmao=utilidade.nextElementSibling;
+      var itens=irmao?Array.prototype.slice.call(irmao.querySelectorAll("li")):[];
+      if(itens.length){
+        itens.forEach(function(li){
+          var p=document.createElement("p");
+          p.textContent=window.VozCapa.textoDaCapa(textoLimpo(li),iso,hojeIso);
+          conselhoCorpo.appendChild(p);
+        });
+      }else if(irmao){
+        var p2=document.createElement("p");
+        p2.textContent=window.VozCapa.textoDaCapa(textoLimpo(irmao),iso,hojeIso);
+        conselhoCorpo.appendChild(p2);
+      }
+    }
+    conselho.hidden=false;
+  }else if(conselho){
+    conselho.hidden=true;
+  }
+  /* Pergunta do dia: a do Para conversar publicado, uma só. */
+  var pergunta=null;
+  doc.querySelectorAll("h3").forEach(function(h){
+    if(!pergunta&&/Para conversar/i.test(h.textContent)){
+      var prox=h.nextElementSibling;
+      if(prox)pergunta=textoLimpo(prox);
+    }
+  });
+  var perguntaEl=document.getElementById("pergunta-texto");
+  if(perguntaEl&&pergunta)perguntaEl.textContent=window.VozCapa.textoDaCapa(pergunta,iso,hojeIso);
+  /* Fechamento: o da edição quando existe, sem prometer horário. */
+  var fechamento=null,ems=doc.querySelectorAll("p em");
+  if(ems.length)fechamento=textoLimpo(ems[ems.length-1]);
+  var fechamentoEl=document.getElementById("fechamento-dia");
+  if(fechamentoEl)fechamentoEl.textContent=fechamento
+    ? window.VozCapa.textoDaCapa(fechamento,iso,hojeIso)
+    : "Até amanhã. O Voz da Manhã volta com companhia, uma história e uma pergunta.";
+}
+function aplicarCapa(e,lista){
   var iso=window.VozCapa.dataDoJornal(e);
   var hojeIso=window.VozCapa.hojeSaoPaulo(new Date());
   var ehHoje=iso===hojeIso;
@@ -1022,16 +1179,12 @@ function aplicarCapa(e){
   var resumo=window.VozCapa.textoDaCapa(String(e.resumo).trim(),iso,hojeIso);
   if(!/[.!?]$/.test(resumo))resumo+=".";
   var art=document.getElementById("manchete");if(!art)return false;
-  var h1=art.querySelector("h1,h2.manchete-titulo"),h3=art.querySelector("h3"),lead=art.querySelector(".lead"),body=art.querySelector(".body p");
-  if(h1)h1.textContent=titulo;
-  if(h3)h3.textContent=titulo;
-  if(lead)lead.textContent=resumo;
-  if(body)body.textContent=titulo+". "+resumo;
+  var tituloEl=document.getElementById("historia-titulo");if(tituloEl)tituloEl.textContent=titulo;
+  var resumoEl=document.getElementById("historia-resumo");if(resumoEl)resumoEl.textContent=resumo;
   var el=document.getElementById("data-hoje");
   if(el)el.textContent=window.VozCapa.rotuloData(iso);
-  var selo=art.querySelector(".kicker .live");if(selo)selo.textContent=ehHoje?"Jornal de hoje":"Jornal mais recente";
-  var abrir=art.querySelector(".front-cta a.btn");if(abrir)abrir.textContent=ehHoje?"Abrir o jornal de hoje":"Abrir o jornal mais recente";
-  var passo=document.getElementById("passo-abrir");if(passo)passo.textContent=ehHoje?"Abra o jornal de hoje":"Abra o jornal mais recente";
+  var selo=document.getElementById("historia-selo");if(selo)selo.textContent=ehHoje?"Jornal de hoje":"Jornal mais recente";
+  var abrir=document.getElementById("historia-abrir");if(abrir)abrir.textContent=ehHoje?"Abrir o jornal de hoje":"Abrir o jornal mais recente";
   var ouvir=document.getElementById("manchete-ouvir");
   if(ouvir){ouvir.disabled=false;ouvir.removeAttribute("aria-disabled");}
   var tentar=document.getElementById("capa-tentar");if(tentar)tentar.hidden=true;
@@ -1039,24 +1192,12 @@ function aplicarCapa(e){
   if(mandarMae)mandarMae.href="https://wa.me/?text="+encodeURIComponent("Mãe, vi esta notícia no Voz da Manhã e lembrei de você.\n\n"+titulo+"\n\nDá para ouvir apertando o play: https://www.vozdamanha.com.br/noticias.html");
   if(l)l.querySelectorAll("[data-letreiro-manchete]").forEach(function(x){x.textContent=titulo;});
   try{
+    aplicarCompanhia(e,lista,iso,hojeIso,titulo,resumo);
     var doc=new DOMParser().parseFromString(e.corpo||"","text/html");
     var comp=null,ps=doc.querySelectorAll("p");
     for(var i=0;i<ps.length;i++){if(/Para compartilhar/i.test(ps[i].textContent)){comp=ps[i];break;}}
     var compEl=document.getElementById("manchete-compartilhar");
     if(compEl){if(comp){compEl.textContent=window.VozCapa.textoDaCapa(comp.textContent.trim(),iso,hojeIso);compEl.hidden=false;}else compEl.hidden=true;}
-    var fonteEl=document.getElementById("manchete-fonte"),link=doc.querySelector(".fonte a");
-    if(fonteEl){
-      fonteEl.hidden=false;
-      if(link&&/^https?:\/\//.test(link.getAttribute("href")||"")){
-        fonteEl.textContent="Fonte: ";
-        var a=document.createElement("a");a.href=link.getAttribute("href");a.target="_blank";a.rel="noopener";
-        var rotulo=(link.textContent||"").trim();if(/^https?:\/\//.test(rotulo)){try{rotulo=new URL(link.getAttribute("href")).hostname.replace(/^www\./,"");}catch(err){rotulo="ver a fonte";}}a.textContent=rotulo||"ver a fonte";
-        fonteEl.appendChild(a);
-        fonteEl.appendChild(document.createTextNode(" · Arquivo dia a dia desde 1\u00ba de dezembro, com fonte em cada not\u00edcia."));
-      }else{
-        fonteEl.textContent="Fonte no jornal completo · Arquivo dia a dia desde 1\u00ba de dezembro, com fonte em cada not\u00edcia.";
-      }
-    }
   }catch(err){}
   return true;
 }
@@ -1067,7 +1208,7 @@ function buscarCapa(){
     .then(function(d){
       if(!d||d.ok!==true)throw new Error("api");
       var e=window.VozCapa.escolherMaisRecente(d.edicoes||[]);
-      if(!e||!aplicarCapa(e))throw new Error("vazia");
+      if(!e||!aplicarCapa(e,d.edicoes||[]))throw new Error("vazia");
       registrarRecente("jornal",d.edicoes||[]);
     })
     .catch(function(){
