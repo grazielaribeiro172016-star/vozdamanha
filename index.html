@@ -383,6 +383,7 @@ body.playing .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom
 .conselho-dia{background:var(--soft2)}
 .pergunta-volta h2{margin:.35rem 0 .6rem}
 /* Liga 26/12/2026: um botão resolve, um toque mostra o interesse, feed real */
+.assinatura-abertura{font-size:1.05rem;font-weight:700;color:var(--navy);margin:.4rem 0 0}.selo-gratis{display:inline-block;background:#e86a17;color:#fff;border-radius:999px;padding:.12rem .6rem;font-size:.82rem;font-weight:800;letter-spacing:.02em}.semana-resgate{margin-top:2.2rem}.semana-lista{margin:.6rem 0;padding-left:1.4rem}.semana-lista li{margin:.55rem 0;font-size:1.08rem;line-height:1.45}.historia-foto{margin:0 0 1rem}.historia-foto img{width:100%;border-radius:1rem;display:block}.historia-foto figcaption{font-size:.95rem;margin-top:.45rem}
 .manchete-linha{font-family:var(--serif);font-size:clamp(1.35rem,4vw,1.9rem);font-weight:800;line-height:1.25;color:var(--navy);max-width:34rem;margin:.2rem 0 .4rem}
 .liga-ouvir{width:100%;max-width:38rem;min-height:4.6rem;font-size:1.35rem;border-radius:999px;justify-content:center}
 .interesse{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0 .35rem}
@@ -482,6 +483,7 @@ input,select,textarea,button{max-width:100%}
 <p class="kicker-novo">Voz da Manhã · <span id="companhia-data">Buscando a edição mais recente…</span></p>
 <h1 id="promessa-voz">Bom dia. Você não acorda sozinho.</h1>
 <p class="promessa">Companhia de manhã, sem gritaria: entenda o dia em 3 minutos e saia com uma pergunta para viver melhor. Letra grande e botão Ouvir.</p>
+<p class="assinatura-abertura" id="assinatura-abertura" hidden></p>
 <p class="manchete-linha" id="companhia-abertura">Buscando a manchete mais recente…</p>
 <div class="nova-acoes"><button type="button" class="btn liga-ouvir" id="resumo-ouvir" data-listen="resumo-dia" data-ouvir-rotulo="▶ Ouvir o dia em 3 minutos"><span>▶ Ouvir o dia em 3 minutos</span></button><button type="button" class="btn ghost" id="capa-tentar" hidden>Tentar de novo</button></div>
 <div class="interesse" role="group" aria-label="O que você quer ver primeiro">
@@ -495,7 +497,7 @@ input,select,textarea,button{max-width:100%}
 </div></section>
 <section class="formato-dia" id="encontro-dia"><div class="wrap">
 <div class="sec-head"><p class="eyebrow" id="historia-data">Encontro de hoje</p><h2>A história do dia</h2><p>Uma só, contada como gente: o que aconteceu e por que importa para você.</p></div>
-<article class="nota-dia historia-dia" id="manchete"><p class="eyebrow"><span class="live" id="historia-selo">Jornal mais recente</span> · <span id="data-hoje">Buscando a data…</span></p><h3 id="historia-titulo">Buscando o jornal mais recente…</h3><p class="lead" id="historia-resumo">Um instante: estamos trazendo a história publicada mais recente.</p><div class="body" id="historia-corpo"><p>Buscando a história do dia.</p></div><p class="fonte" id="manchete-compartilhar" hidden></p><p class="fonte" id="manchete-fonte" hidden></p><div class="front-cta"><button type="button" class="btn" id="manchete-ouvir" data-listen="manchete" data-ouvir-rotulo="Ouvir a história do dia" disabled aria-disabled="true"><span>Ouvir a história do dia</span></button><a class="btn navy" href="/noticias.html" id="historia-abrir">Abrir o jornal mais recente</a></div></article>
+<article class="nota-dia historia-dia" id="manchete"><p class="eyebrow"><span class="live" id="historia-selo">Jornal mais recente</span> · <span class="selo-gratis">Grátis para ler</span> · <span id="data-hoje">Buscando a data…</span></p><h3 id="historia-titulo">Buscando o jornal mais recente…</h3><p class="lead" id="historia-resumo">Um instante: estamos trazendo a história publicada mais recente.</p><figure class="historia-foto" id="historia-foto" hidden><img id="historia-foto-img" alt=""><figcaption id="historia-foto-credito"></figcaption></figure><div class="body" id="historia-corpo"><p>Buscando a história do dia.</p></div><p class="fonte" id="manchete-compartilhar" hidden></p><p class="fonte" id="manchete-fonte" hidden></p><div class="front-cta"><button type="button" class="btn" id="manchete-ouvir" data-listen="manchete" data-ouvir-rotulo="Ouvir a história do dia" disabled aria-disabled="true"><span>Ouvir a história do dia</span></button><a class="btn navy" href="/noticias.html" id="historia-abrir">Abrir o jornal mais recente</a></div></article>
 <div class="sec-head" style="margin-top:2.2rem"><p class="eyebrow">Curadoria curta</p><h2 id="cinco-titulo">Continue rolando</h2><p id="cinco-texto">O que você perdeu, em cartões reais das edições recentes. Um por vez, com fonte e o que fazer.</p></div>
 <div class="notas-grid" id="cinco-perdeu">
 <article class="nota-dia breve-dia" id="breve-1" hidden data-camada=""><p class="eyebrow" data-breve-meta="1">Breve</p><h3 data-breve-titulo="1">Buscando…</h3><div class="body"><p data-breve-texto="1"></p><p class="porque" data-breve-porque="1" hidden></p><p class="oquefazer" data-breve-fazer="1" hidden></p><p class="fonte" data-breve-fonte="1"></p></div><div class="feed-acoes"><button type="button" class="btn" data-listen="breve-1" data-ouvir-rotulo="Ouvir este cartão"><span>Ouvir este cartão</span></button><a class="btn feed-whats" data-breve-whats="1" href="https://wa.me/?text=https%3A%2F%2Fwww.vozdamanha.com.br%2F" target="_blank" rel="noopener">Mandar para quem precisa</a></div></article>
@@ -507,6 +509,7 @@ input,select,textarea,button{max-width:100%}
 <article class="nota-dia breve-dia" id="breve-7" hidden data-camada=""><p class="eyebrow" data-breve-meta="7">Breve</p><h3 data-breve-titulo="7">Buscando…</h3><div class="body"><p data-breve-texto="7"></p><p class="porque" data-breve-porque="7" hidden></p><p class="oquefazer" data-breve-fazer="7" hidden></p><p class="fonte" data-breve-fonte="7"></p></div><div class="feed-acoes"><button type="button" class="btn" data-listen="breve-7" data-ouvir-rotulo="Ouvir este cartão"><span>Ouvir este cartão</span></button><a class="btn feed-whats" data-breve-whats="7" href="https://wa.me/?text=https%3A%2F%2Fwww.vozdamanha.com.br%2F" target="_blank" rel="noopener">Mandar para quem precisa</a></div></article>
 <article class="nota-dia breve-dia" id="breve-8" hidden data-camada=""><p class="eyebrow" data-breve-meta="8">Breve</p><h3 data-breve-titulo="8">Buscando…</h3><div class="body"><p data-breve-texto="8"></p><p class="porque" data-breve-porque="8" hidden></p><p class="oquefazer" data-breve-fazer="8" hidden></p><p class="fonte" data-breve-fonte="8"></p></div><div class="feed-acoes"><button type="button" class="btn" data-listen="breve-8" data-ouvir-rotulo="Ouvir este cartão"><span>Ouvir este cartão</span></button><a class="btn feed-whats" data-breve-whats="8" href="https://wa.me/?text=https%3A%2F%2Fwww.vozdamanha.com.br%2F" target="_blank" rel="noopener">Mandar para quem precisa</a></div></article>
 </div>
+<div class="semana-resgate" id="semana-resgate" hidden><div class="sec-head"><p class="eyebrow">Sábado de resgate</p><h2 id="semana-titulo">Cinco da semana</h2><p>As manchetes reais dos últimos 7 dias, uma linha por dia, para quem não acompanhou. <span class="selo-gratis">Grátis para ler</span></p></div><ol class="semana-lista" id="semana-lista"></ol></div>
 <article class="nota-dia conselho-dia" id="conselho-dia" hidden><p class="eyebrow">Conselho do dia · da equipe</p><h3 id="conselho-titulo">Conselho do dia</h3><div class="body" id="conselho-corpo"></div><button type="button" class="btn" data-listen="conselho-dia" data-ouvir-rotulo="Ouvir o conselho do dia"><span>Ouvir o conselho do dia</span></button></article>
 <div class="pergunta-volta" id="pergunta-dia"><p class="eyebrow">Pergunta do dia</p><h2 id="pergunta-texto">Qual assunto você quer entender melhor amanhã?</h2><p>Responda do seu jeito, para a família ou para você mesmo. Amanhã a gente volta ao assunto que mais ajuda quem lê.</p><p><a class="btn navy" href="/pergunta-do-dia.html">Responder a pergunta</a> <a class="btn ghost" href="/colunistas.html">Ser colunista</a></p></div>
 <p class="amanha-cedo" id="fechamento-dia">Até amanhã. O Voz da Manhã volta com companhia, uma história e uma pergunta.</p>
@@ -1075,6 +1078,11 @@ function aplicarCompanhia(e,lista,iso,hojeIso,titulo,resumo){
   if(compData)compData.textContent=(ehHoje?"Edição de hoje · ":"Edição mais recente · ")+rotulo;
   var abertura=document.getElementById("companhia-abertura");
   if(abertura)abertura.textContent=titulo;
+  var docAssinatura=new DOMParser().parseFromString(e.corpo||"","text/html");
+  var textoEdicao=textoLimpo(docAssinatura.body);
+  var personagem=/Seu Amaro/.test(textoEdicao)&&!/Dona Amara/.test(textoEdicao)?"Seu Amaro":/Dona Amara/.test(textoEdicao)?"Dona Amara":"Equipe Voz da Manhã";
+  var assinatura=document.getElementById("assinatura-abertura");
+  if(assinatura){assinatura.textContent=personagem==="Dona Amara"?"Bom dia. Sou a Dona Amara e sento com você por 3 minutos. Começamos por aqui:":personagem==="Seu Amaro"?"Bom dia. Sou o Seu Amaro e sento com você por 3 minutos. Começamos por aqui:":"Bom dia. Somos a Equipe Voz da Manhã e sentamos com você por 3 minutos. Começamos por aqui:";assinatura.hidden=false;}
   var frase=document.getElementById("frase-edicao");if(frase)frase.textContent=resumo;
   var fraseTexto=document.getElementById("frase-edicao-texto");if(fraseTexto)fraseTexto.textContent="Senta comigo: em 3 minutos você entende o dia e sai com uma pergunta.";
   var historiaData=document.getElementById("historia-data");
@@ -1082,6 +1090,18 @@ function aplicarCompanhia(e,lista,iso,hojeIso,titulo,resumo){
   var doc=new DOMParser().parseFromString(e.corpo||"","text/html");
   var noticias=Array.prototype.slice.call(doc.querySelectorAll("article.noticia"));
   var historia=noticias[0]||null;
+  var fotoEl=document.getElementById("historia-foto");
+  if(fotoEl){
+    var imgReal=historia?historia.querySelector("figure img"):null;
+    var creditoReal=historia?textoLimpo(historia.querySelector("figure figcaption")):"";
+    var srcReal=imgReal?(imgReal.getAttribute("src")||""):"";
+    if(/^https?:\/\//.test(srcReal)&&creditoReal){
+      var imgAlvo=document.getElementById("historia-foto-img");
+      imgAlvo.src=srcReal;imgAlvo.alt=imgReal.getAttribute("alt")||"";
+      document.getElementById("historia-foto-credito").textContent=creditoReal;
+      fotoEl.hidden=false;
+    }else{fotoEl.hidden=true;}
+  }
   var corpoEl=document.getElementById("historia-corpo");
   if(corpoEl){
     corpoEl.textContent="";
@@ -1141,7 +1161,7 @@ function aplicarCompanhia(e,lista,iso,hojeIso,titulo,resumo){
     cartao.hidden=false;
     cartao.setAttribute("data-camada",breve.camada||"");
     var meta=cartao.querySelector('[data-breve-meta="'+n+'"]');
-    if(meta)meta.textContent=breve.camada+" · "+breve.data.split("-").reverse().join("/");
+    if(meta)meta.textContent=breve.camada+" · "+breve.data.split("-").reverse().join("/")+" · Grátis para ler";
     var tit=cartao.querySelector('[data-breve-titulo="'+n+'"]');if(tit)tit.textContent=breve.titulo;
     var txt=cartao.querySelector('[data-breve-texto="'+n+'"]');if(txt)txt.textContent=breve.texto;
     var pq=cartao.querySelector('[data-breve-porque="'+n+'"]');
@@ -1153,6 +1173,40 @@ function aplicarCompanhia(e,lista,iso,hojeIso,titulo,resumo){
     if(whats)whats.href="https://wa.me/?text="+encodeURIComponent("Vi no Voz da Manhã e lembrei de você.\n\n"+breve.titulo+"\n\nDá para ouvir apertando o play: https://www.vozdamanha.com.br/");
   });
   aplicarInteresse();
+  /* Sábado de resgate: manchetes reais dos últimos 7 dias, sem repetir
+     a história do dia. Menos de cinco reais, título honesto. */
+  var semanaEl=document.getElementById("semana-resgate");
+  if(semanaEl){
+    var hojeData=new Date(hojeIso+"T12:00:00Z");
+    var ehSabado=hojeData.getUTCDay()===6;
+    var limite=new Date(hojeData.getTime()-6*86400000).toISOString().slice(0,10);
+    var daSemana=ehSabado?ordenadas.filter(function(ed){
+      var d=window.VozCapa.dataDoJornal(ed);
+      return d&&d>=limite&&d<=hojeIso&&ed!==e;
+    }).slice(0,5):[];
+    if(daSemana.length){
+      var nomes=["Uma","Duas","Três","Quatro","Cinco"];
+      document.getElementById("semana-titulo").textContent=nomes[daSemana.length-1]+" da semana";
+      var listaSemana=document.getElementById("semana-lista");
+      listaSemana.textContent="";
+      daSemana.forEach(function(ed){
+        var d=window.VozCapa.dataDoJornal(ed);
+        var li=document.createElement("li");
+        var a=document.createElement("a");a.href="/noticias.html";
+        a.textContent=d.split("-").reverse().join("/")+" — "+window.VozCapa.textoDaCapa(String(ed.titulo||"").trim(),d,hojeIso);
+        li.appendChild(a);
+        var docSemana=new DOMParser().parseFromString(ed.corpo||"","text/html");
+        var fonteSemana=fonteDaNoticia(docSemana.querySelector("article.noticia"));
+        if(fonteSemana){
+          li.appendChild(document.createTextNode(" · Fonte: "));
+          var af=document.createElement("a");af.href=fonteSemana.href;af.target="_blank";af.rel="noopener";af.textContent=fonteSemana.rotulo;
+          li.appendChild(af);
+        }
+        listaSemana.appendChild(li);
+      });
+      semanaEl.hidden=false;
+    }else{semanaEl.hidden=true;}
+  }
   /* Conselho: só a utilidade já publicada na edição, da equipe. */
   var conselho=document.getElementById("conselho-dia");
   var utilidade=null;
@@ -1344,8 +1398,10 @@ function aplicarRecentesCapa(campos){
       }else if(fonteEl){fonteEl.textContent="Fonte na notícia completa.";}
     }catch(err){}
     if(!resumo)resumo=corpoTexto.slice(0,220);
-    if(catEl)catEl.textContent=campo.rotulo;
-    if(dataEl)dataEl.textContent=iso.split("-").reverse().join("/");
+    if(catEl)catEl.textContent=campo.rotulo+" · Grátis para ler";
+    var horaFique="";
+    if(campo.tipo==="cuidado"){var mh=String(e.corpo||"").match(/FIQUE ATENTO[^<]*?(\d{1,2}h\d{2})/i);if(mh)horaFique=" · às "+mh[1];}
+    if(dataEl)dataEl.textContent=iso.split("-").reverse().join("/")+horaFique;
     if(tituloEl)tituloEl.textContent=titulo;
     if(resumoEl)resumoEl.textContent=resumo;
     if(corpoEl)corpoEl.textContent=(titulo+". "+(corpoTexto||resumo)).slice(0,1600);
@@ -1406,7 +1462,7 @@ function aplicarFiqueCapa(e){
   var resumo=window.VozCapa.textoDaCapa(String(e.resumo||"").trim(),iso,hojeIso);
   var dataCurta=iso.split("-").reverse().join("/");
   if(l)l.querySelectorAll("[data-letreiro-fique]").forEach(function(x){x.textContent=titulo;});
-  document.querySelectorAll("[data-capa-fique]").forEach(function(x){x.textContent=dataCurta+" — "+titulo;});
+  var mhFique=String(e.corpo||"").match(/FIQUE ATENTO[^<]*?(\d{1,2}h\d{2})/i);document.querySelectorAll("[data-capa-fique]").forEach(function(x){x.textContent=dataCurta+(mhFique?" às "+mhFique[1]:"")+" — "+titulo;});
   return true;
 }
 function fiqueCapaFalhou(){
