@@ -1,0 +1,102 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colunistas — Voz da Manhã</title><meta name="description" content="Colunistas com nome, foto e cidade respondem uma pergunta por semana no Voz da Manhã. Jornal novo, primeiros leitores, sem promessa inventada."><meta property="og:title" content="Colunistas — Voz da Manhã"><meta property="og:description" content="Colunistas com nome, foto e cidade respondem uma pergunta por semana no Voz da Manhã. Jornal novo, primeiros leitores, sem promessa inventada."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff8e7;font-family:Georgia,serif;color:#17202a;font-size:21px;line-height:1.6}
+.topo{background:#102a43;color:#fff;padding:18px 22px;border-bottom:6px solid #ffb703}.topo b{font-size:26px}.topo nav{font-family:Arial,sans-serif;font-size:16px;margin-top:8px;display:flex;gap:16px;flex-wrap:wrap}.topo a{color:#ffb703;font-weight:700}
+main{max-width:820px;margin:0 auto;padding:26px 20px 70px}h1{color:#102a43;font-size:clamp(34px,7vw,52px);line-height:1.12;margin:8px 0}h2{color:#102a43;font-size:30px;line-height:1.25}
+.dia{font-family:Arial,sans-serif;font-size:14px;letter-spacing:2px;color:#d95d00;font-weight:800}
+.cartao{background:#fff;border:2px solid #102a43;border-radius:24px;padding:22px;margin:20px 0;box-shadow:0 6px 0 rgba(16,42,67,.18)}
+button{background:#ffb703;color:#102a43;border:2px solid #102a43;border-radius:999px;padding:16px 24px;font-family:Arial,sans-serif;font-weight:800;font-size:19px;cursor:pointer;min-height:56px;margin:8px 8px 8px 0;box-shadow:0 4px 0 #102a43}
+button.sec{background:#fff}a{color:#c2540a}label{display:block;font-family:Arial,sans-serif;font-weight:700;font-size:18px;color:#102a43;margin:22px 0 6px}
+.ajuda{font-size:18px;color:#4a5872;margin:0 0 8px}input,textarea,select{width:100%;font-size:20px;font-family:Georgia,serif;padding:14px;border:2px solid #102a43;border-radius:14px;background:#fff}
+textarea{min-height:120px}.aut{display:flex;gap:14px;align-items:flex-start;background:#fff8e7;border:2px solid #d95d00;border-radius:14px;padding:18px;margin:26px 0}
+.aut input{width:30px;height:30px;flex:0 0 auto;margin-top:4px}.aut label{margin:0;font-family:Georgia,serif;font-weight:400;color:#17202a}
+.aviso{font-family:Arial,sans-serif;font-weight:700;font-size:19px;margin-top:18px}.oculto{display:none}.temas{display:flex;gap:10px;flex-wrap:wrap;padding:0;list-style:none}
+.temas li{background:#fff;border:2px solid #102a43;border-radius:999px;padding:8px 16px;font-family:Arial,sans-serif;font-weight:700;font-size:17px}
+.pergunta{font-size:30px;line-height:1.3;color:#102a43;font-weight:700}.meta{font-family:Arial,sans-serif;color:#4a5872;font-size:17px}
+</style><style id="regra-beiradas">
+/* REGRA BEIRADAS — 24/12/2026 (pedido do Paulo: nunca mais texto encostando na borda)
+   Causa do defeito: a regra geral section{padding:2.6rem 0!important} da reconstrucao
+   zerava o respiro lateral dos cards que sao <section> (jornal .dia/.retro, .cartao, .card).
+   Regra duravel: todo card tem respiro interno igual dos dois lados (minimo 20px),
+   box-sizing border-box, largura maxima 100%, sem margem negativa e sem overflow horizontal.
+   Antes de publicar qualquer pagina: conferir renderizado em 320, 360, 390, 430px e desktop. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+main{padding-inline:clamp(16px,5vw,22px)}
+.wrap{padding-inline:clamp(16px,5vw,20px)}
+section.dia,section.retro,section.cartao,section.card,.cartao,.card,article,.article,.noticia,.mandar-mae,.porta,.family-card,.form-card,.help-card,.plan,.nota-dia,.benefit,.how-note,.proof a,.voz-formato>div,details{padding-inline:clamp(20px,6vw,28px)!important;margin-inline:0;max-width:100%;overflow-wrap:break-word}
+section.dia,section.retro,section.cartao,section.card{padding-block:clamp(20px,5vw,28px)!important}
+article.noticia{margin-block:16px}
+.article.on{margin-inline:0!important}
+h1,h2,h3,p,li,a,button{max-width:100%;overflow-wrap:break-word}
+img,video,iframe{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%}
+@media(max-width:430px){section.dia,section.retro,section.cartao,section.card,.cartao,.card,article,.article,.noticia,.mandar-mae,.porta,.family-card,.form-card,.help-card,.plan,.nota-dia{padding-inline:20px!important}}
+</style></head><body>
+<header class="topo"><b>Voz da Manhã</b><div>Companhia de manhã, sem gritaria.</div>
+<nav><a href="/">Início</a><a href="/noticias.html">Jornal</a><a href="/pergunta-do-dia.html">Pergunta do dia</a><a href="/colunistas.html">Colunistas</a><a href="/historias.html">Histórias</a></nav></header>
+<main>
+<section id="convite"><p class="dia">COLUNISTAS</p>
+<h1>Você acorda acompanhado. Quem responde é gente de verdade.</h1>
+<p>Colunistas com <strong>nome, foto e cidade</strong> respondem uma pergunta por semana, do que vivem: dinheiro da família, saúde, fé, trabalho, bairro. Sem gritaria e sem palavra difícil.</p>
+<p>Somos um jornal novo, com os primeiros leitores chegando agora. Não prometemos audiência que ainda não existe. O que existe é palco desde o começo: seu nome, sua foto, sua cidade, seu arquivo próprio de respostas e leitores que seguem a sua coluna.</p>
+<p><strong>Remuneração:</strong> só quando houver receita do Voz da Manhã, com regra escrita antes. Sem promessa de valor nem de data.</p>
+<button onclick="ouvir('convite')">▶ Ouvir este convite</button><button class="sec" onclick="parar()">Parar</button></section>
+<section class="cartao"><p class="dia">AS COLUNAS QUE PROCURAMOS PRIMEIRO</p>
+<h2>Uma coluna por vez. Pessoa real antes de tema bonito.</h2><ul class="temas"><li>Dinheiro da família</li><li>Saúde sem medo</li><li>Fé e vida prática</li><li>Trabalho e negócio pequeno</li><li>Cidade e bairro</li><li>Educação dos filhos</li><li>Agro e interior</li><li>Tecnologia sem complicar</li></ul>
+<p class="ajuda">Não precisa ser jornalista. Precisa ter vivido e saber contar como você fala. A equipe revisa com carinho e mostra para você antes de publicar. Nada sai sem a sua aprovação.</p></section>
+<section class="cartao"><p class="dia">COLUNISTAS PUBLICADOS</p><h2>Quem já escreve aqui</h2>
+<div id="lista-colunistas"><p>Buscando colunistas publicados…</p></div></section>
+<h2>Quero ser colunista</h2>
+<p class="ajuda">Responda em poucas linhas. Nunca pedimos senha, código ou documento. A foto vem depois, na conversa, só com a sua autorização.</p>
+<form id="form-colunista">
+<label for="c-nome">Seu nome</label><input id="c-nome" required autocomplete="name">
+<label for="c-cidade">Sua cidade</label><input id="c-cidade" required>
+<label for="c-contato">WhatsApp ou e-mail para a equipe falar com você</label><p class="ajuda">Só para conversar e revisar. Não aparece no site.</p><input id="c-contato" required>
+<label for="c-tema">Qual coluna você quer escrever?</label><select id="c-tema"><option>Dinheiro da família</option><option>Saúde sem medo</option><option>Fé e vida prática</option><option>Trabalho e negócio pequeno</option><option>Cidade e bairro</option><option>Educação dos filhos</option><option>Agro e interior</option><option>Tecnologia sem complicar</option></select>
+<label for="c-texto">O que você vive ou escreve sobre esse assunto?</label><textarea id="c-texto" required placeholder="Conte como você fala: o que viveu, o que aprendeu, como explicaria para sua mãe ou seu pai."></textarea>
+<div class="aut"><input type="checkbox" id="c-autorizo"><label for="c-autorizo">Autorizo a equipe do Voz da Manhã a responder meu contato e, <strong>se eu for aprovado e aprovar o texto antes</strong>, publicar meu nome, minha cidade e minhas respostas. A foto só entra depois, com autorização própria.</label></div>
+<input id="c-site" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Enviar meu interesse</button><p class="aviso" id="c-aviso" role="status"></p></form>
+<section class="cartao"><p class="dia">SEGUIR UMA COLUNA</p><h2>Quer receber quando a coluna estrear?</h2>
+<p class="ajuda">Deixe seu e-mail e a coluna. Você entra na lista do jornal e a equipe avisa quando a primeira resposta desta coluna sair. Cancele quando quiser.</p>
+<form id="form-seguir">
+<label for="s-nome">Seu nome</label><input id="s-nome" autocomplete="name">
+<label for="s-email">Seu e-mail</label><input id="s-email" type="email" required autocomplete="email">
+<label for="s-tema">Coluna que você quer seguir</label><select id="s-tema"><option>Dinheiro da família</option><option>Saúde sem medo</option><option>Fé e vida prática</option><option>Trabalho e negócio pequeno</option><option>Cidade e bairro</option><option>Educação dos filhos</option><option>Agro e interior</option><option>Tecnologia sem complicar</option></select>
+<div class="aut"><input type="checkbox" id="s-autorizo"><label for="s-autorizo">Autorizo receber o jornal e o aviso desta coluna por e-mail. Sei que posso cancelar quando quiser.</label></div>
+<input id="s-site" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Seguir esta coluna</button><p class="aviso" id="s-aviso" role="status"></p></form></section>
+<p><a href="/pergunta-do-dia.html">Ver a pergunta do dia e responder</a></p>
+</main>
+<script>
+function ouvir(id){speechSynthesis.cancel();const t=document.getElementById(id).innerText;const f=new SpeechSynthesisUtterance(t);f.lang='pt-BR';f.rate=.95;speechSynthesis.speak(f);}
+function parar(){speechSynthesis.cancel();}
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function enviarParticipacao(dados,avisoEl,form){
+  avisoEl.textContent='Enviando...';
+  try{const r=await fetch('/api/receber-participacao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
+  const d=await r.json().catch(()=>({}));
+  avisoEl.textContent=d.ok?d.aviso:(d.erro||'Não conseguimos enviar agora. Confira os campos e tente de novo.');
+  if(d.ok&&form)form.reset();
+  }catch(_){avisoEl.textContent='Não conseguimos enviar agora. Confira sua internet e tente de novo.';}
+}
+
+fetch('/api/edicoes?tipo=colunista').then(r=>r.json()).then(d=>{
+  const alvo=document.getElementById('lista-colunistas');
+  const lista=(d&&d.edicoes)||[];
+  if(!lista.length){alvo.innerHTML='<p>Ainda nenhum colunista publicado. Estamos convidando os primeiros, um por vez — pode ser você.</p>';return;}
+  alvo.innerHTML=lista.map(x=>'<article class="cartao"><h3>'+esc(x.titulo)+'</h3>'+(x.resumo?'<p class="meta">'+esc(x.resumo)+'</p>':'')+'<div>'+(x.corpo||'')+'</div></article>').join('');
+}).catch(()=>{document.getElementById('lista-colunistas').innerHTML='<p>Não conseguimos buscar agora. Tente de novo em alguns minutos.</p>';});
+document.getElementById('form-colunista').addEventListener('submit',e=>{
+  e.preventDefault();const v=id=>document.getElementById(id).value.trim();const aviso=document.getElementById('c-aviso');
+  if(!document.getElementById('c-autorizo').checked){aviso.textContent='Falta marcar a autorização. Sem ela, a gente não recebe nem publica nada.';return;}
+  enviarParticipacao({tipo:'colunista',nome:v('c-nome'),cidade:v('c-cidade'),contato:v('c-contato'),tema:v('c-tema'),texto:v('c-texto'),autorizo:true,site:v('c-site')},aviso,e.target);
+});
+document.getElementById('form-seguir').addEventListener('submit',e=>{
+  e.preventDefault();const v=id=>document.getElementById(id).value.trim();const aviso=document.getElementById('s-aviso');
+  if(!document.getElementById('s-autorizo').checked){aviso.textContent='Falta marcar a autorização para receber por e-mail.';return;}
+  enviarParticipacao({tipo:'seguir',nome:v('s-nome'),contato:v('s-email'),tema:v('s-tema'),autorizo:true,site:v('s-site')},aviso,e.target);
+});
+
+</script></body></html>

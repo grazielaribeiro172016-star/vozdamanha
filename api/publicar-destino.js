@@ -5,7 +5,9 @@ const DESTINOS = {
   jornal:   { link: "/noticias.html",   aviso: "Jornal do dia publicado na página de notícias." },
   historia: { link: "/historias.html",  aviso: "História publicada na página Quem se reinventou." },
   cuidado:  { link: "/seguranca.html",  aviso: "Alerta publicado no Fique atento, na página de Segurança." },
-  midia:    { link: "/ta-na-midia.html", aviso: "Notícia publicada no Tá na mídia." }
+  midia:    { link: "/ta-na-midia.html", aviso: "Notícia publicada no Tá na mídia." },
+  resposta: { link: "/pergunta-do-dia.html", aviso: "Resposta publicada na Pergunta do dia." },
+  colunista:{ link: "/colunistas.html", aviso: "Colunista publicado na página de Colunistas." }
 };
 function slugificar(t) {
   return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -20,7 +22,7 @@ export default async function handler(req, res) {
   if (!senha) return res.status(503).json({ ok: false, erro: "Falta a variável ADMIN_SENHA na Vercel. Sem ela, a admin não publica nada." });
   const { senha: enviada, tipo, titulo, resumo, html, data } = req.body || {};
   if (!enviada || enviada !== senha) return res.status(401).json({ ok: false, erro: "Senha errada. Confira a senha do admin e tente de novo. Nada foi publicado." });
-  if (!DESTINOS[tipo]) return res.status(400).json({ ok: false, erro: "Destino desconhecido. Use Jornal do dia, Histórias, Fique atento ou Tá na mídia." });
+  if (!DESTINOS[tipo]) return res.status(400).json({ ok: false, erro: "Destino desconhecido. Use Jornal do dia, Histórias, Fique atento, Tá na mídia, Resposta ou Colunista." });
   if (!titulo || !html) return res.status(400).json({ ok: false, erro: "Falta título ou conteúdo. Confira a prévia antes de publicar." });
   if (String(html).length > 200000) return res.status(400).json({ ok: false, erro: "Conteúdo grande demais para publicar de uma vez. Divida em partes menores." });
   const url = process.env.SUPABASE_URL;
@@ -30,6 +32,8 @@ export default async function handler(req, res) {
   const slug = tipo === "jornal" ? "jornal-" + dia
              : tipo === "historia" ? "historia-" + slugificar(titulo)
              : tipo === "midia" ? "midia-" + dia + "-" + slugificar(titulo)
+             : tipo === "resposta" ? "resposta-" + dia + "-" + slugificar(titulo)
+             : tipo === "colunista" ? "colunista-" + slugificar(titulo)
              : "cuidado-" + dia + "-" + slugificar(titulo);
   const corpo = String(html).replace(/<script[\s\S]*?<\/script>/gi, "");
   try {

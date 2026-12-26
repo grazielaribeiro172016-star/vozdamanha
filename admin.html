@@ -94,6 +94,10 @@ Manchete: ..."></textarea>
       <p><strong>Para onde vai:</strong> a página Tá na mídia, com a notícia que todo mundo está comentando, foto com crédito e botão Ouvir.</p>
       <p><strong>Prompt:</strong> “Copiar prompt do Tá na mídia”, no destino 5. Sem foto creditada e sem fonte não publica.</p>
       <a href="#destino-midia">Ir para Tá na mídia ↓</a></div>
+    <div class="destino"><h2>6 · Colunistas e respostas</h2>
+      <p><strong>Para onde vai:</strong> colunista aprovado para a página Colunistas; resposta aprovada para a Pergunta do dia.</p>
+      <p><strong>Como faz:</strong> leia os recebidos no destino 3, revise, mostre para a pessoa aprovar e publique aqui.</p>
+      <a href="#destino-colunistas">Ir para Colunistas e respostas ↓</a></div>
   </nav>
   <h2 class="titulo-destino" id="destino-edicao">1 · Edição do e-mail</h2>
   <p class="sub">Cole a matriz da edição, clique em Preencher campos, confira o resumo e só então publique no site ou envie pelo Brevo. Publicar no site guarda a edição no arquivo público; enviar manda para a lista de e-mails. São dois botões diferentes, de propósito.</p>
@@ -190,9 +194,9 @@ Fonte: https://..."></textarea>
   <div id="previa-historia"></div>
   <button class="enviar" id="publicar-historia">Publicar a história</button>
   <p class="aviso-destino" id="aviso-historia" role="status"></p>
-  <h3>Histórias recebidas pelo link público</h3>
-  <p class="sub">Quem recebe o link <strong>vozdamanha.com.br/conte-sua-historia.html</strong> responde as perguntas e autoriza. Cai aqui como <strong>rascunho não publicado</strong> — nada aparece no site sozinho. Revise, mostre para a pessoa aprovar, e só então preencha os campos acima e publique.</p>
-  <button class="secundario" id="ver-rascunhos">Ver histórias recebidas</button>
+  <h3>Recebidos pelo site: histórias, colunistas, respostas e seguir</h3>
+  <p class="sub">Quem usa <strong>conte-sua-historia.html</strong>, <strong>colunistas.html</strong> ou <strong>pergunta-do-dia.html</strong> responde e autoriza. Cai aqui como <strong>rascunho não publicado</strong> — nada aparece no site sozinho. Revise, mostre para a pessoa aprovar, e só então preencha os campos acima e publique.</p>
+  <button class="secundario" id="ver-rascunhos">Ver recebidos (histórias, colunistas, respostas)</button>
   <div id="rascunhos-historias"></div>
 
   <hr class="separa">
@@ -268,6 +272,25 @@ Ideia para compartilhar: ..."></textarea>
   <div id="previa-midia"></div>
   <button class="enviar" id="publicar-midia">Publicar no Tá na mídia</button>
   <p class="aviso-destino" id="aviso-midia" role="status"></p>
+
+  <hr class="separa">
+  <h2 class="titulo-destino" id="destino-colunistas">6 · Colunistas e respostas</h2>
+  <p class="sub"><strong>Para onde vai:</strong> colunista para <a href="/colunistas.html" target="_blank">vozdamanha.com.br/colunistas.html</a>; resposta para <a href="/pergunta-do-dia.html" target="_blank">vozdamanha.com.br/pergunta-do-dia.html</a>.<br>
+  <strong>Como faz:</strong> leia o rascunho em “Ver recebidos” no destino 3, converse com a pessoa, revise o texto, mostre para ela aprovar e só então publique aqui. <strong>Sem autorização registrada, não publica.</strong> Foto só com autorização própria e link permanente.</p>
+  <label for="col-tipo">Publicar como</label>
+  <select id="col-tipo"><option value="resposta">Resposta à pergunta do dia</option><option value="colunista">Colunista</option></select>
+  <label for="col-titulo">Título (nome da pessoa ou título da resposta)</label>
+  <input id="col-titulo" placeholder="Ex.: Maria Silva, de Novo Hamburgo">
+  <label for="col-resumo">Resumo curto (cidade · coluna)</label>
+  <input id="col-resumo" placeholder="Ex.: Novo Hamburgo · Dinheiro da família">
+  <label for="col-foto">Foto real autorizada (link permanente, opcional)</label>
+  <input id="col-foto" placeholder="https://... deixe vazio se ainda não tiver foto autorizada">
+  <label for="col-texto">Texto revisado e aprovado pela pessoa</label>
+  <textarea id="col-texto" style="min-height:160px" placeholder="Um parágrafo por linha. Só o que a pessoa viveu e aprovou."></textarea>
+  <label for="col-autorizacao">Autorização — quem autorizou e quando</label>
+  <input id="col-autorizacao" placeholder="Ex.: Sim, autorizado pela Maria em 26/12/2026, texto e foto aprovados">
+  <button class="enviar" id="publicar-colunista">Publicar colunista ou resposta</button>
+  <p class="aviso-destino" id="aviso-colunista" role="status"></p>
 
 </main>
 <script src="/admin-validacao.js"></script>
@@ -660,14 +683,30 @@ $("#publicar-historia").onclick = () => {
 
 
 $("#ver-rascunhos").onclick = async () => {
-  const alvo = $("#rascunhos-historias"); alvo.innerHTML = "<p>Buscando histórias recebidas...</p>";
+  const alvo = $("#rascunhos-historias"); alvo.innerHTML = "<p>Buscando recebidos...</p>";
   try {
     const r = await fetch("/api/rascunhos-historias", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ senha: $("#senha").value }) });
     const d = await r.json().catch(()=>({}));
     if (!d.ok) { alvo.innerHTML = "<p><strong>" + esc(d.erro || "Não consegui ler os rascunhos.") + "</strong></p>"; return; }
-    if (!d.rascunhos.length) { alvo.innerHTML = "<p>Nenhuma história recebida pelo link ainda. Mande o link no WhatsApp e ela cai aqui como rascunho.</p>"; return; }
+    if (!d.rascunhos.length) { alvo.innerHTML = "<p>Nada recebido pelo site ainda. Histórias, colunistas, respostas e seguir caem aqui como rascunho.</p>"; return; }
     alvo.innerHTML = d.rascunhos.map(x => '<div class="card"><h3>' + esc(x.titulo) + '</h3><pre style="white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.6">' + esc(x.corpo || "") + '</pre></div>').join("");
   } catch(e) { alvo.innerHTML = "<p><strong>Falha de rede ao buscar os rascunhos. Tente de novo.</strong></p>"; }
+};
+
+// ----- Colunistas e respostas -----
+$("#publicar-colunista").onclick = () => {
+  const tipo = $("#col-tipo").value, titulo = $("#col-titulo").value.trim(),
+    resumo = $("#col-resumo").value.trim(), foto = $("#col-foto").value.trim(),
+    texto = $("#col-texto").value.trim(), autorizacao = $("#col-autorizacao").value.trim();
+  const aviso = $("#aviso-colunista");
+  if (!titulo || !texto) { aviso.textContent = "⚠️ Falta título ou texto revisado. Nada foi publicado."; return; }
+  if (foto && !linkOk(foto)) { aviso.textContent = "⚠️ O link da foto não parece completo. Cole o endereço inteiro ou deixe vazio."; return; }
+  if (!autorizacao) { aviso.textContent = "⚠️ Falta a autorização registrada. Sem autorização da pessoa, não publica."; return; }
+  const html = (foto ? `<figure style="margin:0 0 14px"><img src="${esc(foto)}" alt="${esc(titulo)}" style="width:100%;border-radius:12px"></figure>` : "") +
+    texto.split("\n").filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("");
+  publicarDestino(tipo, titulo, resumo, html, "", "#aviso-colunista",
+    tipo === "colunista" ? "Publicar este colunista na página de Colunistas? Fica público, com nome e foto se houver."
+                         : "Publicar esta resposta na Pergunta do dia? Fica pública, com nome e cidade.");
 };
 
 // ----- Fique atento -----

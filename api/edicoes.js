@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   if (!url || !chave) return res.status(503).json({ ok:false, erro:"Faltam variáveis do Supabase na Vercel" });
   const slug = (req.query && req.query.e) || "";
   const tipo = (req.query && req.query.tipo) || "";
-  const prefixos = { jornal:"jornal-", historia:"historia-", cuidado:"cuidado-", fique:"cuidado-", alerta:"cuidado-", midia:"midia-" };
+  const prefixos = { jornal:"jornal-", historia:"historia-", cuidado:"cuidado-", fique:"cuidado-", alerta:"cuidado-", midia:"midia-", resposta:"resposta-", colunista:"colunista-" };
   const q = slug ? "?slug=eq."+encodeURIComponent(slug)+"&select=slug,titulo,resumo,corpo,published_at"
         : prefixos[tipo] ? "?slug=like."+encodeURIComponent(prefixos[tipo]+"*")+"&select=slug,titulo,resumo,corpo,published_at&order=published_at.desc&limit=200"
                  : "?select=slug,titulo,resumo,published_at&order=published_at.desc&limit=200";
